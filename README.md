@@ -1,6 +1,12 @@
 # Salable Go SDK
 
-The official Go SDK for the [Salable](https://salable.app) API. An easy, type-safe wrapper that makes it simple to manage products, plans, subscriptions, and more.
+The official Go SDK for the [Salable](https://salable.app) API. It wraps the REST API for products, plans, subscriptions, and the rest of the Salable resources.
+
+Module path: `github.com/salable/go-sdk`.
+
+Supported Go versions: **1.23** and **1.24**.
+
+Releases before `v1.0.0` are `v0.x`. Those versions can still change as the OpenAPI description settles. `v1.0.0` is the compatibility promise.
 
 ## Table of Contents
 
@@ -10,6 +16,7 @@ The official Go SDK for the [Salable](https://salable.app) API. An easy, type-sa
 - [CRUD Pattern](#crud-pattern)
 - [Error Handling](#error-handling)
 - [Query Parameters](#query-parameters)
+- [Pagination](#pagination)
 
 ---
 
@@ -23,24 +30,43 @@ go get github.com/salable/go-sdk
 
 ### Initialisation
 
-Create a single `Salable` instance using your secret API key. All API calls are made through this instance.
+Create one `Salable` client with your secret API key and reuse it. The default client calls `https://salable.app`, times out after 30 seconds, retries 429, 503, and 504, and sends a `salable-go/<version>` User-Agent.
 
 ```go
-import "github.com/salable/go-sdk"
+package main
 
-client, err := salable.NewSalable("your-api-key")
-if err != nil {
-    log.Fatal(err)
+import (
+	"log"
+
+	"github.com/salable/go-sdk"
+)
+
+func main() {
+	client, err := salable.NewSalable("your-api-key")
+	if err != nil {
+		log.Fatal(err)
+	}
+	_ = client
 }
 ```
 
-> Your API key is sent as a `Bearer` token on every request. Keep it secure and out of version control.
+Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
+
+Use options when you need another origin or your own HTTP client. A client passed to `WithHTTPClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them.
+
+```go
+client, err := salable.NewSalable(
+	"your-api-key",
+	salable.WithBaseURL("https://salable.app"),
+	salable.WithHTTPClient(&http.Client{Timeout: 10 * time.Second}),
+)
+```
 
 ---
 
 ## CRUD Pattern
 
-Every resource follows the same fluent interface pattern:
+Every resource uses the same request-builder pattern. Pass `nil` when you do not need query parameters or headers.
 
 | Operation | Method | Example |
 |-----------|--------|---------|
@@ -50,21 +76,39 @@ Every resource follows the same fluent interface pattern:
 | Update    | `.ById(id).Put(ctx, body, nil)` | `client.Api.Products().ById(id).Put(ctx, body, nil)` |
 | Delete    | `.ById(id).Delete(ctx, nil)` | `client.Api.Products().ById(id).Delete(ctx, nil)` |
 
+Product import is `client.Api.Products().Import()`. The HTTP path remains `/api/products/import`.
+
 ---
 
 ## Error Handling
 
-All methods return an error for non-2xx responses:
+Non-2xx responses return an error. Statuses 400, 401, 403, 404, 405, 429, and 500 deserialize as `*models.ErrorResponseBody`. `ResponseStatusCode` is the HTTP status.
 
 ```go
-product, err := client.Api.Products().ById("product-id").Get(ctx, nil)
-if err != nil {
-    log.Printf("API error: %v", err)
-    return
+package main
+
+import (
+	"context"
+	"errors"
+	"log"
+
+	"github.com/salable/go-sdk"
+	"github.com/salable/go-sdk/sdk/models"
+)
+
+func loadProduct(client *salable.Salable) error {
+	product, err := client.Api.Products().ById("product-id").Get(context.Background(), nil)
+	if err != nil {
+		var body *models.ErrorResponseBody
+		if errors.As(err, &body) {
+			log.Printf("API error %d: %s", body.ResponseStatusCode, body.Error())
+		}
+		return err
+	}
+	_ = product
+	return nil
 }
 ```
-
-Common HTTP status codes returned:
 
 | Status | Meaning |
 |--------|---------|
@@ -72,22 +116,65 @@ Common HTTP status codes returned:
 | `401` | Unauthorised — check your API key |
 | `403` | Forbidden — insufficient permissions |
 | `404` | Resource not found |
-| `429` | Rate limit exceeded |
+| `429` | Rate limit exceeded. The default client retries this status. |
 | `500` | Internal server error |
 
 ---
 
 ## Query Parameters
 
-Query parameters are passed via a request configuration object:
+Query parameters use Kiota's `RequestConfiguration`. `Limit` is an `*int32`. `IncludeArchived` is a `*bool`.
 
 ```go
-products, err := client.Api.Products().Get(ctx, &sdk.ProductsRequestBuilderGetRequestConfiguration{
-    QueryParameters: &sdk.ProductsRequestBuilderGetQueryParameters{
-        Limit: ptr("20"),
-        After: ptr("cursor-from-previous-page"),
-    },
-})
+package main
+
+import (
+	"context"
+	"log"
+
+	abstractions "github.com/microsoft/kiota-abstractions-go"
+	"github.com/salable/go-sdk"
+	"github.com/salable/go-sdk/sdk/api"
+)
+
+func listProducts(client *salable.Salable) error {
+	limit := int32(20)
+	after := "cursor-from-previous-page"
+	products, err := client.Api.Products().Get(context.Background(), &abstractions.RequestConfiguration[api.ProductsRequestBuilderGetQueryParameters]{
+		QueryParameters: &api.ProductsRequestBuilderGetQueryParameters{
+			Limit: &limit,
+			After: &after,
+		},
+	})
+	if err != nil {
+		return err
+	}
+	log.Printf("next cursor: %v", products.GetNextCursor())
+	return nil
+}
 ```
 
-Pagination uses cursor-based `after` / `before` values returned in list responses.
+---
+
+## Pagination
+
+List responses include `nextCursor` and `previousCursor`. Pass the previous page's `nextCursor` as `After` to read the next page. Pass `previousCursor` as `Before` to read the previous page.
+
+```go
+page, err := client.Api.Products().Get(ctx, nil)
+if err != nil {
+	return err
+}
+if page.GetNextCursor() != nil {
+	after := *page.GetNextCursor()
+	next, err := client.Api.Products().Get(ctx, &abstractions.RequestConfiguration[api.ProductsRequestBuilderGetQueryParameters]{
+		QueryParameters: &api.ProductsRequestBuilderGetQueryParameters{
+			After: &after,
+		},
+	})
+	if err != nil {
+		return err
+	}
+	_ = next
+}
+```

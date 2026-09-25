@@ -1,0 +1,39 @@
+# Contributing
+
+The supported Go versions are 1.23 and 1.24.
+
+## Generated client
+
+Do not edit files under `sdk/`. Kiota overwrites that tree. Changes that should survive regeneration belong in `salable.go` or in `openapi.yaml`.
+
+`openapi.yaml` is the pinned description. Release builds generate from this file and fail if `sdk/` does not match it.
+
+To refresh the description from the published Salable spec:
+
+```bash
+curl -fsSL https://salable.app/openapi.yaml -o openapi.yaml
+SOURCE=openapi.yaml ruby scripts/prepare-openapi.rb
+```
+
+`scripts/prepare-openapi.rb` is safe to run again. It names anonymous object schemas, types `limit` as an integer and `includeArchived` as a boolean, adds 403 and 404 error bodies, and adds discriminators where object unions already expose a unique `const` property.
+
+Regenerate the client with [Kiota](https://github.com/microsoft/kiota) 1.35:
+
+```bash
+./scripts/generate.sh
+```
+
+The script formats the tree and runs `go mod tidy`. Commit `openapi.yaml`, `sdk/` (including `sdk/kiota-lock.json`), `go.mod`, and `go.sum` together.
+
+`import` is a Go keyword, so Kiota names the `/api/products/import` navigator `ImportEscaped`. `scripts/generate.sh` renames that method to `Import` without changing the HTTP path.
+
+## Commits and versions
+
+Use conventional commits. `feat` and `fix` drive minor and patch releases. A breaking spec change uses `feat!:` or a `BREAKING CHANGE:` footer.
+
+The first public releases are `v0.x`. Those versions can still change shape. `v1.0.0` is the compatibility promise, after the OpenAPI names have settled.
+
+```bash
+go test ./...
+go vet ./...
+```

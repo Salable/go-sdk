@@ -4,18 +4,80 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      spec_change:
+        description: Conventional commit type when this run should record a spec change. Choose none to release commits that are already on the branch.
+        required: true
+        default: none
+        type: choice
+        options:
+          - none
+          - feat
+          - fix
+          - breaking
 
 jobs:
+  test:
+    name: Test Go ${{ matrix.go-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go-version: ["1.23", "1.24"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Test
+        run: go test ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Vulnerability check
+        if: matrix.go-version == '1.23'
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+
+  drift:
+    name: Generated client matches pinned spec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - uses: microsoft/setup-kiota@v0.5.0
+        with:
+          version: v1.35.0
+
+      - name: Regenerate and fail on drift
+        run: |
+          ./scripts/generate.sh
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            git diff
+            exit 1
+          fi
+
   release:
     name: Release
+    needs: [test, drift]
     runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: write
       issues: write
     steps:
-      - uses: microsoft/setup-kiota@v0.5.0
-
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@v3
@@ -28,39 +90,32 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.22'
-
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: "24"
 
       - name: Install semantic-release
         run: npm install -g semantic-release @semantic-release/changelog @semantic-release/git @semantic-release/github
 
-      - name: Fetch OpenAPI spec
-        run: |
-          curl -L --fail \
-            https://salable.app/openapi.yaml \
-            -o openapi.yaml
-
-      - name: Generate SDK with Kiota
-        run: |
-          kiota generate --openapi ./openapi.yaml -o ./sdk --language go --class-name Salable --clean-output --namespace-name github.com/salable/go-sdk
-
-      - name: Update dependencies
-        run: go mod tidy
-
-      - name: Commit for semantic release
-        if: github.event_name == 'workflow_dispatch'
+      - name: Record spec change
+        if: github.event_name == 'workflow_dispatch' && inputs.spec_change != 'none'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit --allow-empty -m "fix: openapi spec updated"
+          case "${{ inputs.spec_change }}" in
+            feat)
+              git commit --allow-empty -m "feat: openapi spec updated"
+              ;;
+            fix)
+              git commit --allow-empty -m "fix: openapi spec updated"
+              ;;
+            breaking)
+              git commit --allow-empty -m "feat!: openapi spec updated" -m "BREAKING CHANGE: OpenAPI spec update"
+              ;;
+          esac
+          git push origin HEAD
 
       - name: Release
-        id: release
         run: semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
