@@ -195,9 +195,7 @@ func defaultHTTPClient(roundTripper http.RoundTripper) (*http.Client, error) {
 	retry := &khttp.RetryHandlerOptions{
 		MaxRetries:   3,
 		DelaySeconds: 2,
-		ShouldRetry: func(time.Duration, int, *http.Request, *http.Response) bool {
-			return true
-		},
+		ShouldRetry:  shouldRetry,
 	}
 	// Salable parses the raw body as JSON. Kiota's default middleware gzips it
 	// and only retries when the server returns 415, which this API does not.
@@ -214,6 +212,20 @@ func defaultHTTPClient(roundTripper http.RoundTripper) (*http.Client, error) {
 	}
 	client.Timeout = DefaultTimeout
 	return client, nil
+}
+
+// shouldRetry allows another attempt only when the server never answered or
+// asked the client to wait. Successful writes and other client errors stay put.
+func shouldRetry(_ time.Duration, _ int, _ *http.Request, resp *http.Response) bool {
+	if resp == nil {
+		return true
+	}
+	switch resp.StatusCode {
+	case http.StatusTooManyRequests, http.StatusServiceUnavailable:
+		return true
+	default:
+		return false
+	}
 }
 
 // Version reports the module version when the binary was built with one,

@@ -204,3 +204,19 @@ func TestAPIErrorIsErrorResponseBody(t *testing.T) {
 		t.Fatalf("status = %d", body.ResponseStatusCode)
 	}
 }
+
+func TestShouldRetry(t *testing.T) {
+	if !shouldRetry(0, 0, nil, nil) {
+		t.Fatal("missing response should retry")
+	}
+	for _, status := range []int{http.StatusTooManyRequests, http.StatusServiceUnavailable} {
+		if !shouldRetry(0, 0, nil, &http.Response{StatusCode: status}) {
+			t.Fatalf("status %d should retry", status)
+		}
+	}
+	for _, status := range []int{http.StatusOK, http.StatusCreated, http.StatusBadRequest, http.StatusNotFound} {
+		if shouldRetry(0, 0, nil, &http.Response{StatusCode: status}) {
+			t.Fatalf("status %d should not retry", status)
+		}
+	}
+}

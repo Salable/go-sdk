@@ -255,7 +255,20 @@ def add_discriminators(schemas)
   end
 end
 
+# The published spec omits productId, but plan create and update reject a body
+# without it. Keep the field on every refresh so regeneration does not drop it.
+def require_plan_product_id(spec)
+  schema = spec.dig("components", "schemas", "PlanRequestSchema")
+  return unless schema.is_a?(Hash)
+
+  properties = schema["properties"] ||= {}
+  properties["productId"] ||= { "type" => "string" }
+  required = schema["required"] ||= []
+  required << "productId" unless required.include?("productId")
+end
+
 def finish(spec, label)
+  require_plan_product_id(spec)
   destination = ENV["OUT"] || PATH
   header = <<~YAML
     # Pinned Salable OpenAPI description.

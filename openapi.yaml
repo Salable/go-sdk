@@ -2192,8 +2192,11 @@ components:
           type:
           - number
           - 'null'
+        productId:
+          type: string
       required:
       - name
+      - productId
       additionalProperties: false
       title: PlanRequestSchema
     UpdateOwnerRequestSchema:
