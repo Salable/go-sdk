@@ -2,6 +2,7 @@ package salable
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
@@ -101,6 +102,83 @@ func TestProductsListAgainstTestServer(t *testing.T) {
 	}
 	if !strings.Contains(rawQuery, "limit=20") || !strings.Contains(rawQuery, "after=cursor-from-previous-page") {
 		t.Fatalf("query = %q", rawQuery)
+	}
+}
+
+func TestProductsCreateSendsJSONBody(t *testing.T) {
+	var (
+		contentType     string
+		contentEncoding string
+		body            string
+	)
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		contentType = r.Header.Get("Content-Type")
+		contentEncoding = r.Header.Get("Content-Encoding")
+		payload, _ := io.ReadAll(r.Body)
+		body = string(payload)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = io.WriteString(w, `{"data":{"id":"prod_123","name":"Demo Product","isActive":true}}`)
+	}))
+	t.Cleanup(server.Close)
+
+	client, err := NewSalable("secret-key", WithBaseURL(server.URL), withRoundTripper(server.Client().Transport))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	request := models.NewCreateProductRequestSchema()
+	name := "Demo Product"
+	active := true
+	request.SetName(&name)
+	request.SetIsActive(&active)
+
+	created, err := client.Api.Products().Post(context.Background(), request, nil)
+	if err != nil {
+		t.Fatalf("create product: %v", err)
+	}
+	if created == nil || created.GetData() == nil || created.GetData().GetId() == nil || *created.GetData().GetId() != "prod_123" {
+		t.Fatalf("created = %#v", created)
+	}
+	if !strings.HasPrefix(contentType, "application/json") {
+		t.Fatalf("Content-Type = %q", contentType)
+	}
+	if contentEncoding != "" {
+		t.Fatalf("Content-Encoding = %q, request body must not be compressed", contentEncoding)
+	}
+	if !json.Valid([]byte(body)) {
+		t.Fatalf("request body is not valid JSON: %q", body)
+	}
+	if !strings.Contains(body, `"name":"Demo Product"`) || !strings.Contains(body, `"isActive":true`) {
+		t.Fatalf("body = %s", body)
+	}
+}
+
+func TestProductsCreateReadsJSONLabeledTextPlain(t *testing.T) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = io.WriteString(w, `{"data":{"id":"prod_text","name":"Demo Product","isActive":true}}`)
+	}))
+	t.Cleanup(server.Close)
+
+	client, err := NewSalable("secret-key", WithBaseURL(server.URL), withRoundTripper(server.Client().Transport))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	request := models.NewCreateProductRequestSchema()
+	name := "Demo Product"
+	active := true
+	request.SetName(&name)
+	request.SetIsActive(&active)
+
+	created, err := client.Api.Products().Post(context.Background(), request, nil)
+	if err != nil {
+		t.Fatalf("create product: %v", err)
+	}
+	if created == nil || created.GetData() == nil || created.GetData().GetId() == nil || *created.GetData().GetId() != "prod_text" {
+		t.Fatalf("created = %#v", created)
 	}
 }
 

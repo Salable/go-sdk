@@ -5,6 +5,7 @@
 package salable
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"net/http"
@@ -33,6 +34,35 @@ const (
 
 func init() {
 	registerJSONSerialization()
+}
+
+// jsonFallbackParseNodeFactory reads a JSON body when a response is labeled
+// text/plain. Kiota's text parser rejects objects, which surfaces as
+// "text does not support structured data" on create and update calls.
+type jsonFallbackParseNodeFactory struct{}
+
+func (jsonFallbackParseNodeFactory) GetValidContentType() (string, error) {
+	return "", errors.New("the factory supports multiple content types")
+}
+
+func (jsonFallbackParseNodeFactory) GetRootParseNode(contentType string, content []byte) (serialization.ParseNode, error) {
+	mediaType := strings.ToLower(strings.TrimSpace(strings.Split(contentType, ";")[0]))
+	if mediaType == "text/plain" {
+		if looksLikeJSON(content) {
+			return jsonserialization.NewJsonParseNodeFactory().GetRootParseNode("application/json", content)
+		}
+		snippet := string(bytes.TrimSpace(content))
+		if len(snippet) > 200 {
+			snippet = snippet[:200]
+		}
+		return nil, fmt.Errorf("salable: server returned text/plain instead of JSON: %s", snippet)
+	}
+	return serialization.DefaultParseNodeFactoryInstance.GetRootParseNode(contentType, content)
+}
+
+func looksLikeJSON(content []byte) bool {
+	trimmed := bytes.TrimSpace(content)
+	return len(trimmed) > 0 && (trimmed[0] == '{' || trimmed[0] == '[')
 }
 
 func registerJSONSerialization() {
@@ -129,7 +159,7 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 
 	adapter, err := khttp.NewNetHttpRequestAdapterWithParseNodeFactoryAndSerializationWriterFactoryAndHttpClient(
 		authProvider,
-		nil,
+		jsonFallbackParseNodeFactory{},
 		nil,
 		httpClient,
 	)
@@ -169,8 +199,11 @@ func defaultHTTPClient(roundTripper http.RoundTripper) (*http.Client, error) {
 			return true
 		},
 	}
+	// Salable parses the raw body as JSON. Kiota's default middleware gzips it
+	// and only retries when the server returns 415, which this API does not.
+	compression := khttp.NewCompressionOptions(false)
 
-	middlewares, err := khttp.GetDefaultMiddlewaresWithOptions(userAgent, retry)
+	middlewares, err := khttp.GetDefaultMiddlewaresWithOptions(userAgent, retry, &compression)
 	if err != nil {
 		return nil, err
 	}

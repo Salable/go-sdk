@@ -14,6 +14,8 @@ type PlanRequestSchema struct {
 	isPerpetual *bool
 	// The name property
 	name *string
+	// The productId property
+	productId *string
 	// The tierTag property
 	tierTag *string
 	// The trialPeriodDays property
@@ -66,6 +68,16 @@ func (m *PlanRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["productId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProductId(val)
+		}
+		return nil
+	}
 	res["tierTag"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -107,6 +119,12 @@ func (m *PlanRequestSchema) GetName() *string {
 	return m.name
 }
 
+// GetProductId gets the productId property value. The productId property
+// returns a *string when successful
+func (m *PlanRequestSchema) GetProductId() *string {
+	return m.productId
+}
+
 // GetTierTag gets the tierTag property value. The tierTag property
 // returns a *string when successful
 func (m *PlanRequestSchema) GetTierTag() *string {
@@ -135,6 +153,12 @@ func (m *PlanRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 	}
 	{
 		err := writer.WriteStringValue("name", m.GetName())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("productId", m.GetProductId())
 		if err != nil {
 			return err
 		}
@@ -169,6 +193,11 @@ func (m *PlanRequestSchema) SetName(value *string) {
 	m.name = value
 }
 
+// SetProductId sets the productId property value. The productId property
+func (m *PlanRequestSchema) SetProductId(value *string) {
+	m.productId = value
+}
+
 // SetTierTag sets the tierTag property value. The tierTag property
 func (m *PlanRequestSchema) SetTierTag(value *string) {
 	m.tierTag = value
@@ -184,11 +213,13 @@ type PlanRequestSchemaable interface {
 	GetIsActive() *bool
 	GetIsPerpetual() *bool
 	GetName() *string
+	GetProductId() *string
 	GetTierTag() *string
 	GetTrialPeriodDays() *float64
 	SetIsActive(value *bool)
 	SetIsPerpetual(value *bool)
 	SetName(value *string)
+	SetProductId(value *string)
 	SetTierTag(value *string)
 	SetTrialPeriodDays(value *float64)
 }
