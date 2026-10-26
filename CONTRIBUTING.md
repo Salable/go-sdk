@@ -1,6 +1,6 @@
 # Contributing
 
-The supported Go versions are 1.23 and 1.24.
+The supported Go versions are 1.26 and 1.27.
 
 ## Generated client
 
