@@ -99,8 +99,9 @@ jobs:
         run: |
           curl -fsSL --fail \
             https://salable.app/openapi.yaml \
-            -o openapi.yaml
-          SOURCE=openapi.yaml ruby scripts/prepare-openapi.rb
+            -o specs/v1.raw.yaml
+          SOURCE=specs/v1.raw.yaml OUT=specs/v1.yaml ruby scripts/prepare-openapi.rb
+          rm -f specs/v1.raw.yaml
 
       - name: Generate SDK with Kiota
         if: github.event_name == 'workflow_dispatch'
@@ -117,7 +118,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A openapi.yaml sdk go.mod go.sum
+          git add -A specs sdk go.mod go.sum
           git commit --allow-empty -m "fix: openapi spec updated"
 
       - name: Release

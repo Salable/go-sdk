@@ -16,6 +16,16 @@ import (
 	"github.com/salable/go-sdk/sdk/models"
 )
 
+func TestNewSalableUsesPinnedVersion(t *testing.T) {
+	client, err := NewSalable("key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if client.APIVersion != PinnedAPIVersion {
+		t.Fatalf("APIVersion = %q, want %q", client.APIVersion, PinnedAPIVersion)
+	}
+}
+
 func TestNewSalableRejectsEmptyAPIKey(t *testing.T) {
 	for _, apiKey := range []string{"", "   "} {
 		client, err := NewSalable(apiKey)

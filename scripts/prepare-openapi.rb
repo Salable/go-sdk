@@ -6,7 +6,7 @@
 
 require "yaml"
 
-PATH = File.expand_path("../openapi.yaml", __dir__)
+PATH = File.expand_path("../specs/v1.yaml", __dir__)
 
 NOISE = %w[
   properties items allOf anyOf oneOf content schema additionalProperties

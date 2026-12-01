@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	abstractions "github.com/microsoft/kiota-abstractions-go"
 	"github.com/microsoft/kiota-abstractions-go/authentication"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	khttp "github.com/microsoft/kiota-http-go"
@@ -28,6 +29,10 @@ const (
 
 	// DefaultTimeout is applied when the caller does not pass WithHTTPClient.
 	DefaultTimeout = 30 * time.Second
+
+	// PinnedAPIVersion is the API generation NewSalable speaks.
+	// Moving this pin is a breaking change.
+	PinnedAPIVersion = "v1"
 
 	productName = "salable-go"
 )
@@ -83,6 +88,10 @@ type Salable struct {
 	// Api is the root request builder for the Salable REST API.
 	Api *api.ApiRequestBuilder
 
+	// APIVersion is the API generation this client was built for.
+	// NewSalable always sets this to PinnedAPIVersion.
+	APIVersion string
+
 	httpClient *http.Client
 }
 
@@ -126,8 +135,24 @@ func WithHTTPClient(httpClient *http.Client) Option {
 // 429, 503, and 504 responses, and sets a salable-go User-Agent unless
 // WithHTTPClient replaces that pipeline.
 func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
+	adapter, httpClient, err := NewRuntime(apiKey, opts...)
+	if err != nil {
+		return nil, err
+	}
+	client := sdk.NewSalable(adapter)
+	return &Salable{
+		Api:        client.Api(),
+		APIVersion: PinnedAPIVersion,
+		httpClient: httpClient,
+	}, nil
+}
+
+// NewRuntime builds one request adapter for one client instance.
+// Versioned entry points, including versions/v2, call this so each instance
+// gets its own adapter and every version registers the same serializers.
+func NewRuntime(apiKey string, opts ...Option) (abstractions.RequestAdapter, *http.Client, error) {
 	if strings.TrimSpace(apiKey) == "" {
-		return nil, errors.New("salable: api key is required")
+		return nil, nil, errors.New("salable: api key is required")
 	}
 
 	options := clientOptions{baseURL: DefaultBaseURL}
@@ -136,7 +161,7 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 			continue
 		}
 		if err := opt(&options); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 
@@ -146,14 +171,14 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 		authentication.HEADER_KEYLOCATION,
 	)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	httpClient := options.httpClient
 	if httpClient == nil {
 		httpClient, err = defaultHTTPClient(options.roundTripper)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 
@@ -164,15 +189,10 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 		httpClient,
 	)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	adapter.SetBaseUrl(options.baseURL)
-
-	client := sdk.NewSalable(adapter)
-	return &Salable{
-		Api:        client.Api(),
-		httpClient: httpClient,
-	}, nil
+	return adapter, httpClient, nil
 }
 
 // withRoundTripper replaces the transport under the default middleware.
