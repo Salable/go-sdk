@@ -42,6 +42,9 @@ func TestNewSalableRejectsInvalidOptions(t *testing.T) {
 	if _, err := NewSalable("key", WithHTTPClient(nil)); err == nil {
 		t.Fatal("WithHTTPClient accepted a nil client")
 	}
+	if _, err := NewSalable("key", WithAPIVersion("  ")); err == nil {
+		t.Fatal("WithAPIVersion accepted an empty version")
+	}
 }
 
 func TestDefaultClientHasTimeout(t *testing.T) {
@@ -86,6 +89,30 @@ func TestCustomHTTPClientStillSendsVersionHeader(t *testing.T) {
 	}
 	if versionHeader != PinnedAPIVersion {
 		t.Fatalf("version header = %q, want %q", versionHeader, PinnedAPIVersion)
+	}
+}
+
+func TestWithAPIVersionSendsChosenVersion(t *testing.T) {
+	var versionHeader string
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		versionHeader = r.Header.Get("version")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"data":[],"hasMore":false}`)
+	}))
+	t.Cleanup(server.Close)
+
+	client, err := NewSalable("secret-key", WithBaseURL(server.URL), withRoundTripper(server.Client().Transport), WithAPIVersion("v2"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if client.APIVersion != "v2" {
+		t.Fatalf("APIVersion = %q, want %q", client.APIVersion, "v2")
+	}
+	if _, err = client.Api.Products().Get(context.Background(), nil); err != nil {
+		t.Fatal(err)
+	}
+	if versionHeader != "v2" {
+		t.Fatalf("version header = %q, want %q", versionHeader, "v2")
 	}
 }
 
