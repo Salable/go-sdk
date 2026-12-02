@@ -52,23 +52,11 @@ func main() {
 
 Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
 
-`NewSalable` speaks the API version pinned by this release, `v1`. The client reports it on `APIVersion`. Moving that pin is a breaking change.
+`NewSalable` is the only client. It speaks API v1, generated from the checked-in copy of `https://salable.app/openapi.yaml`, and sends `version: v1` on every request. The client reports that pin on `APIVersion`. Moving the pin is a new release.
 
 ```go
 client, err := salable.NewSalable("your-api-key")
 // client.APIVersion == "v1"
-```
-
-API v2 has its own package. Each call builds a separate HTTP adapter, so one process can hold a v1 client and a v2 client. `specs/v2.yaml` is not published yet, so this preview still calls the current API. The package path is the one v2 will keep.
-
-```go
-import "github.com/salable/go-sdk/versions/v2"
-
-client, err := v2.NewSalable(
-	"your-api-key",
-	v2.WithBaseURL("https://salable.app"),
-)
-// client.APIVersion == "v2"
 ```
 
 Use options when you need another origin or your own HTTP client. A client passed to `WithHTTPClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them.

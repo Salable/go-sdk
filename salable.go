@@ -130,10 +130,11 @@ func WithHTTPClient(httpClient *http.Client) Option {
 	}
 }
 
-// NewSalable returns a client that sends apiKey as a Bearer token.
-// An empty apiKey is rejected. The client uses a 30 second timeout, retries
-// 429, 503, and 504 responses, and sets a salable-go User-Agent unless
-// WithHTTPClient replaces that pipeline.
+// NewSalable returns a v1 client that sends apiKey as a Bearer token and
+// version: v1 on every request. v1 is the checked-in copy of
+// https://salable.app/openapi.yaml. An empty apiKey is rejected. The client
+// uses a 30 second timeout, retries 429, 503, and 504 responses, and sets a
+// salable-go User-Agent unless WithHTTPClient replaces that pipeline.
 func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 	adapter, httpClient, err := NewRuntime(apiKey, opts...)
 	if err != nil {
@@ -148,8 +149,8 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 }
 
 // NewRuntime builds one request adapter for one client instance.
-// Versioned entry points, including versions/v2, call this so each instance
-// gets its own adapter and every version registers the same serializers.
+// The version header is set on that adapter's client after any caller-supplied
+// HTTP client, so a custom client cannot drop it.
 func NewRuntime(apiKey string, opts ...Option) (abstractions.RequestAdapter, *http.Client, error) {
 	if strings.TrimSpace(apiKey) == "" {
 		return nil, nil, errors.New("salable: api key is required")
@@ -181,6 +182,7 @@ func NewRuntime(apiKey string, opts ...Option) (abstractions.RequestAdapter, *ht
 			return nil, nil, err
 		}
 	}
+	httpClient = clientWithVersionHeader(httpClient)
 
 	adapter, err := khttp.NewNetHttpRequestAdapterWithParseNodeFactoryAndSerializationWriterFactoryAndHttpClient(
 		authProvider,
@@ -205,6 +207,29 @@ func withRoundTripper(roundTripper http.RoundTripper) Option {
 		options.roundTripper = roundTripper
 		return nil
 	}
+}
+
+// versionHeaderTransport sends version: v1 on every request.
+type versionHeaderTransport struct {
+	base http.RoundTripper
+}
+
+func (t versionHeaderTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	req = req.Clone(req.Context())
+	req.Header.Set("version", PinnedAPIVersion)
+	base := t.base
+	if base == nil {
+		base = http.DefaultTransport
+	}
+	return base.RoundTrip(req)
+}
+
+// clientWithVersionHeader returns a client that sends the pin without
+// changing the caller's client.
+func clientWithVersionHeader(client *http.Client) *http.Client {
+	clone := *client
+	clone.Transport = versionHeaderTransport{base: client.Transport}
+	return &clone
 }
 
 func defaultHTTPClient(roundTripper http.RoundTripper) (*http.Client, error) {

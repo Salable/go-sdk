@@ -60,20 +60,46 @@ func TestWithHTTPClientUsesProvidedClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if client.httpClient != custom {
-		t.Fatal("client did not keep the provided HTTP client")
+	if client.httpClient.Timeout != custom.Timeout {
+		t.Fatalf("timeout = %s, want %s", client.httpClient.Timeout, custom.Timeout)
+	}
+	if custom.Transport != nil {
+		t.Fatal("caller HTTP client was modified")
+	}
+}
+
+func TestCustomHTTPClientStillSendsVersionHeader(t *testing.T) {
+	var versionHeader string
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		versionHeader = r.Header.Get("version")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"data":[],"hasMore":false}`)
+	}))
+	t.Cleanup(server.Close)
+
+	client, err := NewSalable("secret-key", WithBaseURL(server.URL), WithHTTPClient(server.Client()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = client.Api.Products().Get(context.Background(), nil); err != nil {
+		t.Fatal(err)
+	}
+	if versionHeader != PinnedAPIVersion {
+		t.Fatalf("version header = %q, want %q", versionHeader, PinnedAPIVersion)
 	}
 }
 
 func TestProductsListAgainstTestServer(t *testing.T) {
 	var (
-		authHeader string
-		userAgent  string
-		path       string
-		rawQuery   string
+		authHeader    string
+		versionHeader string
+		userAgent     string
+		path          string
+		rawQuery      string
 	)
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		authHeader = r.Header.Get("Authorization")
+		versionHeader = r.Header.Get("version")
 		userAgent = r.Header.Get("User-Agent")
 		path = r.URL.Path
 		rawQuery = r.URL.RawQuery
@@ -103,6 +129,9 @@ func TestProductsListAgainstTestServer(t *testing.T) {
 	}
 	if authHeader != "Bearer secret-key" {
 		t.Fatalf("Authorization = %q", authHeader)
+	}
+	if versionHeader != PinnedAPIVersion {
+		t.Fatalf("version header = %q, want %q", versionHeader, PinnedAPIVersion)
 	}
 	if !strings.Contains(userAgent, "salable-go/") {
 		t.Fatalf("User-Agent = %q", userAgent)

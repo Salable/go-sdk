@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regenerate sdk/ from the pinned OpenAPI document.
+# Regenerate sdk/ from the checked-in v1 spec.
+# The source is the copy of https://salable.app/openapi.yaml at specs/v1.yaml.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -7,43 +8,24 @@ cd "$root"
 
 kiota="${KIOTA:-kiota}"
 
-# spec, output directory, Go package path.
-# v1 stays at sdk/ so existing imports keep working.
-# v2 is generated only after specs/v2.yaml is checked in.
-versions=(
-  "specs/v1.yaml|sdk|github.com/salable/go-sdk/sdk"
-  "specs/v2.yaml|versions/v2/sdk|github.com/salable/go-sdk/versions/v2/sdk"
-)
+"$kiota" generate \
+  --openapi ./specs/v1.yaml \
+  --output ./sdk \
+  --language go \
+  --class-name Salable \
+  --namespace-name github.com/salable/go-sdk/sdk \
+  --clean-output \
+  --exclude-backward-compatible \
+  --log-level error
 
-for entry in "${versions[@]}"; do
-  IFS='|' read -r spec output namespace <<<"$entry"
-  if [[ ! -f "$spec" ]]; then
-    echo "skip ${spec} (not published)"
-    continue
-  fi
-
-  "$kiota" generate \
-    --openapi "$spec" \
-    --output "$output" \
-    --language go \
-    --class-name Salable \
-    --namespace-name "$namespace" \
-    --clean-output \
-    --exclude-backward-compatible \
-    --log-level error
-
-  # The HTTP path stays /api/products/import. Kiota renames the navigator
-  # because import is a Go keyword; publish it as Import.
-  products_builder="${output}/api/products_request_builder.go"
-  if [[ -f "$products_builder" ]]; then
-    ruby -i -pe 'gsub("ImportEscaped", "Import")' "$products_builder"
-  fi
-done
-
-gofmt -w salable.go versions/v2/salable.go sdk
-if [[ -d versions/v2/sdk ]]; then
-  gofmt -w versions/v2/sdk
+# The HTTP path stays /api/products/import. Kiota renames the navigator
+# because import is a Go keyword; publish it as Import.
+products_builder="sdk/api/products_request_builder.go"
+if [[ -f "$products_builder" ]]; then
+  ruby -i -pe 'gsub("ImportEscaped", "Import")' "$products_builder"
 fi
+
+gofmt -w salable.go sdk
 if [[ -f salable_test.go ]]; then
   gofmt -w salable_test.go
 fi

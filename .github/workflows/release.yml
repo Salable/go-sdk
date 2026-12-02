@@ -97,6 +97,8 @@ jobs:
       - name: Fetch OpenAPI spec
         if: github.event_name == 'workflow_dispatch'
         run: |
+          # v1 is https://salable.app/openapi.yaml. Do not fetch openapi.v2.yaml.
+          # That URL 404s, and a listed URL that 404s fails the refresh.
           curl -fsSL --fail \
             https://salable.app/openapi.yaml \
             -o specs/v1.raw.yaml
