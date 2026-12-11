@@ -1,3 +1,17 @@
+# [1.1.0](https://github.com/Salable/go-sdk/compare/v1.0.0...v1.1.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* use the latest Go patch in CI ([448226d](https://github.com/Salable/go-sdk/commit/448226d7002f0337c181c4c282fb64dc0b03c7ca))
+
+
+### Features
+
+* let callers send any API version string ([7c67ccf](https://github.com/Salable/go-sdk/commit/7c67ccf590d1e1d0f5097bb816c2ae3d24d2c037))
+* pin the Go client to API v1 and add a v2 entry point ([61e337c](https://github.com/Salable/go-sdk/commit/61e337c6dddeb6fc1a060cb5d2be188d52213b30))
+* send version v1 from the single Go client ([f963fd3](https://github.com/Salable/go-sdk/commit/f963fd387ec567a58a1ee309c198a329ff60303c))
+
 # 1.0.0 (2026-11-24)
 
 
