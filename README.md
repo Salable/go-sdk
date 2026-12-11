@@ -52,6 +52,20 @@ func main() {
 
 Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
 
+`NewSalable` is the only client. The default version is `v1`, the release pin, generated from the checked-in copy of `https://salable.app/openapi.yaml`. Every request sends that value on the `version` header, and the client reports it on `APIVersion`. Moving the pin is a new release.
+
+Pass `WithAPIVersion` with the version string you want. The client sends that string on the `version` header of every request. The server answers with that version's routes, or falls back to v1 when the version is unknown or not yet live. The same call works for any later version identifier. No SDK change is required when a new version ships.
+
+```go
+client, err := salable.NewSalable(
+	"your-api-key",
+	salable.WithAPIVersion("version number"),
+)
+// e.g. v1, v2, v3, or any version the server supports
+```
+
+Before you switch, read the OpenAPI description for the version you are passing. v1 is published at `https://salable.app/openapi.yaml`. Later versions use the same host with a versioned filename, starting at `https://salable.app/openapi.v2.yaml`. Use the spec for the version you are on, or the one you are switching to, and confirm the routes and behaviour match what you need.
+
 Use options when you need another origin or your own HTTP client. A client passed to `WithHTTPClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them.
 
 ```go

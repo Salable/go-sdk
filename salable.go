@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	abstractions "github.com/microsoft/kiota-abstractions-go"
 	"github.com/microsoft/kiota-abstractions-go/authentication"
 	"github.com/microsoft/kiota-abstractions-go/serialization"
 	khttp "github.com/microsoft/kiota-http-go"
@@ -28,6 +29,10 @@ const (
 
 	// DefaultTimeout is applied when the caller does not pass WithHTTPClient.
 	DefaultTimeout = 30 * time.Second
+
+	// PinnedAPIVersion is the API generation NewSalable speaks.
+	// Moving this pin is a breaking change.
+	PinnedAPIVersion = "v1"
 
 	productName = "salable-go"
 )
@@ -83,6 +88,10 @@ type Salable struct {
 	// Api is the root request builder for the Salable REST API.
 	Api *api.ApiRequestBuilder
 
+	// APIVersion is the version string sent on every request.
+	// NewSalable sets this to PinnedAPIVersion unless WithAPIVersion overrides it.
+	APIVersion string
+
 	httpClient *http.Client
 }
 
@@ -91,6 +100,7 @@ type Option func(*clientOptions) error
 
 type clientOptions struct {
 	baseURL      string
+	apiVersion   string
 	httpClient   *http.Client
 	roundTripper http.RoundTripper
 }
@@ -103,6 +113,19 @@ func WithBaseURL(baseURL string) Option {
 			return fmt.Errorf("salable: invalid base URL %q", baseURL)
 		}
 		options.baseURL = strings.TrimRight(baseURL, "/")
+		return nil
+	}
+}
+
+// WithAPIVersion sends version on the version header of every request.
+// The default is PinnedAPIVersion. Any non-empty version identifier is accepted.
+func WithAPIVersion(version string) Option {
+	return func(options *clientOptions) error {
+		version = strings.TrimSpace(version)
+		if version == "" {
+			return errors.New("salable: api version is empty")
+		}
+		options.apiVersion = version
 		return nil
 	}
 }
@@ -121,23 +144,40 @@ func WithHTTPClient(httpClient *http.Client) Option {
 	}
 }
 
-// NewSalable returns a client that sends apiKey as a Bearer token.
-// An empty apiKey is rejected. The client uses a 30 second timeout, retries
-// 429, 503, and 504 responses, and sets a salable-go User-Agent unless
-// WithHTTPClient replaces that pipeline.
+// NewSalable returns a client that sends apiKey as a Bearer token and the
+// pinned API version on every request. Pass WithAPIVersion to send a different
+// version string. The pin is v1, the checked-in copy of
+// https://salable.app/openapi.yaml. An empty apiKey is rejected. The client
+// uses a 30 second timeout, retries 429, 503, and 504 responses, and sets a
+// salable-go User-Agent unless WithHTTPClient replaces that pipeline.
 func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
+	options, err := applyOptions(opts)
+	if err != nil {
+		return nil, err
+	}
+	adapter, httpClient, err := NewRuntime(apiKey, opts...)
+	if err != nil {
+		return nil, err
+	}
+	client := sdk.NewSalable(adapter)
+	return &Salable{
+		Api:        client.Api(),
+		APIVersion: options.apiVersion,
+		httpClient: httpClient,
+	}, nil
+}
+
+// NewRuntime builds one request adapter for one client instance.
+// The version header is set on that adapter's client after any caller-supplied
+// HTTP client, so a custom client cannot drop it.
+func NewRuntime(apiKey string, opts ...Option) (abstractions.RequestAdapter, *http.Client, error) {
 	if strings.TrimSpace(apiKey) == "" {
-		return nil, errors.New("salable: api key is required")
+		return nil, nil, errors.New("salable: api key is required")
 	}
 
-	options := clientOptions{baseURL: DefaultBaseURL}
-	for _, opt := range opts {
-		if opt == nil {
-			continue
-		}
-		if err := opt(&options); err != nil {
-			return nil, err
-		}
+	options, err := applyOptions(opts)
+	if err != nil {
+		return nil, nil, err
 	}
 
 	authProvider, err := authentication.NewApiKeyAuthenticationProvider(
@@ -146,16 +186,17 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 		authentication.HEADER_KEYLOCATION,
 	)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	httpClient := options.httpClient
 	if httpClient == nil {
 		httpClient, err = defaultHTTPClient(options.roundTripper)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
+	httpClient = clientWithVersionHeader(httpClient, options.apiVersion)
 
 	adapter, err := khttp.NewNetHttpRequestAdapterWithParseNodeFactoryAndSerializationWriterFactoryAndHttpClient(
 		authProvider,
@@ -164,15 +205,10 @@ func NewSalable(apiKey string, opts ...Option) (*Salable, error) {
 		httpClient,
 	)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	adapter.SetBaseUrl(options.baseURL)
-
-	client := sdk.NewSalable(adapter)
-	return &Salable{
-		Api:        client.Api(),
-		httpClient: httpClient,
-	}, nil
+	return adapter, httpClient, nil
 }
 
 // withRoundTripper replaces the transport under the default middleware.
@@ -185,6 +221,46 @@ func withRoundTripper(roundTripper http.RoundTripper) Option {
 		options.roundTripper = roundTripper
 		return nil
 	}
+}
+
+// versionHeaderTransport sends the chosen API version on every request.
+type versionHeaderTransport struct {
+	base    http.RoundTripper
+	version string
+}
+
+func (t versionHeaderTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	req = req.Clone(req.Context())
+	req.Header.Set("version", t.version)
+	base := t.base
+	if base == nil {
+		base = http.DefaultTransport
+	}
+	return base.RoundTrip(req)
+}
+
+// clientWithVersionHeader returns a client that sends version without
+// changing the caller's client.
+func clientWithVersionHeader(client *http.Client, version string) *http.Client {
+	clone := *client
+	clone.Transport = versionHeaderTransport{base: client.Transport, version: version}
+	return &clone
+}
+
+func applyOptions(opts []Option) (clientOptions, error) {
+	options := clientOptions{
+		baseURL:    DefaultBaseURL,
+		apiVersion: PinnedAPIVersion,
+	}
+	for _, opt := range opts {
+		if opt == nil {
+			continue
+		}
+		if err := opt(&options); err != nil {
+			return clientOptions{}, err
+		}
+	}
+	return options, nil
 }
 
 func defaultHTTPClient(roundTripper http.RoundTripper) (*http.Client, error) {

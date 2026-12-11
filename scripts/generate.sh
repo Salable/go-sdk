@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regenerate sdk/ from the pinned OpenAPI document.
+# Regenerate sdk/ from the checked-in v1 spec.
+# The source is the copy of https://salable.app/openapi.yaml at specs/v1.yaml.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -8,7 +9,7 @@ cd "$root"
 kiota="${KIOTA:-kiota}"
 
 "$kiota" generate \
-  --openapi ./openapi.yaml \
+  --openapi ./specs/v1.yaml \
   --output ./sdk \
   --language go \
   --class-name Salable \
