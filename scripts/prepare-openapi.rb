@@ -283,7 +283,7 @@ end
 source = ENV["SOURCE"] || PATH
 # Expand YAML aliases into independent copies so extraction cannot alias a
 # schema onto itself.
-spec = YAML.load(YAML.dump(YAML.load_file(source)))
+spec = Marshal.load(Marshal.dump(YAML.unsafe_load_file(source)))
 stage = ENV["STAGE"] || "all"
 schemas = spec["components"]["schemas"]
 raise "components.schemas missing" unless schemas.is_a?(Hash)
