@@ -17,7 +17,16 @@ type MembershipsRequestBuilder struct {
 
 // MembershipsRequestBuilderGetQueryParameters list Memberships
 type MembershipsRequestBuilderGetQueryParameters struct {
+	After  *string                                                                                         "uriparametername:\"after\""
+	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []i594c453207e8ee39da745b9eca76ff446d04de41bdce9ad5807b080e95a04b44.GetExpandQueryParameterType "uriparametername:\"expand\""
+	// Returns only memberships linked to this grantee ID.
+	Grantee *string "uriparametername:\"grantee\""
+	// Deprecated: use `grantee` instead.
+	// Deprecated:
+	GranteeId *string "uriparametername:\"granteeId\""
+	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+	Limit *int32 "uriparametername:\"limit\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.memberships.item collection
@@ -36,7 +45,7 @@ func (m *MembershipsRequestBuilder) ById(id string) *MembershipsMembershipsItemR
 // NewMembershipsRequestBuilderInternal instantiates a new MembershipsRequestBuilder and sets the default values.
 func NewMembershipsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *MembershipsRequestBuilder {
 	m := &MembershipsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/memberships{?expand}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/memberships{?after*,before*,expand,grantee*,granteeId*,limit*}", pathParameters),
 	}
 	return m
 }

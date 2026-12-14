@@ -21,8 +21,13 @@ type GroupsRequestBuilderGetQueryParameters struct {
 	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []i2a6f8b0a72f7f644d4c0c8a6ba0ae2968120f2507b96d7641a1703ffe9591a35.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit *int32  "uriparametername:\"limit\""
+	Limit *int32 "uriparametername:\"limit\""
+	// Filter by owner ID or value.
 	Owner *string "uriparametername:\"owner\""
+	// Search by group name.
+	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.groups.item collection
@@ -41,7 +46,7 @@ func (m *GroupsRequestBuilder) ById(id string) *GroupsGroupsItemRequestBuilder {
 // NewGroupsRequestBuilderInternal instantiates a new GroupsRequestBuilder and sets the default values.
 func NewGroupsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *GroupsRequestBuilder {
 	m := &GroupsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*,sort*}", pathParameters),
 	}
 	return m
 }

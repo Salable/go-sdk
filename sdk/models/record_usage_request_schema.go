@@ -12,7 +12,7 @@ type RecordUsageRequestSchema struct {
 	increment *int32
 	// The meterSlug property
 	meterSlug *string
-	// The owner property
+	// Owner value to record usage for.
 	owner *string
 }
 
@@ -77,7 +77,7 @@ func (m *RecordUsageRequestSchema) GetMeterSlug() *string {
 	return m.meterSlug
 }
 
-// GetOwner gets the owner property value. The owner property
+// GetOwner gets the owner property value. Owner value to record usage for.
 // returns a *string when successful
 func (m *RecordUsageRequestSchema) GetOwner() *string {
 	return m.owner
@@ -116,7 +116,7 @@ func (m *RecordUsageRequestSchema) SetMeterSlug(value *string) {
 	m.meterSlug = value
 }
 
-// SetOwner sets the owner property value. The owner property
+// SetOwner sets the owner property value. Owner value to record usage for.
 func (m *RecordUsageRequestSchema) SetOwner(value *string) {
 	m.owner = value
 }

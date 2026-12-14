@@ -6,18 +6,18 @@ package webhooks
 type GetExpandQueryParameterType int
 
 const (
-	DESTINATIONS_GETEXPANDQUERYPARAMETERTYPE GetExpandQueryParameterType = iota
+	EVENTTYPES_GETEXPANDQUERYPARAMETERTYPE GetExpandQueryParameterType = iota
 )
 
 func (i GetExpandQueryParameterType) String() string {
-	return []string{"destinations"}[i]
+	return []string{"eventTypes"}[i]
 }
 
 func ParseGetExpandQueryParameterType(v string) (any, error) {
-	result := DESTINATIONS_GETEXPANDQUERYPARAMETERTYPE
+	result := EVENTTYPES_GETEXPANDQUERYPARAMETERTYPE
 	switch v {
-	case "destinations":
-		result = DESTINATIONS_GETEXPANDQUERYPARAMETERTYPE
+	case "eventTypes":
+		result = EVENTTYPES_GETEXPANDQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

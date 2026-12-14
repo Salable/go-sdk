@@ -10,7 +10,8 @@ import (
 type UpdateGroupRequestSchema struct {
 	// The grantees property
 	grantees []UpdateGroupRequestSchemaGranteesable
-	// The id property
+	// Deprecated: this property is no longer required and will be removed in the next API version.
+	// Deprecated:
 	id *string
 	// The name property
 	name *string
@@ -77,7 +78,8 @@ func (m *UpdateGroupRequestSchema) GetGrantees() []UpdateGroupRequestSchemaGrant
 	return m.grantees
 }
 
-// GetId gets the id property value. The id property
+// GetId gets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
+// Deprecated:
 // returns a *string when successful
 func (m *UpdateGroupRequestSchema) GetId() *string {
 	return m.id
@@ -123,7 +125,8 @@ func (m *UpdateGroupRequestSchema) SetGrantees(value []UpdateGroupRequestSchemaG
 	m.grantees = value
 }
 
-// SetId sets the id property value. The id property
+// SetId sets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
+// Deprecated:
 func (m *UpdateGroupRequestSchema) SetId(value *string) {
 	m.id = value
 }

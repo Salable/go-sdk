@@ -18,11 +18,26 @@ type GranteesRequestBuilder struct {
 type GranteesRequestBuilderGetQueryParameters struct {
 	After  *string "uriparametername:\"after\""
 	Before *string "uriparametername:\"before\""
+	// Returns grantees who have access to this entitlement.
+	Entitlement *string "uriparametername:\"entitlement\""
 	// Returns only grantees belonging to this group ID.
+	Group *string "uriparametername:\"group\""
+	// Deprecated: use `group` instead.
+	// Deprecated:
 	GroupId *string "uriparametername:\"groupId\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit  *int32  "uriparametername:\"limit\""
+	Limit *int32 "uriparametername:\"limit\""
+	// Returns only grantees with a membership belonging to this owner ID or value.
+	Owner  *string "uriparametername:\"owner\""
 	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, granteeId:asc, granteeId:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
+}
+
+// Batch the batch property
+// returns a *GranteesBatchRequestBuilder when successful
+func (m *GranteesRequestBuilder) Batch() *GranteesBatchRequestBuilder {
+	return NewGranteesBatchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.grantees.item collection
@@ -41,7 +56,7 @@ func (m *GranteesRequestBuilder) ById(id string) *GranteesGranteesItemRequestBui
 // NewGranteesRequestBuilderInternal instantiates a new GranteesRequestBuilder and sets the default values.
 func NewGranteesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *GranteesRequestBuilder {
 	m := &GranteesRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,groupId*,limit*,search*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*,sort*}", pathParameters),
 	}
 	return m
 }

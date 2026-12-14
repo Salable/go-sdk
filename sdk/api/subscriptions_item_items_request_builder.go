@@ -35,6 +35,7 @@ func NewSubscriptionsItemItemsRequestBuilder(rawUrl string, requestAdapter i2ae4
 // returns a ErrorResponseBody error when the service returns a 403 status code
 // returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
+// returns a ErrorResponseBody error when the service returns a 409 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
 func (m *SubscriptionsItemItemsRequestBuilder) Put(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.UpdateSubscriptionItemsRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
@@ -48,6 +49,7 @@ func (m *SubscriptionsItemItemsRequestBuilder) Put(ctx context.Context, body ia3
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"409": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 	}

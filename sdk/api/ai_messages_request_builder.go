@@ -19,6 +19,9 @@ type AiMessagesRequestBuilderGetQueryParameters struct {
 	After  *string "uriparametername:\"after\""
 	Before *string "uriparametername:\"before\""
 	// Returns only messages belonging to this conversation ID.
+	Conversation *string "uriparametername:\"conversation\""
+	// Deprecated: use `conversation` instead.
+	// Deprecated:
 	ConversationId *string "uriparametername:\"conversationId\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
@@ -27,7 +30,7 @@ type AiMessagesRequestBuilderGetQueryParameters struct {
 // NewAiMessagesRequestBuilderInternal instantiates a new AiMessagesRequestBuilder and sets the default values.
 func NewAiMessagesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *AiMessagesRequestBuilder {
 	m := &AiMessagesRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversationId*,limit*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/ai/messages{?after*,before*,conversation*,conversationId*,limit*}", pathParameters),
 	}
 	return m
 }

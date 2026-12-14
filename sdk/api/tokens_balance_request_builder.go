@@ -16,7 +16,7 @@ type TokensBalanceRequestBuilder struct {
 
 // TokensBalanceRequestBuilderGetQueryParameters get the token balance for a specific owner, optionally filtered by token slug or source.
 type TokensBalanceRequestBuilderGetQueryParameters struct {
-	// Owner value to retrieve the active token balances for.
+	// Owner value to retrieve the token balances for.
 	Owner *string "uriparametername:\"owner\""
 	// Receipt item or Subscription plan line item ID to retrieve the token balance for.
 	Source *string "uriparametername:\"source\""

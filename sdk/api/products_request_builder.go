@@ -15,7 +15,7 @@ type ProductsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ProductsRequestBuilderGetQueryParameters returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+// ProductsRequestBuilderGetQueryParameters returns a list of your products. By default, products are sorted by `createdAt` in descending order.
 type ProductsRequestBuilderGetQueryParameters struct {
 	// Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
 	After *string "uriparametername:\"after\""
@@ -29,6 +29,8 @@ type ProductsRequestBuilderGetQueryParameters struct {
 	Limit *int32 "uriparametername:\"limit\""
 	// Filter products by name.
 	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.products.item collection
@@ -47,7 +49,7 @@ func (m *ProductsRequestBuilder) ById(id string) *ProductsProductsItemRequestBui
 // NewProductsRequestBuilderInternal instantiates a new ProductsRequestBuilder and sets the default values.
 func NewProductsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ProductsRequestBuilder {
 	m := &ProductsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*,sort*}", pathParameters),
 	}
 	return m
 }
@@ -71,7 +73,7 @@ func (m *ProductsRequestBuilder) Export() *ProductsExportRequestBuilder {
 	return NewProductsExportRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// Get returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+// Get returns a list of your products. By default, products are sorted by `createdAt` in descending order.
 // returns a GetProductListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -143,7 +145,7 @@ func (m *ProductsRequestBuilder) Post(ctx context.Context, body ia38c1b703f69624
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateProductResponseSchemaable), nil
 }
 
-// ToGetRequestInformation returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+// ToGetRequestInformation returns a list of your products. By default, products are sorted by `createdAt` in descending order.
 // returns a *RequestInformation when successful
 func (m *ProductsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[ProductsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

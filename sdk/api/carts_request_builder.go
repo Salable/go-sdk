@@ -15,7 +15,7 @@ type CartsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// CartsRequestBuilderGetQueryParameters returns a list of active carts in reverse chronological order by creation date.
+// CartsRequestBuilderGetQueryParameters returns a list of active carts. By default, carts are sorted by creation date in descending order.
 type CartsRequestBuilderGetQueryParameters struct {
 	// Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
 	After *string "uriparametername:\"after\""
@@ -26,9 +26,14 @@ type CartsRequestBuilderGetQueryParameters struct {
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Filter by owner ID. Accepts a comma-separated list of owner IDs.
+	Owner []string "uriparametername:\"owner\""
+	// Deprecated: use `owner` instead.
+	// Deprecated:
 	OwnerId []string "uriparametername:\"ownerId\""
 	// Search carts by ID.
 	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc, status:asc, status:desc.
+	Sort *string "uriparametername:\"sort\""
 	// Filter by cart status. Accepts a comma-separated list. One of `active`, `abandoned`, `complete`.
 	Status []idb1a1cf2c528a12dc860d7c88e6babc7f075e4175e2a0a43b997bf3789711181.GetStatusQueryParameterType "uriparametername:\"status\""
 }
@@ -55,7 +60,7 @@ func (m *CartsRequestBuilder) ById(id string) *CartsCartsItemRequestBuilder {
 // NewCartsRequestBuilderInternal instantiates a new CartsRequestBuilder and sets the default values.
 func NewCartsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *CartsRequestBuilder {
 	m := &CartsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,ownerId,search*,status}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,sort*,status}", pathParameters),
 	}
 	return m
 }
@@ -67,7 +72,7 @@ func NewCartsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb
 	return NewCartsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns a list of active carts in reverse chronological order by creation date.
+// Get returns a list of active carts. By default, carts are sorted by creation date in descending order.
 // returns a GetCartListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -133,7 +138,7 @@ func (m *CartsRequestBuilder) Post(ctx context.Context, body ia38c1b703f696242c8
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateCartResponseSchemaable), nil
 }
 
-// ToGetRequestInformation returns a list of active carts in reverse chronological order by creation date.
+// ToGetRequestInformation returns a list of active carts. By default, carts are sorted by creation date in descending order.
 // returns a *RequestInformation when successful
 func (m *CartsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[CartsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

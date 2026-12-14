@@ -19,6 +19,9 @@ type DestinationsRequestBuilderGetQueryParameters struct {
 	After  *string "uriparametername:\"after\""
 	Before *string "uriparametername:\"before\""
 	// Returns only destinations linked to this event ID.
+	Event *string "uriparametername:\"event\""
+	// Deprecated: use `event` instead.
+	// Deprecated:
 	EventId *string "uriparametername:\"eventId\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
@@ -40,7 +43,7 @@ func (m *DestinationsRequestBuilder) ById(id string) *DestinationsDestinationsIt
 // NewDestinationsRequestBuilderInternal instantiates a new DestinationsRequestBuilder and sets the default values.
 func NewDestinationsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *DestinationsRequestBuilder {
 	m := &DestinationsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,eventId*,limit*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/destinations{?after*,before*,event*,eventId*,limit*}", pathParameters),
 	}
 	return m
 }

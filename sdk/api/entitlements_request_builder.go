@@ -21,8 +21,13 @@ type EntitlementsRequestBuilderGetQueryParameters struct {
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Returns only entitlements linked to this plan ID.
+	Plan *string "uriparametername:\"plan\""
+	// Deprecated: use `plan` instead.
+	// Deprecated:
 	PlanId *string "uriparametername:\"planId\""
 	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.entitlements.item collection
@@ -47,7 +52,7 @@ func (m *EntitlementsRequestBuilder) Check() *EntitlementsCheckRequestBuilder {
 // NewEntitlementsRequestBuilderInternal instantiates a new EntitlementsRequestBuilder and sets the default values.
 func NewEntitlementsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *EntitlementsRequestBuilder {
 	m := &EntitlementsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,planId*,search*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*,sort*}", pathParameters),
 	}
 	return m
 }

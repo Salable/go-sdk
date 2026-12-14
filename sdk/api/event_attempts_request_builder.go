@@ -16,8 +16,12 @@ type EventAttemptsRequestBuilder struct {
 
 // EventAttemptsRequestBuilderGetQueryParameters list Event Attempts
 type EventAttemptsRequestBuilderGetQueryParameters struct {
-	After         *string "uriparametername:\"after\""
-	Before        *string "uriparametername:\"before\""
+	After  *string "uriparametername:\"after\""
+	Before *string "uriparametername:\"before\""
+	// Filter by destination ID.
+	Destination *string "uriparametername:\"destination\""
+	// Deprecated: use `destination` instead.
+	// Deprecated:
 	DestinationId *string "uriparametername:\"destinationId\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
@@ -26,7 +30,7 @@ type EventAttemptsRequestBuilderGetQueryParameters struct {
 // NewEventAttemptsRequestBuilderInternal instantiates a new EventAttemptsRequestBuilder and sets the default values.
 func NewEventAttemptsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *EventAttemptsRequestBuilder {
 	m := &EventAttemptsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destinationId*,limit*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/event-attempts{?after*,before*,destination*,destinationId*,limit*}", pathParameters),
 	}
 	return m
 }

@@ -21,8 +21,14 @@ type OwnersRequestBuilderGetQueryParameters struct {
 	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []ib2c05b09f03939be09f92f8504c41905ae9df4b93a14a99dc060256762fdcaa4.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit            *int32  "uriparametername:\"limit\""
-	Search           *string "uriparametername:\"search\""
+	Limit  *int32  "uriparametername:\"limit\""
+	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, value:asc, value:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
+	// Filter by Stripe customer ID.
+	StripeCustomer *string "uriparametername:\"stripeCustomer\""
+	// Deprecated: use `stripeCustomer` instead.
+	// Deprecated:
 	StripeCustomerId *string "uriparametername:\"stripeCustomerId\""
 }
 
@@ -42,7 +48,7 @@ func (m *OwnersRequestBuilder) ById(id string) *OwnersOwnersItemRequestBuilder {
 // NewOwnersRequestBuilderInternal instantiates a new OwnersRequestBuilder and sets the default values.
 func NewOwnersRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *OwnersRequestBuilder {
 	m := &OwnersRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomerId*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,sort*,stripeCustomer*,stripeCustomerId*}", pathParameters),
 	}
 	return m
 }
@@ -87,12 +93,60 @@ func (m *OwnersRequestBuilder) Get(ctx context.Context, requestConfiguration *i2
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetOwnerListSchemaable), nil
 }
 
+// Post create Owner
+// returns a CreateOwnerResponseSchemaable when successful
+// returns a ErrorResponseBody error when the service returns a 400 status code
+// returns a ErrorResponseBody error when the service returns a 401 status code
+// returns a ErrorResponseBody error when the service returns a 403 status code
+// returns a ErrorResponseBody error when the service returns a 404 status code
+// returns a ErrorResponseBody error when the service returns a 405 status code
+// returns a ErrorResponseBody error when the service returns a 409 status code
+// returns a ErrorResponseBody error when the service returns a 429 status code
+// returns a ErrorResponseBody error when the service returns a 500 status code
+func (m *OwnersRequestBuilder) Post(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateOwnerRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateOwnerResponseSchemaable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"409": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateCreateOwnerResponseSchemaFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateOwnerResponseSchemaable), nil
+}
+
 // ToGetRequestInformation list Owners
 // returns a *RequestInformation when successful
 func (m *OwnersRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[OwnersRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
 	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
+}
+
+// ToPostRequestInformation create Owner
+// returns a *RequestInformation when successful
+func (m *OwnersRequestBuilder) ToPostRequestInformation(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateOwnerRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
+	if err != nil {
+		return nil, err
+	}
 	return requestInfo, nil
 }
 

@@ -13,11 +13,15 @@ const (
 	USAGE_RECORDED_GETTYPESQUERYPARAMETERTYPE
 	RECEIPT_CREATED_GETTYPESQUERYPARAMETERTYPE
 	OWNER_UPDATED_GETTYPESQUERYPARAMETERTYPE
+	TOKENS_ACCRUED_GETTYPESQUERYPARAMETERTYPE
+	TOKENS_CONSUMED_GETTYPESQUERYPARAMETERTYPE
+	TOKENS_OVERAGE_GETTYPESQUERYPARAMETERTYPE
+	TOKENS_EXPIRED_GETTYPESQUERYPARAMETERTYPE
 	PING_GETTYPESQUERYPARAMETERTYPE
 )
 
 func (i GetTypesQueryParameterType) String() string {
-	return []string{"subscription_created", "subscription_updated", "subscription_cancelled", "usage_finalised", "usage_recorded", "receipt_created", "owner_updated", "ping"}[i]
+	return []string{"subscription_created", "subscription_updated", "subscription_cancelled", "usage_finalised", "usage_recorded", "receipt_created", "owner_updated", "tokens_accrued", "tokens_consumed", "tokens_overage", "tokens_expired", "ping"}[i]
 }
 
 func ParseGetTypesQueryParameterType(v string) (any, error) {
@@ -37,6 +41,14 @@ func ParseGetTypesQueryParameterType(v string) (any, error) {
 		result = RECEIPT_CREATED_GETTYPESQUERYPARAMETERTYPE
 	case "owner_updated":
 		result = OWNER_UPDATED_GETTYPESQUERYPARAMETERTYPE
+	case "tokens_accrued":
+		result = TOKENS_ACCRUED_GETTYPESQUERYPARAMETERTYPE
+	case "tokens_consumed":
+		result = TOKENS_CONSUMED_GETTYPESQUERYPARAMETERTYPE
+	case "tokens_overage":
+		result = TOKENS_OVERAGE_GETTYPESQUERYPARAMETERTYPE
+	case "tokens_expired":
+		result = TOKENS_EXPIRED_GETTYPESQUERYPARAMETERTYPE
 	case "ping":
 		result = PING_GETTYPESQUERYPARAMETERTYPE
 	default:

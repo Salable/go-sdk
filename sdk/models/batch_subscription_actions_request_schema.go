@@ -10,13 +10,17 @@ import (
 type BatchSubscriptionActionsRequestSchema struct {
 	// The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
 	action *BatchSubscriptionActionsRequestSchema_action
-	// The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+	// For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+	prorate *bool
+	// The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
 	subscriptionIds []string
 }
 
 // NewBatchSubscriptionActionsRequestSchema instantiates a new BatchSubscriptionActionsRequestSchema and sets the default values.
 func NewBatchSubscriptionActionsRequestSchema() *BatchSubscriptionActionsRequestSchema {
 	m := &BatchSubscriptionActionsRequestSchema{}
+	prorateValue := true
+	m.SetProrate(&prorateValue)
 	return m
 }
 
@@ -46,6 +50,16 @@ func (m *BatchSubscriptionActionsRequestSchema) GetFieldDeserializers() map[stri
 		}
 		return nil
 	}
+	res["prorate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProrate(val)
+		}
+		return nil
+	}
 	res["subscriptionIds"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
@@ -65,7 +79,13 @@ func (m *BatchSubscriptionActionsRequestSchema) GetFieldDeserializers() map[stri
 	return res
 }
 
-// GetSubscriptionIds gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+// GetProrate gets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+// returns a *bool when successful
+func (m *BatchSubscriptionActionsRequestSchema) GetProrate() *bool {
+	return m.prorate
+}
+
+// GetSubscriptionIds gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
 // returns a []string when successful
 func (m *BatchSubscriptionActionsRequestSchema) GetSubscriptionIds() []string {
 	return m.subscriptionIds
@@ -76,6 +96,12 @@ func (m *BatchSubscriptionActionsRequestSchema) Serialize(writer i878a80d2330e89
 	if m.GetAction() != nil {
 		cast := (*m.GetAction()).String()
 		err := writer.WriteStringValue("action", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("prorate", m.GetProrate())
 		if err != nil {
 			return err
 		}
@@ -94,7 +120,12 @@ func (m *BatchSubscriptionActionsRequestSchema) SetAction(value *BatchSubscripti
 	m.action = value
 }
 
-// SetSubscriptionIds sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+// SetProrate sets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+func (m *BatchSubscriptionActionsRequestSchema) SetProrate(value *bool) {
+	m.prorate = value
+}
+
+// SetSubscriptionIds sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
 func (m *BatchSubscriptionActionsRequestSchema) SetSubscriptionIds(value []string) {
 	m.subscriptionIds = value
 }
@@ -102,7 +133,9 @@ func (m *BatchSubscriptionActionsRequestSchema) SetSubscriptionIds(value []strin
 type BatchSubscriptionActionsRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAction() *BatchSubscriptionActionsRequestSchema_action
+	GetProrate() *bool
 	GetSubscriptionIds() []string
 	SetAction(value *BatchSubscriptionActionsRequestSchema_action)
+	SetProrate(value *bool)
 	SetSubscriptionIds(value []string)
 }

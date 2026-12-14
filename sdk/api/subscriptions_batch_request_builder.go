@@ -29,7 +29,7 @@ func NewSubscriptionsBatchRequestBuilder(rawUrl string, requestAdapter i2ae4187f
 	return NewSubscriptionsBatchRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+// Post perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
 // returns a BatchSubscriptionActionsResponseSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -62,7 +62,7 @@ func (m *SubscriptionsBatchRequestBuilder) Post(ctx context.Context, body ia38c1
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchSubscriptionActionsResponseSchemaable), nil
 }
 
-// ToPostRequestInformation perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+// ToPostRequestInformation perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
 // returns a *RequestInformation when successful
 func (m *SubscriptionsBatchRequestBuilder) ToPostRequestInformation(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchSubscriptionActionsRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

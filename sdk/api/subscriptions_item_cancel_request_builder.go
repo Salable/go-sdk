@@ -29,7 +29,7 @@ func NewSubscriptionsItemCancelRequestBuilder(rawUrl string, requestAdapter i2ae
 	return NewSubscriptionsItemCancelRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+// Post cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
@@ -37,8 +37,8 @@ func NewSubscriptionsItemCancelRequestBuilder(rawUrl string, requestAdapter i2ae
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
-func (m *SubscriptionsItemCancelRequestBuilder) Post(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
-	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
+func (m *SubscriptionsItemCancelRequestBuilder) Post(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CancelSubscriptionRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
 		return err
 	}
@@ -58,12 +58,16 @@ func (m *SubscriptionsItemCancelRequestBuilder) Post(ctx context.Context, reques
 	return nil
 }
 
-// ToPostRequestInformation cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+// ToPostRequestInformation cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
 // returns a *RequestInformation when successful
-func (m *SubscriptionsItemCancelRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+func (m *SubscriptionsItemCancelRequestBuilder) ToPostRequestInformation(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CancelSubscriptionRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
 	requestInfo.Headers.TryAdd("Accept", "application/json")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
+	if err != nil {
+		return nil, err
+	}
 	return requestInfo, nil
 }
 

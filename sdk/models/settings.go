@@ -32,8 +32,77 @@ type Settings struct {
 	productId *string
 	// The successUrl property
 	successUrl *string
+	// The trialCardBehaviour property
+	trialCardBehaviour Settings_Settings_trialCardBehaviourable
 	// The updatedAt property
 	updatedAt *string
+}
+
+// Settings_Settings_trialCardBehaviour composed type wrapper for classes string
+type Settings_Settings_trialCardBehaviour struct {
+	// Composed type representation for type string
+	string *string
+}
+
+// NewSettings_Settings_trialCardBehaviour instantiates a new Settings_Settings_trialCardBehaviour and sets the default values.
+func NewSettings_Settings_trialCardBehaviour() *Settings_Settings_trialCardBehaviour {
+	m := &Settings_Settings_trialCardBehaviour{}
+	return m
+}
+
+// CreateSettings_Settings_trialCardBehaviourFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateSettings_Settings_trialCardBehaviourFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewSettings_Settings_trialCardBehaviour()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		}
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *Settings_Settings_trialCardBehaviour) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *Settings_Settings_trialCardBehaviour) GetIsComposedType() bool {
+	return true
+}
+
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *Settings_Settings_trialCardBehaviour) GetString() *string {
+	return m.string
+}
+
+// Serialize serializes information the current object
+func (m *Settings_Settings_trialCardBehaviour) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetString sets the string property value. Composed type representation for type string
+func (m *Settings_Settings_trialCardBehaviour) SetString(value *string) {
+	m.string = value
+}
+
+type Settings_Settings_trialCardBehaviourable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetString() *string
+	SetString(value *string)
 }
 
 // NewSettings instantiates a new Settings and sets the default values.
@@ -214,6 +283,16 @@ func (m *Settings) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
+	res["trialCardBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateSettings_Settings_trialCardBehaviourFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTrialCardBehaviour(val.(Settings_Settings_trialCardBehaviourable))
+		}
+		return nil
+	}
 	res["updatedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -255,6 +334,12 @@ func (m *Settings) GetProductId() *string {
 // returns a *string when successful
 func (m *Settings) GetSuccessUrl() *string {
 	return m.successUrl
+}
+
+// GetTrialCardBehaviour gets the trialCardBehaviour property value. The trialCardBehaviour property
+// returns a Settings_Settings_trialCardBehaviourable when successful
+func (m *Settings) GetTrialCardBehaviour() Settings_Settings_trialCardBehaviourable {
+	return m.trialCardBehaviour
 }
 
 // GetUpdatedAt gets the updatedAt property value. The updatedAt property
@@ -338,6 +423,12 @@ func (m *Settings) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 		}
 	}
 	{
+		err := writer.WriteObjectValue("trialCardBehaviour", m.GetTrialCardBehaviour())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("updatedAt", m.GetUpdatedAt())
 		if err != nil {
 			return err
@@ -406,6 +497,11 @@ func (m *Settings) SetSuccessUrl(value *string) {
 	m.successUrl = value
 }
 
+// SetTrialCardBehaviour sets the trialCardBehaviour property value. The trialCardBehaviour property
+func (m *Settings) SetTrialCardBehaviour(value Settings_Settings_trialCardBehaviourable) {
+	m.trialCardBehaviour = value
+}
+
 // SetUpdatedAt sets the updatedAt property value. The updatedAt property
 func (m *Settings) SetUpdatedAt(value *string) {
 	m.updatedAt = value
@@ -425,6 +521,7 @@ type Settingsable interface {
 	GetPastDueEntitlements() *bool
 	GetProductId() *string
 	GetSuccessUrl() *string
+	GetTrialCardBehaviour() Settings_Settings_trialCardBehaviourable
 	GetUpdatedAt() *string
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
@@ -438,5 +535,6 @@ type Settingsable interface {
 	SetPastDueEntitlements(value *bool)
 	SetProductId(value *string)
 	SetSuccessUrl(value *string)
+	SetTrialCardBehaviour(value Settings_Settings_trialCardBehaviourable)
 	SetUpdatedAt(value *string)
 }

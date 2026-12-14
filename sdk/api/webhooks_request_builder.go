@@ -15,9 +15,17 @@ type WebhooksRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// WebhooksRequestBuilderGetQueryParameters response is sorted by createdAt in descending order. The pagination is cursor based.
+// WebhooksRequestBuilderGetQueryParameters response defaults to createdAt in descending order. The pagination is cursor based.
 type WebhooksRequestBuilderGetQueryParameters struct {
+	// Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
+	After *string "uriparametername:\"after\""
+	// Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
+	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []i84237c4796a9ae423d325b66c402b2b580f77904f6cbe3ca95a5d61eb3d74fbf.GetExpandQueryParameterType "uriparametername:\"expand\""
+	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+	Limit *int32 "uriparametername:\"limit\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, url:asc, url:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.webhooks.item collection
@@ -36,7 +44,7 @@ func (m *WebhooksRequestBuilder) ById(id string) *WebhooksWebhooksItemRequestBui
 // NewWebhooksRequestBuilderInternal instantiates a new WebhooksRequestBuilder and sets the default values.
 func NewWebhooksRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *WebhooksRequestBuilder {
 	m := &WebhooksRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/webhooks{?expand}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/webhooks{?after*,before*,expand,limit*,sort*}", pathParameters),
 	}
 	return m
 }
@@ -48,7 +56,7 @@ func NewWebhooksRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
 	return NewWebhooksRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get response is sorted by createdAt in descending order. The pagination is cursor based.
+// Get response defaults to createdAt in descending order. The pagination is cursor based.
 // returns a GetWebhookListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -114,7 +122,7 @@ func (m *WebhooksRequestBuilder) Post(ctx context.Context, body ia38c1b703f69624
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateWebhookRequestResponseSchemaable), nil
 }
 
-// ToGetRequestInformation response is sorted by createdAt in descending order. The pagination is cursor based.
+// ToGetRequestInformation response defaults to createdAt in descending order. The pagination is cursor based.
 // returns a *RequestInformation when successful
 func (m *WebhooksRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[WebhooksRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

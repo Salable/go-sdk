@@ -33,9 +33,111 @@ type UpdateLineItemRequestSchemaMetered struct {
 	// The slug property
 	slug *string
 	// The tiersMode property
-	tiersMode *UpdateLineItemRequestSchemaMetered_tiersMode
+	tiersMode UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable
+	// The tokenExpiryDays property
+	tokenExpiryDays i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenQuantity property
+	tokenQuantity i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenResetBehaviour property
+	tokenResetBehaviour i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenSlug property
+	tokenSlug i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The unitLabel property
 	unitLabel *string
+}
+
+// UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode composed type wrapper for classes string, UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+type UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode struct {
+	// Composed type representation for type string
+	string *string
+	// Composed type representation for type UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+	updateLineItemRequestSchemaMetered_tiersModeMember1 UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+}
+
+// NewUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode instantiates a new UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode and sets the default values.
+func NewUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode() *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode {
+	m := &UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode{}
+	return m
+}
+
+// CreateUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaMetered_tiersModeMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(UpdateLineItemRequestSchemaMetered_tiersModeMember1able); ok {
+				result.SetUpdateLineItemRequestSchemaMeteredTiersModeMember1(cast)
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) GetIsComposedType() bool {
+	return true
+}
+
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) GetString() *string {
+	return m.string
+}
+
+// GetUpdateLineItemRequestSchemaMeteredTiersModeMember1 gets the UpdateLineItemRequestSchemaMetered_tiersModeMember1 property value. Composed type representation for type UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+// returns a UpdateLineItemRequestSchemaMetered_tiersModeMember1able when successful
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) GetUpdateLineItemRequestSchemaMeteredTiersModeMember1() UpdateLineItemRequestSchemaMetered_tiersModeMember1able {
+	return m.updateLineItemRequestSchemaMetered_tiersModeMember1
+}
+
+// Serialize serializes information the current object
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetUpdateLineItemRequestSchemaMeteredTiersModeMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaMeteredTiersModeMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetString sets the string property value. Composed type representation for type string
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) SetString(value *string) {
+	m.string = value
+}
+
+// SetUpdateLineItemRequestSchemaMeteredTiersModeMember1 sets the UpdateLineItemRequestSchemaMetered_tiersModeMember1 property value. Composed type representation for type UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+func (m *UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersMode) SetUpdateLineItemRequestSchemaMeteredTiersModeMember1(value UpdateLineItemRequestSchemaMetered_tiersModeMember1able) {
+	m.updateLineItemRequestSchemaMetered_tiersModeMember1 = value
+}
+
+type UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetString() *string
+	GetUpdateLineItemRequestSchemaMeteredTiersModeMember1() UpdateLineItemRequestSchemaMetered_tiersModeMember1able
+	SetString(value *string)
+	SetUpdateLineItemRequestSchemaMeteredTiersModeMember1(value UpdateLineItemRequestSchemaMetered_tiersModeMember1able)
 }
 
 // NewUpdateLineItemRequestSchemaMetered instantiates a new UpdateLineItemRequestSchemaMetered and sets the default values.
@@ -193,12 +295,52 @@ func (m *UpdateLineItemRequestSchemaMetered) GetFieldDeserializers() map[string]
 		return nil
 	}
 	res["tiersMode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseUpdateLineItemRequestSchemaMetered_tiersMode)
+		val, err := n.GetObjectValue(CreateUpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTiersMode(val.(*UpdateLineItemRequestSchemaMetered_tiersMode))
+			m.SetTiersMode(val.(UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable))
+		}
+		return nil
+	}
+	res["tokenExpiryDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenExpiryDays(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenQuantity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenQuantity(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenResetBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenResetBehaviour(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenSlug"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenSlug(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
 		}
 		return nil
 	}
@@ -276,9 +418,33 @@ func (m *UpdateLineItemRequestSchemaMetered) GetSlug() *string {
 }
 
 // GetTiersMode gets the tiersMode property value. The tiersMode property
-// returns a *UpdateLineItemRequestSchemaMetered_tiersMode when successful
-func (m *UpdateLineItemRequestSchemaMetered) GetTiersMode() *UpdateLineItemRequestSchemaMetered_tiersMode {
+// returns a UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable when successful
+func (m *UpdateLineItemRequestSchemaMetered) GetTiersMode() UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable {
 	return m.tiersMode
+}
+
+// GetTokenExpiryDays gets the tokenExpiryDays property value. The tokenExpiryDays property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaMetered) GetTokenExpiryDays() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenExpiryDays
+}
+
+// GetTokenQuantity gets the tokenQuantity property value. The tokenQuantity property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaMetered) GetTokenQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenQuantity
+}
+
+// GetTokenResetBehaviour gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaMetered) GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenResetBehaviour
+}
+
+// GetTokenSlug gets the tokenSlug property value. The tokenSlug property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaMetered) GetTokenSlug() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenSlug
 }
 
 // GetUnitLabel gets the unitLabel property value. The unitLabel property
@@ -363,9 +529,32 @@ func (m *UpdateLineItemRequestSchemaMetered) Serialize(writer i878a80d2330e89d26
 			return err
 		}
 	}
-	if m.GetTiersMode() != nil {
-		cast := (*m.GetTiersMode()).String()
-		err := writer.WriteStringValue("tiersMode", &cast)
+	{
+		err := writer.WriteObjectValue("tiersMode", m.GetTiersMode())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenExpiryDays", m.GetTokenExpiryDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenQuantity", m.GetTokenQuantity())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenResetBehaviour", m.GetTokenResetBehaviour())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenSlug", m.GetTokenSlug())
 		if err != nil {
 			return err
 		}
@@ -440,8 +629,28 @@ func (m *UpdateLineItemRequestSchemaMetered) SetSlug(value *string) {
 }
 
 // SetTiersMode sets the tiersMode property value. The tiersMode property
-func (m *UpdateLineItemRequestSchemaMetered) SetTiersMode(value *UpdateLineItemRequestSchemaMetered_tiersMode) {
+func (m *UpdateLineItemRequestSchemaMetered) SetTiersMode(value UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable) {
 	m.tiersMode = value
+}
+
+// SetTokenExpiryDays sets the tokenExpiryDays property value. The tokenExpiryDays property
+func (m *UpdateLineItemRequestSchemaMetered) SetTokenExpiryDays(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenExpiryDays = value
+}
+
+// SetTokenQuantity sets the tokenQuantity property value. The tokenQuantity property
+func (m *UpdateLineItemRequestSchemaMetered) SetTokenQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenQuantity = value
+}
+
+// SetTokenResetBehaviour sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+func (m *UpdateLineItemRequestSchemaMetered) SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenResetBehaviour = value
+}
+
+// SetTokenSlug sets the tokenSlug property value. The tokenSlug property
+func (m *UpdateLineItemRequestSchemaMetered) SetTokenSlug(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenSlug = value
 }
 
 // SetUnitLabel sets the unitLabel property value. The unitLabel property
@@ -463,7 +672,11 @@ type UpdateLineItemRequestSchemaMeteredable interface {
 	GetNickname() *string
 	GetPriceType() *string
 	GetSlug() *string
-	GetTiersMode() *UpdateLineItemRequestSchemaMetered_tiersMode
+	GetTiersMode() UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable
+	GetTokenExpiryDays() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenSlug() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetUnitLabel() *string
 	SetAllowChangingQuantity(value *bool)
 	SetBillingScheme(value *UpdateLineItemRequestSchemaMetered_billingScheme)
@@ -477,6 +690,10 @@ type UpdateLineItemRequestSchemaMeteredable interface {
 	SetNickname(value *string)
 	SetPriceType(value *string)
 	SetSlug(value *string)
-	SetTiersMode(value *UpdateLineItemRequestSchemaMetered_tiersMode)
+	SetTiersMode(value UpdateLineItemRequestSchemaMetered_UpdateLineItemRequestSchemaMetered_tiersModeable)
+	SetTokenExpiryDays(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenSlug(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetUnitLabel(value *string)
 }

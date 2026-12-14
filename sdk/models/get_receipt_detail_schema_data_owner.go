@@ -14,6 +14,8 @@ type GetReceiptDetailSchemaDataOwner struct {
 	emailAddress *string
 	// The id property
 	id *string
+	// The name property
+	name *string
 	// The organisation property
 	organisation *string
 	// The stripeCustomerId property
@@ -82,6 +84,16 @@ func (m *GetReceiptDetailSchemaDataOwner) GetFieldDeserializers() map[string]fun
 		}
 		return nil
 	}
+	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetName(val)
+		}
+		return nil
+	}
 	res["organisation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -131,6 +143,12 @@ func (m *GetReceiptDetailSchemaDataOwner) GetId() *string {
 	return m.id
 }
 
+// GetName gets the name property value. The name property
+// returns a *string when successful
+func (m *GetReceiptDetailSchemaDataOwner) GetName() *string {
+	return m.name
+}
+
 // GetOrganisation gets the organisation property value. The organisation property
 // returns a *string when successful
 func (m *GetReceiptDetailSchemaDataOwner) GetOrganisation() *string {
@@ -171,6 +189,12 @@ func (m *GetReceiptDetailSchemaDataOwner) Serialize(writer i878a80d2330e89d26896
 	}
 	{
 		err := writer.WriteStringValue("id", m.GetId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
 			return err
 		}
@@ -217,6 +241,11 @@ func (m *GetReceiptDetailSchemaDataOwner) SetId(value *string) {
 	m.id = value
 }
 
+// SetName sets the name property value. The name property
+func (m *GetReceiptDetailSchemaDataOwner) SetName(value *string) {
+	m.name = value
+}
+
 // SetOrganisation sets the organisation property value. The organisation property
 func (m *GetReceiptDetailSchemaDataOwner) SetOrganisation(value *string) {
 	m.organisation = value
@@ -242,6 +271,7 @@ type GetReceiptDetailSchemaDataOwnerable interface {
 	GetCreatedAt() *string
 	GetEmailAddress() *string
 	GetId() *string
+	GetName() *string
 	GetOrganisation() *string
 	GetStripeCustomerId() *string
 	GetUpdatedAt() *string
@@ -249,6 +279,7 @@ type GetReceiptDetailSchemaDataOwnerable interface {
 	SetCreatedAt(value *string)
 	SetEmailAddress(value *string)
 	SetId(value *string)
+	SetName(value *string)
 	SetOrganisation(value *string)
 	SetStripeCustomerId(value *string)
 	SetUpdatedAt(value *string)

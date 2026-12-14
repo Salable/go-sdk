@@ -87,6 +87,12 @@ func (m *ApiRequestBuilder) Events() *EventsRequestBuilder {
 	return NewEventsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// EventTypes the eventTypes property
+// returns a *EventTypesRequestBuilder when successful
+func (m *ApiRequestBuilder) EventTypes() *EventTypesRequestBuilder {
+	return NewEventTypesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Grantees the grantees property
 // returns a *GranteesRequestBuilder when successful
 func (m *ApiRequestBuilder) Grantees() *GranteesRequestBuilder {
@@ -145,6 +151,12 @@ func (m *ApiRequestBuilder) Prices() *PricesRequestBuilder {
 // returns a *ProductsRequestBuilder when successful
 func (m *ApiRequestBuilder) Products() *ProductsRequestBuilder {
 	return NewProductsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ReceiptItems the receiptItems property
+// returns a *ReceiptItemsRequestBuilder when successful
+func (m *ApiRequestBuilder) ReceiptItems() *ReceiptItemsRequestBuilder {
+	return NewReceiptItemsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Receipts the receipts property

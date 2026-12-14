@@ -25,7 +25,7 @@ type SubscriptionPlansRequestBuilderGetQueryParameters struct {
 	Expand []i5270e4a05dba71de90ab909fd535a96e51c40313607ef7abbe5c894eb2315fd1.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
-	// Returns only subscription plans belonging to this owner.
+	// Returns only subscription plans belonging to this owner ID or value.
 	Owner *string "uriparametername:\"owner\""
 	// Accepts a comma-separated list of plan IDs. Returns subscription plans linked to any of the specified plan IDs.
 	Plans []string "uriparametername:\"plans\""

@@ -9,10 +9,11 @@ const (
 	FLAT_RATE_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE SavePlanRequestSchemaLineItems_priceType = iota
 	PER_SEAT_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
 	METERED_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
+	TOKEN_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
 )
 
 func (i SavePlanRequestSchemaLineItems_priceType) String() string {
-	return []string{"flat_rate", "per_seat", "metered"}[i]
+	return []string{"flat_rate", "per_seat", "metered", "token"}[i]
 }
 
 func ParseSavePlanRequestSchemaLineItems_priceType(v string) (any, error) {
@@ -24,6 +25,8 @@ func ParseSavePlanRequestSchemaLineItems_priceType(v string) (any, error) {
 		result = PER_SEAT_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
 	case "metered":
 		result = METERED_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
+	case "token":
+		result = TOKEN_SAVEPLANREQUESTSCHEMALINEITEMS_PRICETYPE
 	default:
 		return nil, nil
 	}

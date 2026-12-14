@@ -30,6 +30,8 @@ type Plan struct {
 	product ProductObjectable
 	// The productId property
 	productId *string
+	// The tierTag property
+	tierTag PlanTierTagable
 	// The tierTagId property
 	tierTagId *string
 	// The trialPeriodDays property
@@ -173,6 +175,16 @@ func (m *Plan) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
+	res["tierTag"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreatePlanTierTagFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTierTag(val.(PlanTierTagable))
+		}
+		return nil
+	}
 	res["tierTagId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -254,6 +266,12 @@ func (m *Plan) GetProductId() *string {
 	return m.productId
 }
 
+// GetTierTag gets the tierTag property value. The tierTag property
+// returns a PlanTierTagable when successful
+func (m *Plan) GetTierTag() PlanTierTagable {
+	return m.tierTag
+}
+
 // GetTierTagId gets the tierTagId property value. The tierTagId property
 // returns a *string when successful
 func (m *Plan) GetTierTagId() *string {
@@ -330,6 +348,12 @@ func (m *Plan) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 	}
 	{
 		err := writer.WriteStringValue("productId", m.GetProductId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tierTag", m.GetTierTag())
 		if err != nil {
 			return err
 		}
@@ -416,6 +440,11 @@ func (m *Plan) SetProductId(value *string) {
 	m.productId = value
 }
 
+// SetTierTag sets the tierTag property value. The tierTag property
+func (m *Plan) SetTierTag(value PlanTierTagable) {
+	m.tierTag = value
+}
+
 // SetTierTagId sets the tierTagId property value. The tierTagId property
 func (m *Plan) SetTierTagId(value *string) {
 	m.tierTagId = value
@@ -444,6 +473,7 @@ type Planable interface {
 	GetOrganisation() *string
 	GetProduct() ProductObjectable
 	GetProductId() *string
+	GetTierTag() PlanTierTagable
 	GetTierTagId() *string
 	GetTrialPeriodDays() *int32
 	GetUpdatedAt() *string
@@ -457,6 +487,7 @@ type Planable interface {
 	SetOrganisation(value *string)
 	SetProduct(value ProductObjectable)
 	SetProductId(value *string)
+	SetTierTag(value PlanTierTagable)
 	SetTierTagId(value *string)
 	SetTrialPeriodDays(value *int32)
 	SetUpdatedAt(value *string)

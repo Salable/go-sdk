@@ -29,7 +29,7 @@ func NewTokensConsumeRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
 	return NewTokensConsumeRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+// Post consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
@@ -62,7 +62,7 @@ func (m *TokensConsumeRequestBuilder) Post(ctx context.Context, body ia38c1b703f
 	return nil
 }
 
-// ToPostRequestInformation consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+// ToPostRequestInformation consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
 // returns a *RequestInformation when successful
 func (m *TokensConsumeRequestBuilder) ToPostRequestInformation(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.ConsumeTokenRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

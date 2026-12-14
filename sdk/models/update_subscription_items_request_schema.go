@@ -8,7 +8,7 @@ import (
 )
 
 type UpdateSubscriptionItemsRequestSchema struct {
-	// The list of plan changes to apply to the subscription.
+	// The list of plan changes to apply to the subscription. Maximum of 100 items per request.
 	items []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable
 	// Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
 	proration *UpdateSubscriptionItemsRequestSchema_proration
@@ -182,7 +182,7 @@ func (m *UpdateSubscriptionItemsRequestSchema) GetFieldDeserializers() map[strin
 	return res
 }
 
-// GetItems gets the items property value. The list of plan changes to apply to the subscription.
+// GetItems gets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
 // returns a []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable when successful
 func (m *UpdateSubscriptionItemsRequestSchema) GetItems() []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable {
 	return m.items
@@ -218,7 +218,7 @@ func (m *UpdateSubscriptionItemsRequestSchema) Serialize(writer i878a80d2330e89d
 	return nil
 }
 
-// SetItems sets the items property value. The list of plan changes to apply to the subscription.
+// SetItems sets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
 func (m *UpdateSubscriptionItemsRequestSchema) SetItems(value []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable) {
 	m.items = value
 }

@@ -15,12 +15,14 @@ type EventsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// EventsRequestBuilderGetQueryParameters response is sorted by createdAt in descending order.
+// EventsRequestBuilderGetQueryParameters by default, the response is sorted by createdAt in descending order.
 type EventsRequestBuilderGetQueryParameters struct {
 	After  *string "uriparametername:\"after\""
 	Before *string "uriparametername:\"before\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit *int32                                                                                         "uriparametername:\"limit\""
+	Limit *int32 "uriparametername:\"limit\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, type:asc, type:desc, createdAt:asc, createdAt:desc.
+	Sort  *string                                                                                        "uriparametername:\"sort\""
 	Types []i4cac71f832b71d03a7f23a35eaf49f79ab832beb26c76fbbe6965707d580388b.GetTypesQueryParameterType "uriparametername:\"types\""
 }
 
@@ -40,7 +42,7 @@ func (m *EventsRequestBuilder) ById(id string) *EventsEventsItemRequestBuilder {
 // NewEventsRequestBuilderInternal instantiates a new EventsRequestBuilder and sets the default values.
 func NewEventsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *EventsRequestBuilder {
 	m := &EventsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/events{?after*,before*,limit*,types}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/events{?after*,before*,limit*,sort*,types}", pathParameters),
 	}
 	return m
 }
@@ -52,7 +54,7 @@ func NewEventsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371c
 	return NewEventsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get response is sorted by createdAt in descending order.
+// Get by default, the response is sorted by createdAt in descending order.
 // returns a GetEventListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -85,7 +87,7 @@ func (m *EventsRequestBuilder) Get(ctx context.Context, requestConfiguration *i2
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetEventListSchemaable), nil
 }
 
-// ToGetRequestInformation response is sorted by createdAt in descending order.
+// ToGetRequestInformation by default, the response is sorted by createdAt in descending order.
 // returns a *RequestInformation when successful
 func (m *EventsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[EventsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

@@ -10,8 +10,13 @@ import (
 type UpdateOwnerRequestSchema struct {
 	// The email property
 	email *string
-	// The owner property
+	// A readable name to identify the owner.
+	name *string
+	// Deprecated: use `value` instead.
+	// Deprecated:
 	owner *string
+	// The unique value used to identify the owner.
+	value *string
 }
 
 // NewUpdateOwnerRequestSchema instantiates a new UpdateOwnerRequestSchema and sets the default values.
@@ -46,6 +51,16 @@ func (m *UpdateOwnerRequestSchema) GetFieldDeserializers() map[string]func(i878a
 		}
 		return nil
 	}
+	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetName(val)
+		}
+		return nil
+	}
 	res["owner"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -56,13 +71,36 @@ func (m *UpdateOwnerRequestSchema) GetFieldDeserializers() map[string]func(i878a
 		}
 		return nil
 	}
+	res["value"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetValue(val)
+		}
+		return nil
+	}
 	return res
 }
 
-// GetOwner gets the owner property value. The owner property
+// GetName gets the name property value. A readable name to identify the owner.
+// returns a *string when successful
+func (m *UpdateOwnerRequestSchema) GetName() *string {
+	return m.name
+}
+
+// GetOwner gets the owner property value. Deprecated: use `value` instead.
+// Deprecated:
 // returns a *string when successful
 func (m *UpdateOwnerRequestSchema) GetOwner() *string {
 	return m.owner
+}
+
+// GetValue gets the value property value. The unique value used to identify the owner.
+// returns a *string when successful
+func (m *UpdateOwnerRequestSchema) GetValue() *string {
+	return m.value
 }
 
 // Serialize serializes information the current object
@@ -74,7 +112,19 @@ func (m *UpdateOwnerRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
+		err := writer.WriteStringValue("name", m.GetName())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("owner", m.GetOwner())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("value", m.GetValue())
 		if err != nil {
 			return err
 		}
@@ -87,15 +137,30 @@ func (m *UpdateOwnerRequestSchema) SetEmail(value *string) {
 	m.email = value
 }
 
-// SetOwner sets the owner property value. The owner property
+// SetName sets the name property value. A readable name to identify the owner.
+func (m *UpdateOwnerRequestSchema) SetName(value *string) {
+	m.name = value
+}
+
+// SetOwner sets the owner property value. Deprecated: use `value` instead.
+// Deprecated:
 func (m *UpdateOwnerRequestSchema) SetOwner(value *string) {
 	m.owner = value
+}
+
+// SetValue sets the value property value. The unique value used to identify the owner.
+func (m *UpdateOwnerRequestSchema) SetValue(value *string) {
+	m.value = value
 }
 
 type UpdateOwnerRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetEmail() *string
+	GetName() *string
 	GetOwner() *string
+	GetValue() *string
 	SetEmail(value *string)
+	SetName(value *string)
 	SetOwner(value *string)
+	SetValue(value *string)
 }

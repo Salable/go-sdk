@@ -14,10 +14,11 @@ type EntitlementsCheckRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// EntitlementsCheckRequestBuilderGetQueryParameters unlock features in your product by checking what the grantee has access to.
+// EntitlementsCheckRequestBuilderGetQueryParameters unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
 type EntitlementsCheckRequestBuilderGetQueryParameters struct {
 	GranteeId *string "uriparametername:\"granteeId\""
-	Owner     *string "uriparametername:\"owner\""
+	// Owner value to scope the entitlement check to.
+	Owner *string "uriparametername:\"owner\""
 }
 
 // NewEntitlementsCheckRequestBuilderInternal instantiates a new EntitlementsCheckRequestBuilder and sets the default values.
@@ -35,7 +36,7 @@ func NewEntitlementsCheckRequestBuilder(rawUrl string, requestAdapter i2ae4187f7
 	return NewEntitlementsCheckRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get unlock features in your product by checking what the grantee has access to.
+// Get unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
 // returns a CheckEntitlementsSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -68,7 +69,7 @@ func (m *EntitlementsCheckRequestBuilder) Get(ctx context.Context, requestConfig
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CheckEntitlementsSchemaable), nil
 }
 
-// ToGetRequestInformation unlock features in your product by checking what the grantee has access to.
+// ToGetRequestInformation unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
 // returns a *RequestInformation when successful
 func (m *EntitlementsCheckRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[EntitlementsCheckRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

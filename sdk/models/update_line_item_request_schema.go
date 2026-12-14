@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// UpdateLineItemRequestSchema composed type wrapper for classes UpdateLineItemRequestSchemaFlatRateable, UpdateLineItemRequestSchemaMeteredable, UpdateLineItemRequestSchemaPerSeatable
+// UpdateLineItemRequestSchema composed type wrapper for classes UpdateLineItemRequestSchemaFlatRateable, UpdateLineItemRequestSchemaMeteredable, UpdateLineItemRequestSchemaPerSeatable, UpdateLineItemRequestSchemaTokenable
 type UpdateLineItemRequestSchema struct {
 	// Composed type representation for type UpdateLineItemRequestSchemaFlatRateable
 	updateLineItemRequestSchemaFlatRate UpdateLineItemRequestSchemaFlatRateable
@@ -15,6 +15,8 @@ type UpdateLineItemRequestSchema struct {
 	updateLineItemRequestSchemaMetered UpdateLineItemRequestSchemaMeteredable
 	// Composed type representation for type UpdateLineItemRequestSchemaPerSeatable
 	updateLineItemRequestSchemaPerSeat UpdateLineItemRequestSchemaPerSeatable
+	// Composed type representation for type UpdateLineItemRequestSchemaTokenable
+	updateLineItemRequestSchemaToken UpdateLineItemRequestSchemaTokenable
 }
 
 // NewUpdateLineItemRequestSchema instantiates a new UpdateLineItemRequestSchema and sets the default values.
@@ -48,6 +50,13 @@ func CreateUpdateLineItemRequestSchemaFromDiscriminatorValue(parseNode i878a80d2
 			}
 			if cast, ok := val.(UpdateLineItemRequestSchemaPerSeatable); ok {
 				result.SetUpdateLineItemRequestSchemaPerSeat(cast)
+			}
+		} else if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaTokenFromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(UpdateLineItemRequestSchemaTokenable); ok {
+				result.SetUpdateLineItemRequestSchemaToken(cast)
 			}
 		}
 	}
@@ -84,6 +93,12 @@ func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaPerSeat() Up
 	return m.updateLineItemRequestSchemaPerSeat
 }
 
+// GetUpdateLineItemRequestSchemaToken gets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaTokenable
+// returns a UpdateLineItemRequestSchemaTokenable when successful
+func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaToken() UpdateLineItemRequestSchemaTokenable {
+	return m.updateLineItemRequestSchemaToken
+}
+
 // Serialize serializes information the current object
 func (m *UpdateLineItemRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetUpdateLineItemRequestSchemaFlatRate() != nil {
@@ -98,6 +113,11 @@ func (m *UpdateLineItemRequestSchema) Serialize(writer i878a80d2330e89d26896388a
 		}
 	} else if m.GetUpdateLineItemRequestSchemaPerSeat() != nil {
 		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaPerSeat())
+		if err != nil {
+			return err
+		}
+	} else if m.GetUpdateLineItemRequestSchemaToken() != nil {
+		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaToken())
 		if err != nil {
 			return err
 		}
@@ -120,12 +140,19 @@ func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaPerSeat(valu
 	m.updateLineItemRequestSchemaPerSeat = value
 }
 
+// SetUpdateLineItemRequestSchemaToken sets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaTokenable
+func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaToken(value UpdateLineItemRequestSchemaTokenable) {
+	m.updateLineItemRequestSchemaToken = value
+}
+
 type UpdateLineItemRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetUpdateLineItemRequestSchemaFlatRate() UpdateLineItemRequestSchemaFlatRateable
 	GetUpdateLineItemRequestSchemaMetered() UpdateLineItemRequestSchemaMeteredable
 	GetUpdateLineItemRequestSchemaPerSeat() UpdateLineItemRequestSchemaPerSeatable
+	GetUpdateLineItemRequestSchemaToken() UpdateLineItemRequestSchemaTokenable
 	SetUpdateLineItemRequestSchemaFlatRate(value UpdateLineItemRequestSchemaFlatRateable)
 	SetUpdateLineItemRequestSchemaMetered(value UpdateLineItemRequestSchemaMeteredable)
 	SetUpdateLineItemRequestSchemaPerSeat(value UpdateLineItemRequestSchemaPerSeatable)
+	SetUpdateLineItemRequestSchemaToken(value UpdateLineItemRequestSchemaTokenable)
 }

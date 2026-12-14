@@ -21,12 +21,19 @@ type ReceiptsRequestBuilderGetQueryParameters struct {
 	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []i5aa11437471f8269e3d227995e9cbb4ae38242cc5c317f4c6d211fde0b9b250d.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit     *int32   "uriparametername:\"limit\""
+	Limit *int32 "uriparametername:\"limit\""
+	// Filter by line item ID. Accepts a comma-separated list of line item IDs.
 	LineItems []string "uriparametername:\"lineItems\""
-	Owner     []string "uriparametername:\"owner\""
-	Search    *string  "uriparametername:\"search\""
-	Sort      *string  "uriparametername:\"sort\""
+	// Filter by owner ID. Accepts a comma-separated list of owner IDs.
+	Owner []string "uriparametername:\"owner\""
+	// Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
+	Search *string "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc.
+	Sort *string "uriparametername:\"sort\""
 	// Returns only receipts linked to this subscription ID.
+	Subscription *string "uriparametername:\"subscription\""
+	// Deprecated: use `subscription` instead.
+	// Deprecated:
 	SubscriptionId *string "uriparametername:\"subscriptionId\""
 }
 
@@ -52,7 +59,7 @@ func (m *ReceiptsRequestBuilder) ById(id string) *ReceiptsReceiptsItemRequestBui
 // NewReceiptsRequestBuilderInternal instantiates a new ReceiptsRequestBuilder and sets the default values.
 func NewReceiptsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ReceiptsRequestBuilder {
 	m := &ReceiptsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscriptionId*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscription*,subscriptionId*}", pathParameters),
 	}
 	return m
 }

@@ -15,7 +15,7 @@ type SubscriptionsRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// SubscriptionsRequestBuilderGetQueryParameters returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+// SubscriptionsRequestBuilderGetQueryParameters returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
 type SubscriptionsRequestBuilderGetQueryParameters struct {
 	// Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
 	After *string "uriparametername:\"after\""
@@ -27,21 +27,27 @@ type SubscriptionsRequestBuilderGetQueryParameters struct {
 	Id *string "uriparametername:\"id\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
-	// Returns only subscriptions belonging to this owner.
+	// Returns only subscriptions belonging to this owner ID or value.
 	Owner *string "uriparametername:\"owner\""
 	// Accepts a comma-separated list of plan IDs. Returns subscriptions that include any of the specified plan IDs.
 	Plans []string "uriparametername:\"plans\""
 	// Returns subscriptions that include a subscription plan line item linked to this price ID.
+	Price *string "uriparametername:\"price\""
+	// Deprecated: use `price` instead.
+	// Deprecated:
 	PriceId *string "uriparametername:\"priceId\""
 	// Accepts a comma-separated list of product IDs. Returns subscriptions that include a plan belonging to any of the specified product IDs.
 	Products []string "uriparametername:\"products\""
 	// Search across subscription IDs, Stripe subscription IDs, owner values, plan IDs, plan names, product IDs, product names, price IDs, and Stripe price IDs.
 	Search *string "uriparametername:\"search\""
-	// Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
 	Sort *string "uriparametername:\"sort\""
 	// Accepts a comma-separated list of statuses (eg `active,canceled`).
 	Status *string "uriparametername:\"status\""
 	// Returns subscriptions that include a subscription plan line item with this Stripe price ID.
+	StripePrice *string "uriparametername:\"stripePrice\""
+	// Deprecated: use `stripePrice` instead.
+	// Deprecated:
 	StripePriceId *string "uriparametername:\"stripePriceId\""
 }
 
@@ -67,7 +73,7 @@ func (m *SubscriptionsRequestBuilder) ById(id string) *SubscriptionsSubscription
 // NewSubscriptionsRequestBuilderInternal instantiates a new SubscriptionsRequestBuilder and sets the default values.
 func NewSubscriptionsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SubscriptionsRequestBuilder {
 	m := &SubscriptionsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,priceId*,products,search*,sort*,status*,stripePriceId*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}", pathParameters),
 	}
 	return m
 }
@@ -79,7 +85,7 @@ func NewSubscriptionsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
 	return NewSubscriptionsRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+// Get returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
 // returns a GetSubscriptionListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
@@ -119,6 +125,7 @@ func (m *SubscriptionsRequestBuilder) Get(ctx context.Context, requestConfigurat
 // returns a ErrorResponseBody error when the service returns a 403 status code
 // returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
+// returns a ErrorResponseBody error when the service returns a 409 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
 func (m *SubscriptionsRequestBuilder) Post(ctx context.Context, body ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.ApiSubscriptionsPostable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.ApiSubscriptionsPostObjectable, error) {
@@ -132,6 +139,7 @@ func (m *SubscriptionsRequestBuilder) Post(ctx context.Context, body ia38c1b703f
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
+		"409": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 	}
@@ -145,7 +153,7 @@ func (m *SubscriptionsRequestBuilder) Post(ctx context.Context, body ia38c1b703f
 	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.ApiSubscriptionsPostObjectable), nil
 }
 
-// ToGetRequestInformation returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+// ToGetRequestInformation returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
 // returns a *RequestInformation when successful
 func (m *SubscriptionsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[SubscriptionsRequestBuilderGetQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

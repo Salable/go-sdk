@@ -29,9 +29,11 @@ type DataSettings struct {
 	// The pastDueEntitlements property
 	pastDueEntitlements *bool
 	// The productId property
-	productId DataSettings_DataSettings_productIdable
+	productId *string
 	// The successUrl property
 	successUrl DataSettings_DataSettings_successUrlable
+	// The trialCardBehaviour property
+	trialCardBehaviour DataSettings_DataSettings_trialCardBehaviourable
 	// The updatedAt property
 	updatedAt *string
 }
@@ -122,92 +124,6 @@ func (m *DataSettings_DataSettings_cancelUrl) SetString(value *string) {
 	m.string = value
 }
 
-// DataSettings_DataSettings_productId composed type wrapper for classes DataSettings_productIdMember1able, string
-type DataSettings_DataSettings_productId struct {
-	// Composed type representation for type DataSettings_productIdMember1able
-	dataSettings_productIdMember1 DataSettings_productIdMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewDataSettings_DataSettings_productId instantiates a new DataSettings_DataSettings_productId and sets the default values.
-func NewDataSettings_DataSettings_productId() *DataSettings_DataSettings_productId {
-	m := &DataSettings_DataSettings_productId{}
-	return m
-}
-
-// CreateDataSettings_DataSettings_productIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateDataSettings_DataSettings_productIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewDataSettings_DataSettings_productId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateDataSettings_productIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(DataSettings_productIdMember1able); ok {
-				result.SetDataSettingsProductIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetDataSettingsProductIdMember1 gets the DataSettings_productIdMember1 property value. Composed type representation for type DataSettings_productIdMember1able
-// returns a DataSettings_productIdMember1able when successful
-func (m *DataSettings_DataSettings_productId) GetDataSettingsProductIdMember1() DataSettings_productIdMember1able {
-	return m.dataSettings_productIdMember1
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *DataSettings_DataSettings_productId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *DataSettings_DataSettings_productId) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *DataSettings_DataSettings_productId) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *DataSettings_DataSettings_productId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetDataSettingsProductIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetDataSettingsProductIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetDataSettingsProductIdMember1 sets the DataSettings_productIdMember1 property value. Composed type representation for type DataSettings_productIdMember1able
-func (m *DataSettings_DataSettings_productId) SetDataSettingsProductIdMember1(value DataSettings_productIdMember1able) {
-	m.dataSettings_productIdMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *DataSettings_DataSettings_productId) SetString(value *string) {
-	m.string = value
-}
-
 // DataSettings_DataSettings_successUrl composed type wrapper for classes DataSettings_successUrlMember1able, string
 type DataSettings_DataSettings_successUrl struct {
 	// Composed type representation for type DataSettings_successUrlMember1able
@@ -294,6 +210,67 @@ func (m *DataSettings_DataSettings_successUrl) SetString(value *string) {
 	m.string = value
 }
 
+// DataSettings_DataSettings_trialCardBehaviour composed type wrapper for classes string
+type DataSettings_DataSettings_trialCardBehaviour struct {
+	// Composed type representation for type string
+	string *string
+}
+
+// NewDataSettings_DataSettings_trialCardBehaviour instantiates a new DataSettings_DataSettings_trialCardBehaviour and sets the default values.
+func NewDataSettings_DataSettings_trialCardBehaviour() *DataSettings_DataSettings_trialCardBehaviour {
+	m := &DataSettings_DataSettings_trialCardBehaviour{}
+	return m
+}
+
+// CreateDataSettings_DataSettings_trialCardBehaviourFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateDataSettings_DataSettings_trialCardBehaviourFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewDataSettings_DataSettings_trialCardBehaviour()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		}
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *DataSettings_DataSettings_trialCardBehaviour) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *DataSettings_DataSettings_trialCardBehaviour) GetIsComposedType() bool {
+	return true
+}
+
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *DataSettings_DataSettings_trialCardBehaviour) GetString() *string {
+	return m.string
+}
+
+// Serialize serializes information the current object
+func (m *DataSettings_DataSettings_trialCardBehaviour) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetString sets the string property value. Composed type representation for type string
+func (m *DataSettings_DataSettings_trialCardBehaviour) SetString(value *string) {
+	m.string = value
+}
+
 type DataSettings_DataSettings_cancelUrlable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDataSettingsCancelUrlMember1() DataSettings_cancelUrlMember1able
@@ -302,19 +279,17 @@ type DataSettings_DataSettings_cancelUrlable interface {
 	SetString(value *string)
 }
 
-type DataSettings_DataSettings_productIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetDataSettingsProductIdMember1() DataSettings_productIdMember1able
-	GetString() *string
-	SetDataSettingsProductIdMember1(value DataSettings_productIdMember1able)
-	SetString(value *string)
-}
-
 type DataSettings_DataSettings_successUrlable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDataSettingsSuccessUrlMember1() DataSettings_successUrlMember1able
 	GetString() *string
 	SetDataSettingsSuccessUrlMember1(value DataSettings_successUrlMember1able)
+	SetString(value *string)
+}
+
+type DataSettings_DataSettings_trialCardBehaviourable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetString() *string
 	SetString(value *string)
 }
 
@@ -477,12 +452,12 @@ func (m *DataSettings) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		return nil
 	}
 	res["productId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateDataSettings_DataSettings_productIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProductId(val.(DataSettings_DataSettings_productIdable))
+			m.SetProductId(val)
 		}
 		return nil
 	}
@@ -493,6 +468,16 @@ func (m *DataSettings) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		if val != nil {
 			m.SetSuccessUrl(val.(DataSettings_DataSettings_successUrlable))
+		}
+		return nil
+	}
+	res["trialCardBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateDataSettings_DataSettings_trialCardBehaviourFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTrialCardBehaviour(val.(DataSettings_DataSettings_trialCardBehaviourable))
 		}
 		return nil
 	}
@@ -528,8 +513,8 @@ func (m *DataSettings) GetPastDueEntitlements() *bool {
 }
 
 // GetProductId gets the productId property value. The productId property
-// returns a DataSettings_DataSettings_productIdable when successful
-func (m *DataSettings) GetProductId() DataSettings_DataSettings_productIdable {
+// returns a *string when successful
+func (m *DataSettings) GetProductId() *string {
 	return m.productId
 }
 
@@ -537,6 +522,12 @@ func (m *DataSettings) GetProductId() DataSettings_DataSettings_productIdable {
 // returns a DataSettings_DataSettings_successUrlable when successful
 func (m *DataSettings) GetSuccessUrl() DataSettings_DataSettings_successUrlable {
 	return m.successUrl
+}
+
+// GetTrialCardBehaviour gets the trialCardBehaviour property value. The trialCardBehaviour property
+// returns a DataSettings_DataSettings_trialCardBehaviourable when successful
+func (m *DataSettings) GetTrialCardBehaviour() DataSettings_DataSettings_trialCardBehaviourable {
+	return m.trialCardBehaviour
 }
 
 // GetUpdatedAt gets the updatedAt property value. The updatedAt property
@@ -608,13 +599,19 @@ func (m *DataSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("productId", m.GetProductId())
+		err := writer.WriteStringValue("productId", m.GetProductId())
 		if err != nil {
 			return err
 		}
 	}
 	{
 		err := writer.WriteObjectValue("successUrl", m.GetSuccessUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("trialCardBehaviour", m.GetTrialCardBehaviour())
 		if err != nil {
 			return err
 		}
@@ -679,13 +676,18 @@ func (m *DataSettings) SetPastDueEntitlements(value *bool) {
 }
 
 // SetProductId sets the productId property value. The productId property
-func (m *DataSettings) SetProductId(value DataSettings_DataSettings_productIdable) {
+func (m *DataSettings) SetProductId(value *string) {
 	m.productId = value
 }
 
 // SetSuccessUrl sets the successUrl property value. The successUrl property
 func (m *DataSettings) SetSuccessUrl(value DataSettings_DataSettings_successUrlable) {
 	m.successUrl = value
+}
+
+// SetTrialCardBehaviour sets the trialCardBehaviour property value. The trialCardBehaviour property
+func (m *DataSettings) SetTrialCardBehaviour(value DataSettings_DataSettings_trialCardBehaviourable) {
+	m.trialCardBehaviour = value
 }
 
 // SetUpdatedAt sets the updatedAt property value. The updatedAt property
@@ -705,8 +707,9 @@ type DataSettingsable interface {
 	GetId() *string
 	GetOrganisation() *string
 	GetPastDueEntitlements() *bool
-	GetProductId() DataSettings_DataSettings_productIdable
+	GetProductId() *string
 	GetSuccessUrl() DataSettings_DataSettings_successUrlable
+	GetTrialCardBehaviour() DataSettings_DataSettings_trialCardBehaviourable
 	GetUpdatedAt() *string
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
@@ -718,7 +721,8 @@ type DataSettingsable interface {
 	SetId(value *string)
 	SetOrganisation(value *string)
 	SetPastDueEntitlements(value *bool)
-	SetProductId(value DataSettings_DataSettings_productIdable)
+	SetProductId(value *string)
 	SetSuccessUrl(value DataSettings_DataSettings_successUrlable)
+	SetTrialCardBehaviour(value DataSettings_DataSettings_trialCardBehaviourable)
 	SetUpdatedAt(value *string)
 }

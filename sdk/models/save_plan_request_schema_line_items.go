@@ -43,6 +43,14 @@ type SavePlanRequestSchemaLineItems struct {
 	slug *string
 	// The tiersMode property
 	tiersMode *SavePlanRequestSchemaLineItems_tiersMode
+	// The tokenExpiryDays property
+	tokenExpiryDays *int32
+	// The tokenQuantity property
+	tokenQuantity *int32
+	// The tokenResetBehaviour property
+	tokenResetBehaviour *SavePlanRequestSchemaLineItems_tokenResetBehaviour
+	// The tokenSlug property
+	tokenSlug *string
 	// The unitLabel property
 	unitLabel *string
 }
@@ -260,6 +268,46 @@ func (m *SavePlanRequestSchemaLineItems) GetFieldDeserializers() map[string]func
 		}
 		return nil
 	}
+	res["tokenExpiryDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenExpiryDays(val)
+		}
+		return nil
+	}
+	res["tokenQuantity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenQuantity(val)
+		}
+		return nil
+	}
+	res["tokenResetBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseSavePlanRequestSchemaLineItems_tokenResetBehaviour)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenResetBehaviour(val.(*SavePlanRequestSchemaLineItems_tokenResetBehaviour))
+		}
+		return nil
+	}
+	res["tokenSlug"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenSlug(val)
+		}
+		return nil
+	}
 	res["unitLabel"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -349,6 +397,30 @@ func (m *SavePlanRequestSchemaLineItems) GetSlug() *string {
 // returns a *SavePlanRequestSchemaLineItems_tiersMode when successful
 func (m *SavePlanRequestSchemaLineItems) GetTiersMode() *SavePlanRequestSchemaLineItems_tiersMode {
 	return m.tiersMode
+}
+
+// GetTokenExpiryDays gets the tokenExpiryDays property value. The tokenExpiryDays property
+// returns a *int32 when successful
+func (m *SavePlanRequestSchemaLineItems) GetTokenExpiryDays() *int32 {
+	return m.tokenExpiryDays
+}
+
+// GetTokenQuantity gets the tokenQuantity property value. The tokenQuantity property
+// returns a *int32 when successful
+func (m *SavePlanRequestSchemaLineItems) GetTokenQuantity() *int32 {
+	return m.tokenQuantity
+}
+
+// GetTokenResetBehaviour gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+// returns a *SavePlanRequestSchemaLineItems_tokenResetBehaviour when successful
+func (m *SavePlanRequestSchemaLineItems) GetTokenResetBehaviour() *SavePlanRequestSchemaLineItems_tokenResetBehaviour {
+	return m.tokenResetBehaviour
+}
+
+// GetTokenSlug gets the tokenSlug property value. The tokenSlug property
+// returns a *string when successful
+func (m *SavePlanRequestSchemaLineItems) GetTokenSlug() *string {
+	return m.tokenSlug
 }
 
 // GetUnitLabel gets the unitLabel property value. The unitLabel property
@@ -466,6 +538,31 @@ func (m *SavePlanRequestSchemaLineItems) Serialize(writer i878a80d2330e89d268963
 		}
 	}
 	{
+		err := writer.WriteInt32Value("tokenExpiryDays", m.GetTokenExpiryDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("tokenQuantity", m.GetTokenQuantity())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetTokenResetBehaviour() != nil {
+		cast := (*m.GetTokenResetBehaviour()).String()
+		err := writer.WriteStringValue("tokenResetBehaviour", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("tokenSlug", m.GetTokenSlug())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("unitLabel", m.GetUnitLabel())
 		if err != nil {
 			return err
@@ -565,6 +662,26 @@ func (m *SavePlanRequestSchemaLineItems) SetTiersMode(value *SavePlanRequestSche
 	m.tiersMode = value
 }
 
+// SetTokenExpiryDays sets the tokenExpiryDays property value. The tokenExpiryDays property
+func (m *SavePlanRequestSchemaLineItems) SetTokenExpiryDays(value *int32) {
+	m.tokenExpiryDays = value
+}
+
+// SetTokenQuantity sets the tokenQuantity property value. The tokenQuantity property
+func (m *SavePlanRequestSchemaLineItems) SetTokenQuantity(value *int32) {
+	m.tokenQuantity = value
+}
+
+// SetTokenResetBehaviour sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+func (m *SavePlanRequestSchemaLineItems) SetTokenResetBehaviour(value *SavePlanRequestSchemaLineItems_tokenResetBehaviour) {
+	m.tokenResetBehaviour = value
+}
+
+// SetTokenSlug sets the tokenSlug property value. The tokenSlug property
+func (m *SavePlanRequestSchemaLineItems) SetTokenSlug(value *string) {
+	m.tokenSlug = value
+}
+
 // SetUnitLabel sets the unitLabel property value. The unitLabel property
 func (m *SavePlanRequestSchemaLineItems) SetUnitLabel(value *string) {
 	m.unitLabel = value
@@ -589,6 +706,10 @@ type SavePlanRequestSchemaLineItemsable interface {
 	GetPriceType() *SavePlanRequestSchemaLineItems_priceType
 	GetSlug() *string
 	GetTiersMode() *SavePlanRequestSchemaLineItems_tiersMode
+	GetTokenExpiryDays() *int32
+	GetTokenQuantity() *int32
+	GetTokenResetBehaviour() *SavePlanRequestSchemaLineItems_tokenResetBehaviour
+	GetTokenSlug() *string
 	GetUnitLabel() *string
 	SetAllowChangingQuantity(value *bool)
 	SetArchivedAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
@@ -606,5 +727,9 @@ type SavePlanRequestSchemaLineItemsable interface {
 	SetPriceType(value *SavePlanRequestSchemaLineItems_priceType)
 	SetSlug(value *string)
 	SetTiersMode(value *SavePlanRequestSchemaLineItems_tiersMode)
+	SetTokenExpiryDays(value *int32)
+	SetTokenQuantity(value *int32)
+	SetTokenResetBehaviour(value *SavePlanRequestSchemaLineItems_tokenResetBehaviour)
+	SetTokenSlug(value *string)
 	SetUnitLabel(value *string)
 }

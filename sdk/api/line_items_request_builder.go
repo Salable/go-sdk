@@ -21,6 +21,9 @@ type LineItemsRequestBuilderGetQueryParameters struct {
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Returns only line items linked to this plan ID.
+	Plan *string "uriparametername:\"plan\""
+	// Deprecated: use `plan` instead.
+	// Deprecated:
 	PlanId *string "uriparametername:\"planId\""
 	Search *string "uriparametername:\"search\""
 }
@@ -41,7 +44,7 @@ func (m *LineItemsRequestBuilder) ById(id string) *LineItemsLineItemsItemRequest
 // NewLineItemsRequestBuilderInternal instantiates a new LineItemsRequestBuilder and sets the default values.
 func NewLineItemsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *LineItemsRequestBuilder {
 	m := &LineItemsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,planId*,search*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/line-items{?after*,before*,limit*,plan*,planId*,search*}", pathParameters),
 	}
 	return m
 }

@@ -9,9 +9,9 @@ import (
 )
 
 type ApiSubscriptionsPost struct {
-	// When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+	// When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
 	cancelAtPeriodEnd *bool
-	// A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+	// A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
 	expiryDate *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// When `true`, tier-tag conflicts between requested plans or an owner's active subscriptions are ignored.
 	ignoreTierTagRestrictions *bool
@@ -39,13 +39,13 @@ func CreateApiSubscriptionsPostFromDiscriminatorValue(parseNode i878a80d2330e89d
 	return NewApiSubscriptionsPost(), nil
 }
 
-// GetCancelAtPeriodEnd gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+// GetCancelAtPeriodEnd gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
 // returns a *bool when successful
 func (m *ApiSubscriptionsPost) GetCancelAtPeriodEnd() *bool {
 	return m.cancelAtPeriodEnd
 }
 
-// GetExpiryDate gets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+// GetExpiryDate gets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
 // returns a *Time when successful
 func (m *ApiSubscriptionsPost) GetExpiryDate() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.expiryDate
@@ -240,12 +240,12 @@ func (m *ApiSubscriptionsPost) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	return nil
 }
 
-// SetCancelAtPeriodEnd sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+// SetCancelAtPeriodEnd sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
 func (m *ApiSubscriptionsPost) SetCancelAtPeriodEnd(value *bool) {
 	m.cancelAtPeriodEnd = value
 }
 
-// SetExpiryDate sets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+// SetExpiryDate sets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
 func (m *ApiSubscriptionsPost) SetExpiryDate(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.expiryDate = value
 }

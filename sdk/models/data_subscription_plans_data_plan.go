@@ -27,7 +27,7 @@ type DataSubscriptionPlansDataPlan struct {
 	// The productId property
 	productId *string
 	// The tierTag property
-	tierTag DataPlanTierTagable
+	tierTag SubscriptionPlansDataPlanTierTagable
 	// The tierTagId property
 	tierTagId DataSubscriptionPlansDataPlan_DataSubscriptionPlansDataPlan_tierTagIdable
 	// The trialPeriodDays property
@@ -434,12 +434,12 @@ func (m *DataSubscriptionPlansDataPlan) GetFieldDeserializers() map[string]func(
 		return nil
 	}
 	res["tierTag"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateDataPlanTierTagFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSubscriptionPlansDataPlanTierTagFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTierTag(val.(DataPlanTierTagable))
+			m.SetTierTag(val.(SubscriptionPlansDataPlanTierTagable))
 		}
 		return nil
 	}
@@ -513,8 +513,8 @@ func (m *DataSubscriptionPlansDataPlan) GetProductId() *string {
 }
 
 // GetTierTag gets the tierTag property value. The tierTag property
-// returns a DataPlanTierTagable when successful
-func (m *DataSubscriptionPlansDataPlan) GetTierTag() DataPlanTierTagable {
+// returns a SubscriptionPlansDataPlanTierTagable when successful
+func (m *DataSubscriptionPlansDataPlan) GetTierTag() SubscriptionPlansDataPlanTierTagable {
 	return m.tierTag
 }
 
@@ -665,7 +665,7 @@ func (m *DataSubscriptionPlansDataPlan) SetProductId(value *string) {
 }
 
 // SetTierTag sets the tierTag property value. The tierTag property
-func (m *DataSubscriptionPlansDataPlan) SetTierTag(value DataPlanTierTagable) {
+func (m *DataSubscriptionPlansDataPlan) SetTierTag(value SubscriptionPlansDataPlanTierTagable) {
 	m.tierTag = value
 }
 
@@ -695,7 +695,7 @@ type DataSubscriptionPlansDataPlanable interface {
 	GetName() *string
 	GetOrganisation() *string
 	GetProductId() *string
-	GetTierTag() DataPlanTierTagable
+	GetTierTag() SubscriptionPlansDataPlanTierTagable
 	GetTierTagId() DataSubscriptionPlansDataPlan_DataSubscriptionPlansDataPlan_tierTagIdable
 	GetTrialPeriodDays() DataSubscriptionPlansDataPlan_DataSubscriptionPlansDataPlan_trialPeriodDaysable
 	GetUpdatedAt() *string
@@ -707,7 +707,7 @@ type DataSubscriptionPlansDataPlanable interface {
 	SetName(value *string)
 	SetOrganisation(value *string)
 	SetProductId(value *string)
-	SetTierTag(value DataPlanTierTagable)
+	SetTierTag(value SubscriptionPlansDataPlanTierTagable)
 	SetTierTagId(value DataSubscriptionPlansDataPlan_DataSubscriptionPlansDataPlan_tierTagIdable)
 	SetTrialPeriodDays(value DataSubscriptionPlansDataPlan_DataSubscriptionPlansDataPlan_trialPeriodDaysable)
 	SetUpdatedAt(value *string)

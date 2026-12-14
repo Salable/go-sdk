@@ -20,11 +20,12 @@ type UsageRecordsRequestBuilderGetQueryParameters struct {
 	After  *string "uriparametername:\"after\""
 	Before *string "uriparametername:\"before\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit     *int32                                                                                          "uriparametername:\"limit\""
-	MeterSlug *string                                                                                         "uriparametername:\"meterSlug\""
-	Owner     *string                                                                                         "uriparametername:\"owner\""
-	Sort      *ia7e8b10c5faaabe9170f86252b193429b83c47505ae97ac0f5710cb459a04dde.GetSortQueryParameterType    "uriparametername:\"sort\""
-	Status    []ia7e8b10c5faaabe9170f86252b193429b83c47505ae97ac0f5710cb459a04dde.GetStatusQueryParameterType "uriparametername:\"status\""
+	Limit     *int32  "uriparametername:\"limit\""
+	MeterSlug *string "uriparametername:\"meterSlug\""
+	// Owner ID or value to filter usage records by.
+	Owner  *string                                                                                         "uriparametername:\"owner\""
+	Sort   *ia7e8b10c5faaabe9170f86252b193429b83c47505ae97ac0f5710cb459a04dde.GetSortQueryParameterType    "uriparametername:\"sort\""
+	Status []ia7e8b10c5faaabe9170f86252b193429b83c47505ae97ac0f5710cb459a04dde.GetStatusQueryParameterType "uriparametername:\"status\""
 }
 
 // NewUsageRecordsRequestBuilderInternal instantiates a new UsageRecordsRequestBuilder and sets the default values.

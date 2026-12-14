@@ -9,10 +9,11 @@ const (
 	RECORDED_GETSTATUSQUERYPARAMETERTYPE GetStatusQueryParameterType = iota
 	CURRENT_GETSTATUSQUERYPARAMETERTYPE
 	FINAL_GETSTATUSQUERYPARAMETERTYPE
+	OVERAGE_GETSTATUSQUERYPARAMETERTYPE
 )
 
 func (i GetStatusQueryParameterType) String() string {
-	return []string{"recorded", "current", "final"}[i]
+	return []string{"recorded", "current", "final", "overage"}[i]
 }
 
 func ParseGetStatusQueryParameterType(v string) (any, error) {
@@ -24,6 +25,8 @@ func ParseGetStatusQueryParameterType(v string) (any, error) {
 		result = CURRENT_GETSTATUSQUERYPARAMETERTYPE
 	case "final":
 		result = FINAL_GETSTATUSQUERYPARAMETERTYPE
+	case "overage":
+		result = OVERAGE_GETSTATUSQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

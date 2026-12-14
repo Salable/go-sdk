@@ -29,14 +29,14 @@ type Post struct {
 	// The unique identifier for the grantee who will receive access. Can be an individual grantee ID or a group ID (starting with grp_). If not provided, a new group will be created for the owner.
 	grantee *string
 	// The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-	interval *Post_interval
+	interval Post_Post_intervalable
 	// The number of intervals between billings. For example, intervalCount of 3 with interval of month represents billing every 3 months.
 	intervalCount *float64
 	// Optionally set config for each line item by using the line item slug as the key in the object.
 	metadata ApiCheckoutPostMetadataable
 	// The unique identifier for the owner who will purchase the subscription
 	owner *string
-	// Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+	// Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
 	paymentMethodCollection *Post_paymentMethodCollection
 	// The unique identifier of the plan to checkout
 	planId *string
@@ -44,6 +44,100 @@ type Post struct {
 	successUrl *string
 	// The number of days for the trial period on subscription. If not provided, falls back to the plan default trial period.
 	trialPeriodDays *float64
+}
+
+// Post_Post_interval composed type wrapper for classes Post_intervalMember1able, string
+type Post_Post_interval struct {
+	// Composed type representation for type Post_intervalMember1able
+	post_intervalMember1 Post_intervalMember1able
+	// Composed type representation for type string
+	string *string
+}
+
+// NewPost_Post_interval instantiates a new Post_Post_interval and sets the default values.
+func NewPost_Post_interval() *Post_Post_interval {
+	m := &Post_Post_interval{}
+	return m
+}
+
+// CreatePost_Post_intervalFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreatePost_Post_intervalFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewPost_Post_interval()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreatePost_intervalMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(Post_intervalMember1able); ok {
+				result.SetPostIntervalMember1(cast)
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *Post_Post_interval) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *Post_Post_interval) GetIsComposedType() bool {
+	return true
+}
+
+// GetPostIntervalMember1 gets the Post_intervalMember1 property value. Composed type representation for type Post_intervalMember1able
+// returns a Post_intervalMember1able when successful
+func (m *Post_Post_interval) GetPostIntervalMember1() Post_intervalMember1able {
+	return m.post_intervalMember1
+}
+
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *Post_Post_interval) GetString() *string {
+	return m.string
+}
+
+// Serialize serializes information the current object
+func (m *Post_Post_interval) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetPostIntervalMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetPostIntervalMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetPostIntervalMember1 sets the Post_intervalMember1 property value. Composed type representation for type Post_intervalMember1able
+func (m *Post_Post_interval) SetPostIntervalMember1(value Post_intervalMember1able) {
+	m.post_intervalMember1 = value
+}
+
+// SetString sets the string property value. Composed type representation for type string
+func (m *Post_Post_interval) SetString(value *string) {
+	m.string = value
+}
+
+type Post_Post_intervalable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetPostIntervalMember1() Post_intervalMember1able
+	GetString() *string
+	SetPostIntervalMember1(value Post_intervalMember1able)
+	SetString(value *string)
 }
 
 // NewPost instantiates a new Post and sets the default values.
@@ -223,12 +317,12 @@ func (m *Post) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParsePost_interval)
+		val, err := n.GetObjectValue(CreatePost_Post_intervalFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(*Post_interval))
+			m.SetInterval(val.(Post_Post_intervalable))
 		}
 		return nil
 	}
@@ -312,8 +406,8 @@ func (m *Post) GetGrantee() *string {
 }
 
 // GetInterval gets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-// returns a *Post_interval when successful
-func (m *Post) GetInterval() *Post_interval {
+// returns a Post_Post_intervalable when successful
+func (m *Post) GetInterval() Post_Post_intervalable {
 	return m.interval
 }
 
@@ -335,7 +429,7 @@ func (m *Post) GetOwner() *string {
 	return m.owner
 }
 
-// GetPaymentMethodCollection gets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+// GetPaymentMethodCollection gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
 // returns a *Post_paymentMethodCollection when successful
 func (m *Post) GetPaymentMethodCollection() *Post_paymentMethodCollection {
 	return m.paymentMethodCollection
@@ -429,9 +523,8 @@ func (m *Post) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 			return err
 		}
 	}
-	if m.GetInterval() != nil {
-		cast := (*m.GetInterval()).String()
-		err := writer.WriteStringValue("interval", &cast)
+	{
+		err := writer.WriteObjectValue("interval", m.GetInterval())
 		if err != nil {
 			return err
 		}
@@ -533,7 +626,7 @@ func (m *Post) SetGrantee(value *string) {
 }
 
 // SetInterval sets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-func (m *Post) SetInterval(value *Post_interval) {
+func (m *Post) SetInterval(value Post_Post_intervalable) {
 	m.interval = value
 }
 
@@ -552,7 +645,7 @@ func (m *Post) SetOwner(value *string) {
 	m.owner = value
 }
 
-// SetPaymentMethodCollection sets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+// SetPaymentMethodCollection sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
 func (m *Post) SetPaymentMethodCollection(value *Post_paymentMethodCollection) {
 	m.paymentMethodCollection = value
 }
@@ -584,7 +677,7 @@ type Postable interface {
 	GetDiscounts() []PostDiscountsable
 	GetEmail() *string
 	GetGrantee() *string
-	GetInterval() *Post_interval
+	GetInterval() Post_Post_intervalable
 	GetIntervalCount() *float64
 	GetMetadata() ApiCheckoutPostMetadataable
 	GetOwner() *string
@@ -602,7 +695,7 @@ type Postable interface {
 	SetDiscounts(value []PostDiscountsable)
 	SetEmail(value *string)
 	SetGrantee(value *string)
-	SetInterval(value *Post_interval)
+	SetInterval(value Post_Post_intervalable)
 	SetIntervalCount(value *float64)
 	SetMetadata(value ApiCheckoutPostMetadataable)
 	SetOwner(value *string)

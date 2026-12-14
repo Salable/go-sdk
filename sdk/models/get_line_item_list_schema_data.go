@@ -46,6 +46,14 @@ type GetLineItemListSchemaData struct {
 	stripeProductId *string
 	// The tiersMode property
 	tiersMode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenExpiryDays property
+	tokenExpiryDays *int32
+	// The tokenId property
+	tokenId *string
+	// The tokenQuantity property
+	tokenQuantity *int32
+	// The tokenResetBehaviour property
+	tokenResetBehaviour i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The unitLabel property
 	unitLabel *string
 	// The updatedAt property
@@ -349,6 +357,46 @@ func (m *GetLineItemListSchemaData) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["tokenExpiryDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenExpiryDays(val)
+		}
+		return nil
+	}
+	res["tokenId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenId(val)
+		}
+		return nil
+	}
+	res["tokenQuantity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenQuantity(val)
+		}
+		return nil
+	}
+	res["tokenResetBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenResetBehaviour(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
 	res["unitLabel"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -460,6 +508,30 @@ func (m *GetLineItemListSchemaData) GetStripeProductId() *string {
 // returns a UntypedNodeable when successful
 func (m *GetLineItemListSchemaData) GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	return m.tiersMode
+}
+
+// GetTokenExpiryDays gets the tokenExpiryDays property value. The tokenExpiryDays property
+// returns a *int32 when successful
+func (m *GetLineItemListSchemaData) GetTokenExpiryDays() *int32 {
+	return m.tokenExpiryDays
+}
+
+// GetTokenId gets the tokenId property value. The tokenId property
+// returns a *string when successful
+func (m *GetLineItemListSchemaData) GetTokenId() *string {
+	return m.tokenId
+}
+
+// GetTokenQuantity gets the tokenQuantity property value. The tokenQuantity property
+// returns a *int32 when successful
+func (m *GetLineItemListSchemaData) GetTokenQuantity() *int32 {
+	return m.tokenQuantity
+}
+
+// GetTokenResetBehaviour gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+// returns a UntypedNodeable when successful
+func (m *GetLineItemListSchemaData) GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenResetBehaviour
 }
 
 // GetUnitLabel gets the unitLabel property value. The unitLabel property
@@ -591,6 +663,30 @@ func (m *GetLineItemListSchemaData) Serialize(writer i878a80d2330e89d26896388a3f
 		}
 	}
 	{
+		err := writer.WriteInt32Value("tokenExpiryDays", m.GetTokenExpiryDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("tokenId", m.GetTokenId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("tokenQuantity", m.GetTokenQuantity())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenResetBehaviour", m.GetTokenResetBehaviour())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("unitLabel", m.GetUnitLabel())
 		if err != nil {
 			return err
@@ -700,6 +796,26 @@ func (m *GetLineItemListSchemaData) SetTiersMode(value i878a80d2330e89d26896388a
 	m.tiersMode = value
 }
 
+// SetTokenExpiryDays sets the tokenExpiryDays property value. The tokenExpiryDays property
+func (m *GetLineItemListSchemaData) SetTokenExpiryDays(value *int32) {
+	m.tokenExpiryDays = value
+}
+
+// SetTokenId sets the tokenId property value. The tokenId property
+func (m *GetLineItemListSchemaData) SetTokenId(value *string) {
+	m.tokenId = value
+}
+
+// SetTokenQuantity sets the tokenQuantity property value. The tokenQuantity property
+func (m *GetLineItemListSchemaData) SetTokenQuantity(value *int32) {
+	m.tokenQuantity = value
+}
+
+// SetTokenResetBehaviour sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+func (m *GetLineItemListSchemaData) SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenResetBehaviour = value
+}
+
 // SetUnitLabel sets the unitLabel property value. The unitLabel property
 func (m *GetLineItemListSchemaData) SetUnitLabel(value *string) {
 	m.unitLabel = value
@@ -731,6 +847,10 @@ type GetLineItemListSchemaDataable interface {
 	GetSlug() *string
 	GetStripeProductId() *string
 	GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenExpiryDays() *int32
+	GetTokenId() *string
+	GetTokenQuantity() *int32
+	GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetUnitLabel() *string
 	GetUpdatedAt() *string
 	SetAllowChangingQuantity(value *bool)
@@ -752,6 +872,10 @@ type GetLineItemListSchemaDataable interface {
 	SetSlug(value *string)
 	SetStripeProductId(value *string)
 	SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenExpiryDays(value *int32)
+	SetTokenId(value *string)
+	SetTokenQuantity(value *int32)
+	SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetUnitLabel(value *string)
 	SetUpdatedAt(value *string)
 }

@@ -13,10 +13,14 @@ const (
 	USAGE_RECORDED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
 	RECEIPT_CREATED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
 	OWNER_UPDATED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	TOKENS_ACCRUED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	TOKENS_CONSUMED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	TOKENS_OVERAGE_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	TOKENS_EXPIRED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
 )
 
 func (i CreateWebhookRequestSchema_events) String() string {
-	return []string{"subscription_created", "subscription_updated", "subscription_cancelled", "usage_finalised", "usage_recorded", "receipt_created", "owner_updated"}[i]
+	return []string{"subscription_created", "subscription_updated", "subscription_cancelled", "usage_finalised", "usage_recorded", "receipt_created", "owner_updated", "tokens_accrued", "tokens_consumed", "tokens_overage", "tokens_expired"}[i]
 }
 
 func ParseCreateWebhookRequestSchema_events(v string) (any, error) {
@@ -36,6 +40,14 @@ func ParseCreateWebhookRequestSchema_events(v string) (any, error) {
 		result = RECEIPT_CREATED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
 	case "owner_updated":
 		result = OWNER_UPDATED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	case "tokens_accrued":
+		result = TOKENS_ACCRUED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	case "tokens_consumed":
+		result = TOKENS_CONSUMED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	case "tokens_overage":
+		result = TOKENS_OVERAGE_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
+	case "tokens_expired":
+		result = TOKENS_EXPIRED_CREATEWEBHOOKREQUESTSCHEMA_EVENTS
 	default:
 		return nil, nil
 	}

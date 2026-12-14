@@ -8,9 +8,9 @@ import (
 )
 
 type CreateGranteeRequestSchema struct {
-	// The granteeId property
+	// The ID of the entity receiving access in your system, like a user ID or workspace ID.
 	granteeId *string
-	// The name property
+	// A readable name to identify the grantee.
 	name *string
 }
 
@@ -53,13 +53,13 @@ func (m *CreateGranteeRequestSchema) GetFieldDeserializers() map[string]func(i87
 	return res
 }
 
-// GetGranteeId gets the granteeId property value. The granteeId property
+// GetGranteeId gets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
 // returns a *string when successful
 func (m *CreateGranteeRequestSchema) GetGranteeId() *string {
 	return m.granteeId
 }
 
-// GetName gets the name property value. The name property
+// GetName gets the name property value. A readable name to identify the grantee.
 // returns a *string when successful
 func (m *CreateGranteeRequestSchema) GetName() *string {
 	return m.name
@@ -82,12 +82,12 @@ func (m *CreateGranteeRequestSchema) Serialize(writer i878a80d2330e89d26896388a3
 	return nil
 }
 
-// SetGranteeId sets the granteeId property value. The granteeId property
+// SetGranteeId sets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
 func (m *CreateGranteeRequestSchema) SetGranteeId(value *string) {
 	m.granteeId = value
 }
 
-// SetName sets the name property value. The name property
+// SetName sets the name property value. A readable name to identify the grantee.
 func (m *CreateGranteeRequestSchema) SetName(value *string) {
 	m.name = value
 }

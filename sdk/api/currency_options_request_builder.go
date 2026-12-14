@@ -23,6 +23,9 @@ type CurrencyOptionsRequestBuilderGetQueryParameters struct {
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Returns only currency options linked to this price ID.
+	Price *string "uriparametername:\"price\""
+	// Deprecated: use `price` instead.
+	// Deprecated:
 	PriceId *string "uriparametername:\"priceId\""
 }
 
@@ -42,7 +45,7 @@ func (m *CurrencyOptionsRequestBuilder) ById(id string) *CurrencyOptionsCurrency
 // NewCurrencyOptionsRequestBuilderInternal instantiates a new CurrencyOptionsRequestBuilder and sets the default values.
 func NewCurrencyOptionsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *CurrencyOptionsRequestBuilder {
 	m := &CurrencyOptionsRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,priceId*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,price*,priceId*}", pathParameters),
 	}
 	return m
 }

@@ -34,6 +34,14 @@ type UpdateLineItemRequestSchemaFlatRate struct {
 	slug *string
 	// The tiersMode property
 	tiersMode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenExpiryDays property
+	tokenExpiryDays i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenQuantity property
+	tokenQuantity i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenResetBehaviour property
+	tokenResetBehaviour i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The tokenSlug property
+	tokenSlug i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The unitLabel property
 	unitLabel i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 }
@@ -202,6 +210,46 @@ func (m *UpdateLineItemRequestSchemaFlatRate) GetFieldDeserializers() map[string
 		}
 		return nil
 	}
+	res["tokenExpiryDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenExpiryDays(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenQuantity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenQuantity(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenResetBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenResetBehaviour(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["tokenSlug"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTokenSlug(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
 	res["unitLabel"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
 		if err != nil {
@@ -279,6 +327,30 @@ func (m *UpdateLineItemRequestSchemaFlatRate) GetSlug() *string {
 // returns a UntypedNodeable when successful
 func (m *UpdateLineItemRequestSchemaFlatRate) GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	return m.tiersMode
+}
+
+// GetTokenExpiryDays gets the tokenExpiryDays property value. The tokenExpiryDays property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaFlatRate) GetTokenExpiryDays() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenExpiryDays
+}
+
+// GetTokenQuantity gets the tokenQuantity property value. The tokenQuantity property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaFlatRate) GetTokenQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenQuantity
+}
+
+// GetTokenResetBehaviour gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaFlatRate) GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenResetBehaviour
+}
+
+// GetTokenSlug gets the tokenSlug property value. The tokenSlug property
+// returns a UntypedNodeable when successful
+func (m *UpdateLineItemRequestSchemaFlatRate) GetTokenSlug() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.tokenSlug
 }
 
 // GetUnitLabel gets the unitLabel property value. The unitLabel property
@@ -370,6 +442,30 @@ func (m *UpdateLineItemRequestSchemaFlatRate) Serialize(writer i878a80d2330e89d2
 		}
 	}
 	{
+		err := writer.WriteObjectValue("tokenExpiryDays", m.GetTokenExpiryDays())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenQuantity", m.GetTokenQuantity())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenResetBehaviour", m.GetTokenResetBehaviour())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("tokenSlug", m.GetTokenSlug())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("unitLabel", m.GetUnitLabel())
 		if err != nil {
 			return err
@@ -443,6 +539,26 @@ func (m *UpdateLineItemRequestSchemaFlatRate) SetTiersMode(value i878a80d2330e89
 	m.tiersMode = value
 }
 
+// SetTokenExpiryDays sets the tokenExpiryDays property value. The tokenExpiryDays property
+func (m *UpdateLineItemRequestSchemaFlatRate) SetTokenExpiryDays(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenExpiryDays = value
+}
+
+// SetTokenQuantity sets the tokenQuantity property value. The tokenQuantity property
+func (m *UpdateLineItemRequestSchemaFlatRate) SetTokenQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenQuantity = value
+}
+
+// SetTokenResetBehaviour sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+func (m *UpdateLineItemRequestSchemaFlatRate) SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenResetBehaviour = value
+}
+
+// SetTokenSlug sets the tokenSlug property value. The tokenSlug property
+func (m *UpdateLineItemRequestSchemaFlatRate) SetTokenSlug(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.tokenSlug = value
+}
+
 // SetUnitLabel sets the unitLabel property value. The unitLabel property
 func (m *UpdateLineItemRequestSchemaFlatRate) SetUnitLabel(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	m.unitLabel = value
@@ -463,6 +579,10 @@ type UpdateLineItemRequestSchemaFlatRateable interface {
 	GetPriceType() *string
 	GetSlug() *string
 	GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenExpiryDays() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenSlug() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetUnitLabel() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	SetAllowChangingQuantity(value *bool)
 	SetBillingScheme(value *UpdateLineItemRequestSchemaFlatRate_billingScheme)
@@ -477,5 +597,9 @@ type UpdateLineItemRequestSchemaFlatRateable interface {
 	SetPriceType(value *string)
 	SetSlug(value *string)
 	SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenExpiryDays(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenSlug(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetUnitLabel(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 }

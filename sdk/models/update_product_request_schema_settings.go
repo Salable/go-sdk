@@ -25,6 +25,8 @@ type UpdateProductRequestSchemaSettings struct {
 	pastDueEntitlements *bool
 	// URL to redirect customers to after a successful checkout.
 	successUrl *string
+	// The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+	trialCardBehaviour *UpdateProductRequestSchemaSettings_trialCardBehaviour
 }
 
 // NewUpdateProductRequestSchemaSettings instantiates a new UpdateProductRequestSchemaSettings and sets the default values.
@@ -159,6 +161,16 @@ func (m *UpdateProductRequestSchemaSettings) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["trialCardBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseUpdateProductRequestSchemaSettings_trialCardBehaviour)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTrialCardBehaviour(val.(*UpdateProductRequestSchemaSettings_trialCardBehaviour))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -172,6 +184,12 @@ func (m *UpdateProductRequestSchemaSettings) GetPastDueEntitlements() *bool {
 // returns a *string when successful
 func (m *UpdateProductRequestSchemaSettings) GetSuccessUrl() *string {
 	return m.successUrl
+}
+
+// GetTrialCardBehaviour gets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+// returns a *UpdateProductRequestSchemaSettings_trialCardBehaviour when successful
+func (m *UpdateProductRequestSchemaSettings) GetTrialCardBehaviour() *UpdateProductRequestSchemaSettings_trialCardBehaviour {
+	return m.trialCardBehaviour
 }
 
 // Serialize serializes information the current object
@@ -225,6 +243,13 @@ func (m *UpdateProductRequestSchemaSettings) Serialize(writer i878a80d2330e89d26
 			return err
 		}
 	}
+	if m.GetTrialCardBehaviour() != nil {
+		cast := (*m.GetTrialCardBehaviour()).String()
+		err := writer.WriteStringValue("trialCardBehaviour", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -268,6 +293,11 @@ func (m *UpdateProductRequestSchemaSettings) SetSuccessUrl(value *string) {
 	m.successUrl = value
 }
 
+// SetTrialCardBehaviour sets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+func (m *UpdateProductRequestSchemaSettings) SetTrialCardBehaviour(value *UpdateProductRequestSchemaSettings_trialCardBehaviour) {
+	m.trialCardBehaviour = value
+}
+
 type UpdateProductRequestSchemaSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowPromoCodes() *bool
@@ -278,6 +308,7 @@ type UpdateProductRequestSchemaSettingsable interface {
 	GetCollectShippingAddress() *bool
 	GetPastDueEntitlements() *bool
 	GetSuccessUrl() *string
+	GetTrialCardBehaviour() *UpdateProductRequestSchemaSettings_trialCardBehaviour
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
 	SetCancelUrl(value *string)
@@ -286,4 +317,5 @@ type UpdateProductRequestSchemaSettingsable interface {
 	SetCollectShippingAddress(value *bool)
 	SetPastDueEntitlements(value *bool)
 	SetSuccessUrl(value *string)
+	SetTrialCardBehaviour(value *UpdateProductRequestSchemaSettings_trialCardBehaviour)
 }

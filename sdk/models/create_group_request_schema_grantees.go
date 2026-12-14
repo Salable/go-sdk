@@ -7,28 +7,28 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type Grantees struct {
+type CreateGroupRequestSchemaGrantees struct {
 	// The granteeId property
 	granteeId *string
 	// Name of the grantee. If the grantee already exists, this value will update the grantee's name.
 	name *string
 }
 
-// NewGrantees instantiates a new Grantees and sets the default values.
-func NewGrantees() *Grantees {
-	m := &Grantees{}
+// NewCreateGroupRequestSchemaGrantees instantiates a new CreateGroupRequestSchemaGrantees and sets the default values.
+func NewCreateGroupRequestSchemaGrantees() *CreateGroupRequestSchemaGrantees {
+	m := &CreateGroupRequestSchemaGrantees{}
 	return m
 }
 
-// CreateGranteesFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateCreateGroupRequestSchemaGranteesFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateGranteesFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewGrantees(), nil
+func CreateCreateGroupRequestSchemaGranteesFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewCreateGroupRequestSchemaGrantees(), nil
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *Grantees) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *CreateGroupRequestSchemaGrantees) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["granteeId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
@@ -55,18 +55,18 @@ func (m *Grantees) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 
 // GetGranteeId gets the granteeId property value. The granteeId property
 // returns a *string when successful
-func (m *Grantees) GetGranteeId() *string {
+func (m *CreateGroupRequestSchemaGrantees) GetGranteeId() *string {
 	return m.granteeId
 }
 
 // GetName gets the name property value. Name of the grantee. If the grantee already exists, this value will update the grantee's name.
 // returns a *string when successful
-func (m *Grantees) GetName() *string {
+func (m *CreateGroupRequestSchemaGrantees) GetName() *string {
 	return m.name
 }
 
 // Serialize serializes information the current object
-func (m *Grantees) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *CreateGroupRequestSchemaGrantees) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteStringValue("granteeId", m.GetGranteeId())
 		if err != nil {
@@ -83,16 +83,16 @@ func (m *Grantees) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 }
 
 // SetGranteeId sets the granteeId property value. The granteeId property
-func (m *Grantees) SetGranteeId(value *string) {
+func (m *CreateGroupRequestSchemaGrantees) SetGranteeId(value *string) {
 	m.granteeId = value
 }
 
 // SetName sets the name property value. Name of the grantee. If the grantee already exists, this value will update the grantee's name.
-func (m *Grantees) SetName(value *string) {
+func (m *CreateGroupRequestSchemaGrantees) SetName(value *string) {
 	m.name = value
 }
 
-type Granteesable interface {
+type CreateGroupRequestSchemaGranteesable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGranteeId() *string
 	GetName() *string

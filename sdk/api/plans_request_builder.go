@@ -29,8 +29,13 @@ type PlansRequestBuilderGetQueryParameters struct {
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.
+	Product []string "uriparametername:\"product\""
+	// Deprecated: use `product` instead.
+	// Deprecated:
 	ProductId []string "uriparametername:\"productId\""
 	Search    *string  "uriparametername:\"search\""
+	// Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+	Sort *string "uriparametername:\"sort\""
 }
 
 // ById gets an item from the github.com/salable/go-sdk/sdk.api.plans.item collection
@@ -49,7 +54,7 @@ func (m *PlansRequestBuilder) ById(id string) *PlansPlansItemRequestBuilder {
 // NewPlansRequestBuilderInternal instantiates a new PlansRequestBuilder and sets the default values.
 func NewPlansRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *PlansRequestBuilder {
 	m := &PlansRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,productId,search*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*,sort*}", pathParameters),
 	}
 	return m
 }

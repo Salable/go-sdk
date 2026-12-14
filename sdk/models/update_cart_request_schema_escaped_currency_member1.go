@@ -7,39 +7,39 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type DataSettings_productIdMember1 struct {
+type UpdateCartRequestSchema_currencyMember1 struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 }
 
-// NewDataSettings_productIdMember1 instantiates a new DataSettings_productIdMember1 and sets the default values.
-func NewDataSettings_productIdMember1() *DataSettings_productIdMember1 {
-	m := &DataSettings_productIdMember1{}
+// NewUpdateCartRequestSchema_currencyMember1 instantiates a new UpdateCartRequestSchema_currencyMember1 and sets the default values.
+func NewUpdateCartRequestSchema_currencyMember1() *UpdateCartRequestSchema_currencyMember1 {
+	m := &UpdateCartRequestSchema_currencyMember1{}
 	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
-// CreateDataSettings_productIdMember1FromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateUpdateCartRequestSchema_currencyMember1FromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateDataSettings_productIdMember1FromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewDataSettings_productIdMember1(), nil
+func CreateUpdateCartRequestSchema_currencyMember1FromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewUpdateCartRequestSchema_currencyMember1(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *DataSettings_productIdMember1) GetAdditionalData() map[string]any {
+func (m *UpdateCartRequestSchema_currencyMember1) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *DataSettings_productIdMember1) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *UpdateCartRequestSchema_currencyMember1) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	return res
 }
 
 // Serialize serializes information the current object
-func (m *DataSettings_productIdMember1) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *UpdateCartRequestSchema_currencyMember1) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteAdditionalData(m.GetAdditionalData())
 		if err != nil {
@@ -50,11 +50,11 @@ func (m *DataSettings_productIdMember1) Serialize(writer i878a80d2330e89d2689638
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *DataSettings_productIdMember1) SetAdditionalData(value map[string]any) {
+func (m *UpdateCartRequestSchema_currencyMember1) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-type DataSettings_productIdMember1able interface {
+type UpdateCartRequestSchema_currencyMember1able interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 }

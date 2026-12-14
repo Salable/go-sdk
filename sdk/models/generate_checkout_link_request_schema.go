@@ -24,7 +24,7 @@ type GenerateCheckoutLinkRequestSchema struct {
 	discounts []Discountsable
 	// The email property
 	email *string
-	// Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+	// Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
 	paymentMethodCollection *GenerateCheckoutLinkRequestSchema_paymentMethodCollection
 	// The successUrl property
 	successUrl *string
@@ -215,7 +215,7 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 	return res
 }
 
-// GetPaymentMethodCollection gets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+// GetPaymentMethodCollection gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
 // returns a *GenerateCheckoutLinkRequestSchema_paymentMethodCollection when successful
 func (m *GenerateCheckoutLinkRequestSchema) GetPaymentMethodCollection() *GenerateCheckoutLinkRequestSchema_paymentMethodCollection {
 	return m.paymentMethodCollection
@@ -352,7 +352,7 @@ func (m *GenerateCheckoutLinkRequestSchema) SetEmail(value *string) {
 	m.email = value
 }
 
-// SetPaymentMethodCollection sets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+// SetPaymentMethodCollection sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
 func (m *GenerateCheckoutLinkRequestSchema) SetPaymentMethodCollection(value *GenerateCheckoutLinkRequestSchema_paymentMethodCollection) {
 	m.paymentMethodCollection = value
 }
