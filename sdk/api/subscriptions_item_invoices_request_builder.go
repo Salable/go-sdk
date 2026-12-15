@@ -18,13 +18,12 @@ type SubscriptionsItemInvoicesRequestBuilder struct {
 // SubscriptionsItemInvoicesRequestBuilderGetQueryParameters returns a list of invoices for the specified subscription, including an upcoming invoice preview if the subscription is active and not set to cancel at period end. Not available for Salable-only or perpetual subscriptions.
 type SubscriptionsItemInvoicesRequestBuilderGetQueryParameters struct {
 	Expand []i7e8ba180d0fa2ee72c672c89ed55cef05a6a915c3c575399ca6301fc8a1fb053.GetExpandQueryParameterType "uriparametername:\"expand\""
-	Id     *string                                                                                         "uriparametername:\"id\""
 }
 
 // NewSubscriptionsItemInvoicesRequestBuilderInternal instantiates a new SubscriptionsItemInvoicesRequestBuilder and sets the default values.
 func NewSubscriptionsItemInvoicesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SubscriptionsItemInvoicesRequestBuilder {
 	m := &SubscriptionsItemInvoicesRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/subscriptions/{id}/invoices?id={id}{&expand}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/subscriptions/{id}/invoices{?expand}", pathParameters),
 	}
 	return m
 }
