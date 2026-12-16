@@ -1527,6 +1527,7 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
           minLength: 1
           description: The name of the product.
         isActive:
@@ -1540,6 +1541,7 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
           minLength: 1
           description: The name of the product.
         isActive:
@@ -1583,15 +1585,20 @@ components:
       properties:
         id:
           type: string
+          maxLength: 191
         productId:
           type: string
+          maxLength: 191
+          pattern: "^prod\\_"
         name:
           type: string
+          maxLength: 191
           minLength: 1
         entitlements:
           type: array
           items:
             type: string
+            maxLength: 191
         isActive:
           type: boolean
         isPerpetual:
@@ -1600,6 +1607,7 @@ components:
           type:
           - string
           - 'null'
+          maxLength: 191
         archivedAt:
           type:
           - string
@@ -1637,6 +1645,7 @@ components:
           type: string
           minLength: 1
           format: uri
+          maxLength: 2048
         events:
           type: array
           items:
@@ -1676,6 +1685,7 @@ components:
           type: string
           minLength: 1
           format: uri
+          maxLength: 2048
         events:
           type: array
           items:
@@ -1704,13 +1714,13 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: A readable name to identify the grantee.
         granteeId:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: The ID of the entity receiving access in your system, like
             a user ID or workspace ID.
       required:
@@ -1742,8 +1752,10 @@ components:
       properties:
         granteeId:
           type: string
+          maxLength: 191
           minLength: 1
         name:
+          maxLength: 191
           type:
           - string
           - 'null'
@@ -1782,8 +1794,8 @@ components:
       properties:
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: An owner is the tenant a subscription, cart, receipt, or usage
             record belongs to. Usually a team, organization, or workspace ID, or the
             user ID for single-user products.
@@ -2111,8 +2123,8 @@ components:
             currency.
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: An owner is the tenant a subscription, cart, receipt, or usage
             record belongs to. Usually a team, organization, or workspace ID, or the
             user ID for single-user products.
@@ -2127,6 +2139,7 @@ components:
       properties:
         email:
           type: string
+          maxLength: 191
           format: email
         cancelUrl:
           type: string
@@ -2178,10 +2191,11 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: An owner is the tenant a subscription, cart, receipt, or usage
             record belongs to. Usually a team, organization, or workspace ID, or the
             user ID for single-user products.
@@ -2204,11 +2218,13 @@ components:
           items:
             "$ref": "#/components/schemas/UpdateGroupRequestSchemaGrantees"
         name:
+          maxLength: 191
           type:
           - string
           - 'null'
         id:
           type: string
+          maxLength: 191
           description: 'Deprecated: this property is no longer required and will be
             removed in the next API version.'
           deprecated: true
@@ -2365,11 +2381,13 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
         isActive:
           type: boolean
         isPerpetual:
           type: boolean
         tierTag:
+          maxLength: 191
           type:
           - string
           - 'null'
@@ -2391,16 +2409,17 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
           description: A readable name to identify the owner.
         value:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: The unique value used to identify the owner.
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: 'Deprecated: use `value` instead.'
           deprecated: true
         email:
@@ -2408,6 +2427,7 @@ components:
           - anyOf:
             - not: {}
             - type: string
+              maxLength: 191
               format: email
           - type: string
             const: ''
@@ -2420,11 +2440,12 @@ components:
       properties:
         name:
           type: string
+          maxLength: 191
           description: A readable name to identify the owner.
         value:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: The unique value used to identify the owner.
       required:
       - value
@@ -2447,11 +2468,12 @@ components:
       properties:
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: Owner value to record usage for.
         meterSlug:
           type: string
+          maxLength: 191
           pattern: "^[a-z0-9_]+$"
         increment:
           type: integer
@@ -2467,14 +2489,19 @@ components:
       properties:
         planId:
           type: string
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to add to the cart. Each plan can only appear
             once per cart.
         cartId:
           type: string
+          maxLength: 191
+          pattern: "^cart\\_"
           description: The ID of the cart to add this item to. The cart's status must
             be active.
         grantee:
           type: string
+          maxLength: 191
           description: The grantee to assign this cart item to. Pass any identifier
             like a user ID to assign to an individual grantee. If the value is not
             provided, the cart `owner` is used. To assign to a group, pass a group
@@ -2541,8 +2568,8 @@ components:
           description: Token slug to consume tokens for.
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: Owner value to consume tokens for.
         amount:
           type: integer
@@ -13683,12 +13710,14 @@ components:
       properties:
         cancelUrl:
           format: uri
+          maxLength: 2048
           description: URL to redirect customers to if they abandon checkout.
           type:
           - string
           - 'null'
         successUrl:
           format: uri
+          maxLength: 2048
           description: URL to redirect customers to after a successful checkout.
           type:
           - string
@@ -13736,12 +13765,12 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
         slug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         nickname:
           type: string
@@ -13809,12 +13838,12 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
         slug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         nickname:
           type: string
@@ -13887,12 +13916,12 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
         slug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         nickname:
           type: string
@@ -13930,8 +13959,8 @@ components:
           default: false
         meterSlug:
           type: string
-          minLength: 1
           maxLength: 100
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         tiersMode:
           anyOf:
@@ -13971,12 +14000,12 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
         slug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         nickname:
           type: string
@@ -14028,8 +14057,8 @@ components:
           type: 'null'
         tokenSlug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         tokenQuantity:
           type: integer
@@ -14229,6 +14258,7 @@ components:
       properties:
         upTo:
           type: string
+          maxLength: 191
         flatAmount:
           type:
           - number
@@ -14239,6 +14269,7 @@ components:
           minimum: 0
         id:
           type: string
+          maxLength: 191
           minLength: 1
       required:
       - upTo
@@ -14397,6 +14428,7 @@ components:
           minimum: 0
         id:
           type: string
+          maxLength: 191
           minLength: 1
         tiers:
           type: array
@@ -14412,6 +14444,7 @@ components:
       properties:
         id:
           type: string
+          maxLength: 191
           minLength: 1
         currencyOptions:
           type: array
@@ -14431,12 +14464,12 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
         slug:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         nickname:
           type: string
@@ -14490,8 +14523,8 @@ components:
           type:
           - string
           - 'null'
-          minLength: 1
           maxLength: 100
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         unitLabel:
           type:
@@ -14502,8 +14535,8 @@ components:
           type:
           - string
           - 'null'
-          minLength: 1
           maxLength: 191
+          minLength: 1
           pattern: "^[a-z0-9_]+$"
         tokenQuantity:
           type:
@@ -14524,6 +14557,7 @@ components:
           minimum: 1
         id:
           type: string
+          maxLength: 191
         archivedAt:
           type:
           - string
@@ -14548,13 +14582,13 @@ components:
       properties:
         name:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: A readable name to identify the grantee.
         granteeId:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: The ID of the entity receiving access in your system, like
             a user ID or workspace ID.
       required:
@@ -14585,12 +14619,14 @@ components:
       properties:
         granteeId:
           type: string
+          maxLength: 191
           minLength: 1
         type:
           type: string
           const: add
         name:
           type: string
+          maxLength: 191
       required:
       - granteeId
       - type
@@ -14601,6 +14637,7 @@ components:
       properties:
         granteeId:
           type: string
+          maxLength: 191
           minLength: 1
         type:
           type: string
@@ -14615,14 +14652,17 @@ components:
       properties:
         granteeId:
           type: string
+          maxLength: 191
           minLength: 1
         type:
           type: string
           const: replace
         name:
           type: string
+          maxLength: 191
         newGranteeId:
           type: string
+          maxLength: 191
           minLength: 1
       required:
       - granteeId
@@ -14712,8 +14752,10 @@ components:
       properties:
         id:
           type: string
+          maxLength: 191
         granteeId:
           type: string
+          maxLength: 191
         metadata:
           "$ref": "#/components/schemas/UpdateCartRequestSchemaCartItemsMetadata"
       required:
@@ -14738,8 +14780,10 @@ components:
       properties:
         granteeId:
           type: string
+          maxLength: 191
         name:
           type: string
+          maxLength: 191
           description: Name of the grantee. If the grantee already exists, this value
             will update the grantee's name.
       required:
@@ -14751,10 +14795,14 @@ components:
       properties:
         id:
           type: string
+          maxLength: 191
+          pattern: "^grnt\\_"
         granteeId:
           type: string
+          maxLength: 191
           minLength: 1
         name:
+          maxLength: 191
           type:
           - string
           - 'null'
@@ -14926,6 +14974,8 @@ components:
       properties:
         planId:
           type: string
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to act on.
         action:
           type: string
@@ -14958,6 +15008,8 @@ components:
       properties:
         planId:
           type: string
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to act on.
         metadata:
           "$ref": "#/components/schemas/UpdateSubscriptionItemsRequestSchemaMeta2"
@@ -14967,6 +15019,7 @@ components:
           description: Add a new plan to the subscription.
         grantee:
           type: string
+          maxLength: 191
           description: Your internal identifier for the entity that will receive access
             to the added plan. When omitted, an empty group is created.
       required:
@@ -14996,6 +15049,8 @@ components:
       properties:
         planId:
           type: string
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to act on.
         metadata:
           "$ref": "#/components/schemas/UpdateSubscriptionItemsRequestSchemaMeta4"
@@ -15006,6 +15061,8 @@ components:
             the existing grantee group.
         newPlanId:
           type: string
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to replace the existing plan with.
       required:
       - planId
@@ -15119,14 +15176,16 @@ components:
       properties:
         planId:
           type: string
+          maxLength: 191
           description: The unique identifier of the plan to checkout
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: The unique identifier for the owner who will purchase the subscription
         grantee:
           type: string
+          maxLength: 191
           description: The unique identifier for the grantee who will receive access.
             Can be an individual grantee ID or a group ID (starting with grp_). If
             not provided, a new group will be created for the owner.
@@ -15296,6 +15355,7 @@ components:
           "$ref": "#/components/schemas/ApiCheckoutPostMetadata"
         email:
           type: string
+          maxLength: 191
           format: email
           description: The email address of the customer. If the owner already exists
             in the system and does not have a Stripe email it will be used to either
@@ -15429,10 +15489,12 @@ components:
       properties:
         planId:
           type: string
-          minLength: 1
+          maxLength: 191
+          pattern: "^plan\\_"
           description: The ID of the plan to subscribe to.
         grantee:
           type: string
+          maxLength: 191
           minLength: 1
           description: A grantee is any entity that receives access to features or
             entitlements through a Subscription. These can represent users, teams,
@@ -15455,8 +15517,8 @@ components:
             is required.
         owner:
           type: string
-          minLength: 1
           maxLength: 191
+          minLength: 1
           description: An owner is the tenant a subscription, cart, receipt, or usage
             record belongs to. Usually a team, organization, or workspace ID, or the
             user ID for single-user products.
