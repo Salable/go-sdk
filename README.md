@@ -4,9 +4,7 @@ The official Go SDK for the [Salable](https://salable.app) API. It wraps the RES
 
 Module path: `github.com/salable/go-sdk`.
 
-Supported Go versions: **1.26** and **1.27**.
-
-Releases before `v1.0.0` are `v0.x`. Those versions can still change as the OpenAPI description settles. `v1.0.0` is the compatibility promise.
+Supported Go versions: **1.26** and **1.27**. `v1.0.0` is released. Later versions on `main` stay on that stable line.
 
 ## Table of Contents
 

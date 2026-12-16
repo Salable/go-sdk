@@ -30,7 +30,7 @@ The script formats the tree and runs `go mod tidy`. Commit `specs/v1.yaml`, `sdk
 
 Use conventional commits. `feat` and `fix` drive minor and patch releases. A breaking spec change uses `feat!:` or a `BREAKING CHANGE:` footer.
 
-The first public releases are `v0.x`. Those versions can still change shape. `v1.0.0` is the compatibility promise, after the OpenAPI names have settled.
+`v1.0.0` is released from `main`. A breaking change after that is a major version.
 
 ```bash
 go test ./...
