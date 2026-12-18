@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type PlanRequestSchema struct {
+type UpdatePlanRequestSchema struct {
 	// The isActive property
 	isActive *bool
 	// The isPerpetual property
@@ -22,21 +22,21 @@ type PlanRequestSchema struct {
 	trialPeriodDays *float64
 }
 
-// NewPlanRequestSchema instantiates a new PlanRequestSchema and sets the default values.
-func NewPlanRequestSchema() *PlanRequestSchema {
-	m := &PlanRequestSchema{}
+// NewUpdatePlanRequestSchema instantiates a new UpdatePlanRequestSchema and sets the default values.
+func NewUpdatePlanRequestSchema() *UpdatePlanRequestSchema {
+	m := &UpdatePlanRequestSchema{}
 	return m
 }
 
-// CreatePlanRequestSchemaFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateUpdatePlanRequestSchemaFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreatePlanRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewPlanRequestSchema(), nil
+func CreateUpdatePlanRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewUpdatePlanRequestSchema(), nil
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PlanRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *UpdatePlanRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["isActive"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
@@ -103,42 +103,42 @@ func (m *PlanRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330
 
 // GetIsActive gets the isActive property value. The isActive property
 // returns a *bool when successful
-func (m *PlanRequestSchema) GetIsActive() *bool {
+func (m *UpdatePlanRequestSchema) GetIsActive() *bool {
 	return m.isActive
 }
 
 // GetIsPerpetual gets the isPerpetual property value. The isPerpetual property
 // returns a *bool when successful
-func (m *PlanRequestSchema) GetIsPerpetual() *bool {
+func (m *UpdatePlanRequestSchema) GetIsPerpetual() *bool {
 	return m.isPerpetual
 }
 
 // GetName gets the name property value. The name property
 // returns a *string when successful
-func (m *PlanRequestSchema) GetName() *string {
+func (m *UpdatePlanRequestSchema) GetName() *string {
 	return m.name
 }
 
 // GetProductId gets the productId property value. The productId property
 // returns a *string when successful
-func (m *PlanRequestSchema) GetProductId() *string {
+func (m *UpdatePlanRequestSchema) GetProductId() *string {
 	return m.productId
 }
 
 // GetTierTag gets the tierTag property value. The tierTag property
 // returns a *string when successful
-func (m *PlanRequestSchema) GetTierTag() *string {
+func (m *UpdatePlanRequestSchema) GetTierTag() *string {
 	return m.tierTag
 }
 
 // GetTrialPeriodDays gets the trialPeriodDays property value. The trialPeriodDays property
 // returns a *float64 when successful
-func (m *PlanRequestSchema) GetTrialPeriodDays() *float64 {
+func (m *UpdatePlanRequestSchema) GetTrialPeriodDays() *float64 {
 	return m.trialPeriodDays
 }
 
 // Serialize serializes information the current object
-func (m *PlanRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *UpdatePlanRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteBoolValue("isActive", m.GetIsActive())
 		if err != nil {
@@ -179,36 +179,36 @@ func (m *PlanRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 }
 
 // SetIsActive sets the isActive property value. The isActive property
-func (m *PlanRequestSchema) SetIsActive(value *bool) {
+func (m *UpdatePlanRequestSchema) SetIsActive(value *bool) {
 	m.isActive = value
 }
 
 // SetIsPerpetual sets the isPerpetual property value. The isPerpetual property
-func (m *PlanRequestSchema) SetIsPerpetual(value *bool) {
+func (m *UpdatePlanRequestSchema) SetIsPerpetual(value *bool) {
 	m.isPerpetual = value
 }
 
 // SetName sets the name property value. The name property
-func (m *PlanRequestSchema) SetName(value *string) {
+func (m *UpdatePlanRequestSchema) SetName(value *string) {
 	m.name = value
 }
 
 // SetProductId sets the productId property value. The productId property
-func (m *PlanRequestSchema) SetProductId(value *string) {
+func (m *UpdatePlanRequestSchema) SetProductId(value *string) {
 	m.productId = value
 }
 
 // SetTierTag sets the tierTag property value. The tierTag property
-func (m *PlanRequestSchema) SetTierTag(value *string) {
+func (m *UpdatePlanRequestSchema) SetTierTag(value *string) {
 	m.tierTag = value
 }
 
 // SetTrialPeriodDays sets the trialPeriodDays property value. The trialPeriodDays property
-func (m *PlanRequestSchema) SetTrialPeriodDays(value *float64) {
+func (m *UpdatePlanRequestSchema) SetTrialPeriodDays(value *float64) {
 	m.trialPeriodDays = value
 }
 
-type PlanRequestSchemaable interface {
+type UpdatePlanRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetIsActive() *bool
 	GetIsPerpetual() *bool

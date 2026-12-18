@@ -14,6 +14,15 @@ components:
       type: http
       scheme: bearer
   parameters:
+    ConnectedAccountHeaderParam:
+      name: Connected-Account
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Use a secret API key to scope the request to this connected account.
+        If the account is not connected to the caller, the API returns 403. Archived
+        accounts allow reads and reject writes.
     ResourceIdPathParam:
       name: id
       in: path
@@ -2376,7 +2385,7 @@ components:
       - items
       additionalProperties: false
       title: UpdateSubscriptionItemsRequestSchema
-    PlanRequestSchema:
+    CreatePlanRequestSchema:
       type: object
       properties:
         name:
@@ -2399,11 +2408,80 @@ components:
           - 'null'
         productId:
           type: string
+          maxLength: 191
+          pattern: "^prod\\_"
+          minLength: 1
       required:
       - name
       - productId
       additionalProperties: false
-      title: PlanRequestSchema
+      title: CreatePlanRequestSchema
+    UpdatePlanRequestSchema:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 191
+        isActive:
+          type: boolean
+        isPerpetual:
+          type: boolean
+        tierTag:
+          maxLength: 191
+          type:
+          - string
+          - 'null'
+        trialPeriodDays:
+          minimum: 1
+          maximum: 730
+          type:
+          - number
+          - 'null'
+        productId:
+          type: string
+          maxLength: 191
+          pattern: "^prod\\_"
+      required:
+      - name
+      - productId
+      additionalProperties: false
+      title: UpdatePlanRequestSchema
+    CreatePaymentIntegrationRequestSchema:
+      type: object
+      properties:
+        emailAddress:
+          type: string
+          maxLength: 191
+          minLength: 1
+          format: email
+      required:
+      - emailAddress
+      additionalProperties: false
+      title: CreatePaymentIntegrationRequestSchema
+    CreatePaymentIntegrationResponseSchema:
+      additionalProperties: false
+      type: object
+      properties:
+        type:
+          const: object
+          type: string
+        data:
+          "$ref": "#/components/schemas/CreatePaymentIntegrationResponseSchemaData"
+      required:
+      - type
+      - data
+      title: CreatePaymentIntegrationResponseSchema
+    CreateOnboardingLinkRequestSchema:
+      type: object
+      properties:
+        refreshUrl:
+          type: string
+          format: uri
+        returnUrl:
+          type: string
+          format: uri
+      additionalProperties: false
+      title: CreateOnboardingLinkRequestSchema
     UpdateOwnerRequestSchema:
       type: object
       properties:
@@ -15070,6 +15148,52 @@ components:
       - newPlanId
       additionalProperties: false
       title: UpdateSubscriptionItemsRequestSchemaReplace
+    CreatePaymentIntegrationResponseSchemaData:
+      additionalProperties: false
+      type: object
+      properties:
+        id:
+          type: string
+        accountId:
+          type:
+          - string
+          - 'null'
+        country:
+          type:
+          - string
+          - 'null'
+        status:
+          additionalProperties: false
+          anyOf:
+          - const: pending
+            type: string
+          - const: active
+            type: string
+          - const: cancelled
+            type: string
+        organisation:
+          type: string
+        accountType:
+          additionalProperties: false
+          anyOf:
+          - const: oauth
+            type: string
+          - const: standard
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+      - id
+      - accountId
+      - country
+      - status
+      - organisation
+      - accountType
+      - createdAt
+      - updatedAt
+      title: CreatePaymentIntegrationResponseSchemaData
     CreateCartItemRequestSchemaMetadata:
       type: object
       properties:
@@ -15448,16 +15572,6 @@ components:
       - type
       - data
       title: ApiCheckoutPostObject
-    ApiPaymentIntegrationsPost:
-      type: object
-      properties:
-        emailAddress:
-          type: string
-          format: email
-          description: Email address for the Stripe account
-      required:
-      - emailAddress
-      title: ApiPaymentIntegrationsPost
     MultipartFormData:
       type: object
       properties:
@@ -16580,6 +16694,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved AI conversations
@@ -16599,6 +16714,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -16613,12 +16734,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -16648,6 +16763,7 @@ paths:
             - messages
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved AI conversation
@@ -16668,7 +16784,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -16734,6 +16850,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved AI messages
@@ -16753,6 +16870,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -16767,12 +16890,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -16827,7 +16944,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -16881,7 +16998,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -16938,7 +17055,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -16979,6 +17096,7 @@ paths:
         their account at sign-in.
       operationId: createCart
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17002,6 +17120,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -17020,18 +17144,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
     get:
       tags:
       - Carts
@@ -17124,6 +17244,7 @@ paths:
         schema:
           type: string
         description: Search carts by ID.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved carts
@@ -17139,6 +17260,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17161,12 +17288,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -17182,6 +17303,7 @@ paths:
       operationId: retrieveCart
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved cart
@@ -17202,7 +17324,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17242,7 +17364,9 @@ paths:
       operationId: updateCart
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17263,7 +17387,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17302,6 +17426,7 @@ paths:
         or checked out. Only active Carts can be abandoned.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully abandoned cart
@@ -17318,7 +17443,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17356,7 +17481,9 @@ paths:
       operationId: generateCheckoutLink
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17381,7 +17508,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17419,6 +17546,7 @@ paths:
       description: Adds a plan to an existing cart. Each cart item represents one
         plan a customer intends to purchase.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17443,7 +17571,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17472,6 +17600,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/cart-items/{id}":
     delete:
       tags:
@@ -17480,6 +17610,7 @@ paths:
       operationId: deleteCartItem
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted cart item
@@ -17496,7 +17627,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17560,7 +17691,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17589,6 +17720,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/checkout":
     post:
       tags:
@@ -17596,6 +17729,7 @@ paths:
       summary: Generate Quick Checkout Link
       operationId: generateQuickCheckoutLink
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17620,7 +17754,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17649,6 +17783,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/currency-options":
     get:
       summary: List Currency Options
@@ -17697,6 +17833,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved currency options
@@ -17716,6 +17853,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -17730,12 +17873,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -17765,6 +17902,7 @@ paths:
             - tiers
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved currency option
@@ -17785,7 +17923,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17852,6 +17990,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved event destinations
@@ -17871,6 +18010,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -17885,12 +18030,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -17920,6 +18059,7 @@ paths:
             - attempts
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved event destination
@@ -17940,7 +18080,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -17973,10 +18113,12 @@ paths:
       tags:
       - Events
       summary: Resend Webhook Event
+      operationId: resendWebhookEvent
       description: Creates a new attempt or updates an existing pending attempt for
         a webhook event
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully resent webhook event
@@ -17993,7 +18135,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18071,6 +18213,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved entitlements
@@ -18086,6 +18229,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18108,12 +18257,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -18126,6 +18269,7 @@ paths:
       summary: Create Entitlement
       operationId: createEntitlement
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -18149,6 +18293,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18167,18 +18317,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/entitlements/check":
     get:
       tags:
@@ -18195,11 +18341,12 @@ paths:
         schema:
           type: string
         description: Owner value to scope the entitlement check to.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       summary: Check Entitlements
       operationId: checkEntitlements
-      description: Unlock features in your product by checking what the grantee has
-        access to. When an owner is provided, relevant meter and token slugs are included
-        as typed entries.
+      description: This endpoint accepts publishable API keys. Unlock features in
+        your product by checking what the grantee has access to. When an owner is
+        provided, relevant meter and token slugs are included as typed entries.
       responses:
         '200':
           description: Successfully checked entitlements
@@ -18215,6 +18362,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18243,12 +18396,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
   "/api/entitlements/{id}":
     get:
       tags:
@@ -18256,6 +18403,7 @@ paths:
       summary: Retrieve Entitlement
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       operationId: retrieveEntitlement
       responses:
         '200':
@@ -18277,7 +18425,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18313,7 +18461,9 @@ paths:
       operationId: updateEntitlement
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -18334,7 +18484,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18370,6 +18520,7 @@ paths:
       operationId: deleteEntitlement
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted entitlement
@@ -18386,7 +18537,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18452,6 +18603,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved event attempts
@@ -18471,6 +18623,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18485,12 +18643,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -18537,6 +18689,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved event types
@@ -18556,6 +18709,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18570,12 +18729,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -18640,6 +18793,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved webhook events
@@ -18659,6 +18813,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18673,12 +18833,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -18708,6 +18862,7 @@ paths:
             - destinations
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved event
@@ -18728,7 +18883,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18820,6 +18975,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved grantees
@@ -18835,6 +18991,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -18857,12 +19019,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -18875,6 +19031,7 @@ paths:
       summary: Create Grantee
       operationId: createGrantee
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -18898,6 +19055,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18916,18 +19079,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/grantees/batch":
     post:
       tags:
@@ -18963,6 +19122,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -18981,18 +19146,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/grantees/{id}":
     get:
       tags:
@@ -19012,6 +19173,7 @@ paths:
             - memberships
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved grantee
@@ -19032,7 +19194,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19068,7 +19230,9 @@ paths:
       operationId: updateGrantee
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19089,7 +19253,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19125,6 +19289,7 @@ paths:
       operationId: deleteGrantee
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted grantee
@@ -19141,7 +19306,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19225,6 +19390,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved groups
@@ -19240,6 +19406,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19262,12 +19434,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -19280,6 +19446,7 @@ paths:
       summary: Create a new group
       operationId: createGroup
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19303,6 +19470,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -19321,18 +19494,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/groups/{id}":
     get:
       tags:
@@ -19354,6 +19523,7 @@ paths:
             - subscriptionPlans
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved grantee group
@@ -19374,7 +19544,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19410,7 +19580,9 @@ paths:
       operationId: updateGroup
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19431,7 +19603,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19466,6 +19638,7 @@ paths:
       summary: Delete Group
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       operationId: deleteGroup
       responses:
         '204':
@@ -19483,7 +19656,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19521,7 +19694,9 @@ paths:
       description: Add, remove, or replace grantees in a grantee group.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19553,7 +19728,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19624,6 +19799,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved line items
@@ -19643,6 +19819,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -19657,12 +19839,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -19692,6 +19868,7 @@ paths:
             - prices
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved line item
@@ -19712,7 +19889,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19748,7 +19925,9 @@ paths:
       operationId: updateLineItem
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19773,7 +19952,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19809,6 +19988,7 @@ paths:
       operationId: deleteLineItem
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted line item
@@ -19825,7 +20005,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19864,6 +20044,7 @@ paths:
       operationId: archiveLineItem
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully archived line item
@@ -19880,7 +20061,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -19957,6 +20138,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved memberships
@@ -19976,6 +20158,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -19990,12 +20178,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -20025,6 +20207,7 @@ paths:
             - group
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved membership
@@ -20045,7 +20228,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20103,6 +20286,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved meters
@@ -20122,6 +20306,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -20136,12 +20326,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -20214,6 +20398,7 @@ paths:
           type: string
         description: 'Deprecated: use `stripeCustomer` instead.'
         deprecated: true
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved owners
@@ -20233,6 +20418,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -20247,12 +20438,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -20293,6 +20478,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -20317,18 +20508,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/owners/{id}":
     delete:
       tags:
@@ -20337,6 +20524,7 @@ paths:
       operationId: deleteOwner
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted owner
@@ -20353,7 +20541,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20409,6 +20597,7 @@ paths:
             - receipts
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved owner
@@ -20429,7 +20618,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20465,7 +20654,9 @@ paths:
       operationId: updateOwner
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -20486,7 +20677,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20527,7 +20718,9 @@ paths:
         available are configured per request.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -20552,7 +20745,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20605,6 +20798,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved payment integrations
@@ -20625,7 +20819,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20665,10 +20859,14 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/ApiPaymentIntegrationsPost"
+              "$ref": "#/components/schemas/CreatePaymentIntegrationRequestSchema"
       responses:
         '201':
           description: Successfully created payment integration
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CreatePaymentIntegrationResponseSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -20682,7 +20880,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -20720,6 +20918,13 @@ paths:
       description: Generate a new Stripe onboarding link for an existing payment integration
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CreateOnboardingLinkRequestSchema"
       responses:
         '200':
           description: Successfully generated onboarding link
@@ -20740,7 +20945,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21020,6 +21225,7 @@ paths:
             - tierTag
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved plans
@@ -21035,6 +21241,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21057,12 +21269,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -21075,10 +21281,11 @@ paths:
       summary: Create Plan
       operationId: createPlan
       requestBody:
+        required: true
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/PlanRequestSchema"
+              "$ref": "#/components/schemas/CreatePlanRequestSchema"
       responses:
         '201':
           description: Successfully created plan
@@ -21099,7 +21306,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21128,6 +21335,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/plans/save":
     post:
       tags:
@@ -21137,6 +21346,7 @@ paths:
       description: Create or update a plan with complex nested data including line
         items, prices, currency options, and tiers
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -21160,6 +21370,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -21178,18 +21394,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/plans/{id}":
     get:
       tags:
@@ -21218,6 +21430,7 @@ paths:
         required: false
         schema:
           type: boolean
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved plan
@@ -21238,7 +21451,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21274,11 +21487,13 @@ paths:
       operationId: updatePlan
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/PlanRequestSchema"
+              "$ref": "#/components/schemas/UpdatePlanRequestSchema"
       responses:
         '200':
           description: Successfully updated plan
@@ -21299,7 +21514,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21335,6 +21550,7 @@ paths:
       operationId: deletePlan
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted plan
@@ -21351,7 +21567,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21390,6 +21606,7 @@ paths:
       operationId: archivePlan
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully archived plan
@@ -21406,7 +21623,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21459,6 +21676,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved prices
@@ -21474,6 +21692,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21496,12 +21720,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -21516,6 +21734,7 @@ paths:
       operationId: retrievePrice
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved price
@@ -21536,7 +21755,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21577,6 +21796,7 @@ paths:
         schema:
           type: string
         description: Price ID
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted price
@@ -21593,7 +21813,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21633,6 +21853,7 @@ paths:
       operationId: archivePrice
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully archived price
@@ -21649,7 +21870,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21686,6 +21907,7 @@ paths:
       operationId: createProduct
       description: Creates a new product.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -21709,6 +21931,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -21727,18 +21955,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
     get:
       tags:
       - Products
@@ -21803,6 +22027,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved products
@@ -21818,6 +22043,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21840,12 +22071,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -21862,6 +22087,7 @@ paths:
         prices, and entitlements to live mode. This endpoint must be called using
         a test mode API key.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -21886,7 +22112,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21915,6 +22141,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/products/export/{id}":
     get:
       tags:
@@ -21925,6 +22153,7 @@ paths:
         and entitlements as a YAML file.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully exported product
@@ -21946,7 +22175,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -21984,6 +22213,7 @@ paths:
       description: Imports a product from a YAML file. Only `.yaml` and `.yml` files
         are accepted. Only one file can be submitted per request.
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
@@ -21999,6 +22229,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22021,18 +22257,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/products/{id}":
     get:
       tags:
@@ -22056,6 +22288,7 @@ paths:
           Supported values: `settings`, `plans`.'
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved product
@@ -22076,7 +22309,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22114,7 +22347,9 @@ paths:
         request body will be updated.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -22139,7 +22374,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22177,6 +22412,7 @@ paths:
         has been subscribed to.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted product
@@ -22193,7 +22429,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22233,6 +22469,7 @@ paths:
       operationId: archiveProduct
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully archived product
@@ -22249,7 +22486,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22361,6 +22598,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved receipts
@@ -22380,6 +22618,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -22394,12 +22638,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -22446,6 +22684,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved receipt items
@@ -22465,6 +22704,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -22479,12 +22724,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -22530,7 +22769,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22559,6 +22798,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/receipts/{id}":
     get:
       tags:
@@ -22579,6 +22820,7 @@ paths:
             - receiptItems
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved receipt
@@ -22599,7 +22841,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22637,6 +22879,7 @@ paths:
       operationId: deleteReceipt
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted receipt
@@ -22653,7 +22896,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22697,8 +22940,20 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/GetSigningKeySchema"
+        '400':
+          description: Invalid request or validation error
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22721,18 +22976,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/stripe/account-session":
     post:
       tags:
@@ -22759,6 +23010,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -22777,18 +23034,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/subscriptions":
     post:
       tags:
@@ -22797,6 +23050,7 @@ paths:
       operationId: createSalableOnlySubscription
       description: Creates a Salable Only Subscription
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -22816,6 +23070,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -22844,18 +23104,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
     get:
       tags:
       - Subscriptions
@@ -22984,6 +23240,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscriptions
@@ -23003,6 +23260,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -23017,12 +23280,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -23056,6 +23313,7 @@ paths:
           Supported values: `owner`, `subscriptionPlans`.'
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription
@@ -23076,7 +23334,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23115,6 +23373,7 @@ paths:
       operationId: deleteSubscription
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted subscription
@@ -23131,7 +23390,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23170,7 +23429,9 @@ paths:
         by line item slug.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -23191,7 +23452,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23247,6 +23508,7 @@ paths:
           - disable
         description: Whether to enable or disable auto-renew. Use `enable` to resume
           renewal at period end, or `disable` to cancel at period end.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully updated subscription's auto renew
@@ -23263,7 +23525,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23314,6 +23576,7 @@ paths:
             - discounts
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription invoices
@@ -23334,7 +23597,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23376,7 +23639,9 @@ paths:
         Creates a Stripe billing portal session for the specified subscription, returning a URL to redirect the customer to. The portal features available are configured per request.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -23401,7 +23666,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23441,7 +23706,9 @@ paths:
       operationId: cancelSubscription
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -23462,7 +23729,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23526,7 +23793,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23555,6 +23822,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/subscription-plans":
     get:
       tags:
@@ -23628,6 +23897,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription plans
@@ -23647,6 +23917,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -23661,12 +23937,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -23704,6 +23974,7 @@ paths:
           `group`.'
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription plan
@@ -23724,7 +23995,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23764,6 +24035,7 @@ paths:
         cannot be less than the number of current grantees on the group.
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
         required: true
         content:
@@ -23786,7 +24058,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23856,6 +24128,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription plan line items
@@ -23875,6 +24148,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -23889,12 +24168,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -23928,6 +24201,7 @@ paths:
           Supported values: `lineItem`, `subscriptionPlan`.'
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved subscription plan line item
@@ -23948,7 +24222,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -23988,7 +24262,9 @@ paths:
       operationId: updateSubscriptionPlanLineItem
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -24009,7 +24285,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24049,6 +24325,7 @@ paths:
       operationId: syncSubscriptionPlanLineItemPrice
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully synced subscription plan item price
@@ -24065,7 +24342,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24123,6 +24400,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved tier tags
@@ -24138,6 +24416,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24160,12 +24444,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -24178,6 +24456,7 @@ paths:
       summary: Create a new tier tag
       operationId: createTierTag
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -24201,6 +24480,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -24219,18 +24504,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
   "/api/tokens":
     get:
       tags:
@@ -24267,6 +24548,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved tokens
@@ -24286,6 +24568,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -24300,12 +24588,6 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
           content:
             application/json:
               schema:
@@ -24345,6 +24627,7 @@ paths:
           type: string
         description: Receipt item or Subscription plan line item ID to retrieve the
           token balance for.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved token balance
@@ -24365,7 +24648,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24406,6 +24689,7 @@ paths:
         idempotency keys to prevent duplicate consumption.
       parameters:
       - "$ref": "#/components/parameters/IdempotencyKeyHeaderParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
         required: true
         content:
@@ -24415,8 +24699,18 @@ paths:
       responses:
         '204':
           description: Successfully consumed tokens
+          headers:
+            Idempotency-Key:
+              "$ref": "#/components/headers/IdempotencyKeyHeader"
+            Idempotent-Replayed:
+              "$ref": "#/components/headers/IdempotentReplayedHeader"
         '400':
           description: Invalid request or validation error
+          headers:
+            Idempotency-Key:
+              "$ref": "#/components/headers/IdempotencyKeyHeader"
+            Idempotent-Replayed:
+              "$ref": "#/components/headers/IdempotentReplayedHeader"
           content:
             application/json:
               schema:
@@ -24428,7 +24722,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24441,12 +24735,20 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '409':
           description: Conflict
+          headers:
+            Idempotency-Key:
+              "$ref": "#/components/headers/IdempotencyKeyHeader"
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '422':
           description: Unprocessable content
+          headers:
+            Idempotency-Key:
+              "$ref": "#/components/headers/IdempotencyKeyHeader"
+            Idempotent-Replayed:
+              "$ref": "#/components/headers/IdempotentReplayedHeader"
           content:
             application/json:
               schema:
@@ -24459,6 +24761,11 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '500':
           description: Internal server error
+          headers:
+            Idempotency-Key:
+              "$ref": "#/components/headers/IdempotencyKeyHeader"
+            Idempotent-Replayed:
+              "$ref": "#/components/headers/IdempotentReplayedHeader"
           content:
             application/json:
               schema:
@@ -24493,6 +24800,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved tiers
@@ -24508,6 +24816,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24530,12 +24844,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -24550,6 +24858,7 @@ paths:
       operationId: retrieveTier
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved tier
@@ -24570,7 +24879,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24658,6 +24967,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved usage records
@@ -24678,7 +24988,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24717,12 +25027,14 @@ paths:
         sent to a queue where it will be processed. Use /usage-records to confirm
         the usage was incremented.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               "$ref": "#/components/schemas/RecordUsageRequestSchema"
       parameters:
       - "$ref": "#/components/parameters/IdempotencyKeyHeaderParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully queued usage record
@@ -24749,7 +25061,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24804,6 +25116,7 @@ paths:
       summary: Create Webhook Destination
       operationId: createWebhookDestination
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -24827,6 +25140,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
         '405':
           description: Method not allowed
           content:
@@ -24845,18 +25164,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+      parameters:
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
     get:
       tags:
       - Webhooks
@@ -24905,6 +25220,7 @@ paths:
           type: integer
         description: The number of records returned in a response. Value between 1
           and 100. Defaults to 25.
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved webhook destinations
@@ -24920,6 +25236,12 @@ paths:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '401':
           description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ErrorResponseBody"
+        '403':
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -24942,12 +25264,6 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
-        '403':
-          description: Forbidden — insufficient permissions
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ErrorResponseBody"
         '404':
           description: Resource not found
           content:
@@ -24959,9 +25275,10 @@ paths:
       tags:
       - Webhooks
       summary: Delete Webhook Destination
-      operationId: deleteDestination
+      operationId: deleteWebhookDestination
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully deleted webhook destination
@@ -24978,7 +25295,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -25011,10 +25328,12 @@ paths:
       tags:
       - Webhooks
       summary: Update Webhook Destination
-      operationId: updateDestination
+      operationId: updateWebhookDestination
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -25035,7 +25354,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -25068,7 +25387,7 @@ paths:
       tags:
       - Webhooks
       summary: Retrieve Webhook Destination
-      operationId: retrieveDestination
+      operationId: retrieveWebhookDestination
       description: Response is sorted by createdAt in descending order. The pagination
         is cursor based.
       parameters:
@@ -25085,6 +25404,7 @@ paths:
             - destinations
         style: form
         explode: false
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '200':
           description: Successfully retrieved webhook destination
@@ -25105,7 +25425,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -25139,10 +25459,11 @@ paths:
       tags:
       - Webhooks
       summary: Ping Webhook Destination
-      operationId: pingDestination
+      operationId: pingWebhookDestination
       description: Queues a ping event for the specified webhook destination
       parameters:
       - "$ref": "#/components/parameters/ResourceIdPathParam"
+      - "$ref": "#/components/parameters/ConnectedAccountHeaderParam"
       responses:
         '204':
           description: Successfully queued a ping for the webhook destination
@@ -25159,7 +25480,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
         '403':
-          description: Unauthorized
+          description: Unauthorised
           content:
             application/json:
               schema:
@@ -25188,3 +25509,38 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/ErrorResponseBody"
+tags:
+- name: AI Conversations
+- name: AI Messages
+- name: API Keys
+- name: Carts
+- name: Cart Items
+- name: Checkout
+- name: Currency Options
+- name: Destinations
+- name: Events
+- name: Entitlements
+- name: Event Types
+- name: Grantees
+- name: Groups
+- name: Line Items
+- name: Memberships
+- name: Meters
+- name: Owners
+- name: Payment Integrations
+- name: Plans
+- name: Prices
+- name: Products
+- name: Receipts
+- name: Receipt Items
+- name: Signing Keys
+- name: Stripe
+- name: Subscriptions
+- name: Subscription Plans
+- name: Subscription Plan Line Items
+- name: Tier Tags
+- name: Tokens
+- name: Tiers
+- name: Usage Records
+- name: Usage
+- name: Webhooks

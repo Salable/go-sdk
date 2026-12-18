@@ -31,6 +31,7 @@ func NewSigningKeysRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
 
 // Get returns the signing key for the organisation. If no signing key exists, one will be automatically created and returned.
 // returns a GetSigningKeySchemaable when successful
+// returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
 // returns a ErrorResponseBody error when the service returns a 404 status code
@@ -43,6 +44,7 @@ func (m *SigningKeysRequestBuilder) Get(ctx context.Context, requestConfiguratio
 		return nil, err
 	}
 	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
