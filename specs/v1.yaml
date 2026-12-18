@@ -55,6 +55,8 @@ components:
         type: string
   schemas:
     ErrorResponseBody:
+      required:
+      - title
       type: object
       properties:
         title:
@@ -71,6 +73,16 @@ components:
             "$ref": "#/components/schemas/Errors"
           description: The shape will be dependant on the error type
       title: ErrorResponseBody
+    ImportProductRequestSchema:
+      type: object
+      properties:
+        file:
+          type: string
+          format: binary
+          description: YAML file containing product definition
+      required:
+      - file
+      title: ImportProductRequestSchema
     CreateProductResponseSchema:
       type: object
       properties:
@@ -1144,6 +1156,71 @@ components:
       - type
       - data
       title: BatchSubscriptionActionsResponseSchema
+    CreateSalableOnlySubscriptionRequestSchema:
+      type: object
+      properties:
+        plans:
+          type: array
+          items:
+            "$ref": "#/components/schemas/Plans"
+          description: The plans to include in this subscription. At least one plan
+            is required.
+        owner:
+          type: string
+          maxLength: 191
+          minLength: 1
+          description: An owner is the tenant a subscription, cart, receipt, or usage
+            record belongs to. Usually a team, organization, or workspace ID, or the
+            user ID for single-user products.
+        interval:
+          type: string
+          enum:
+          - day
+          - week
+          - month
+          - year
+          description: The billing interval for the subscription. One of `day`, `week`,
+            `month`, `year`.
+        intervalCount:
+          type: number
+          description: The number of intervals between each billing cycle. For example,
+            `2` with interval `month` means every 2 months.
+        expiryDate:
+          type: string
+          format: date-time
+          description: A future ISO 8601 date-time with a timezone offset or `Z`.
+            The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd`
+            must be `true`. Cannot be used together with `isPerpetual`.
+        isPerpetual:
+          type: boolean
+          description: When `true`, the subscription never expires. Cannot be used
+            together with `expiryDate` or `cancelAtPeriodEnd`.
+        cancelAtPeriodEnd:
+          type: boolean
+          description: When `true`, the subscription will be cancelled at the end
+            of the current billing period rather than renewing. Required and must
+            be `true` when `expiryDate` is provided without an `interval`.
+        ignoreTierTagRestrictions:
+          type: boolean
+          description: When `true`, tier-tag conflicts between requested plans or
+            an owner's active subscriptions are ignored.
+      required:
+      - plans
+      - owner
+      additionalProperties: false
+      title: CreateSalableOnlySubscriptionRequestSchema
+    CreateSalableOnlySubscriptionResponseSchema:
+      type: object
+      properties:
+        type:
+          const: object
+          type: string
+        data:
+          "$ref": "#/components/schemas/CreateSalableOnlySubscriptionResponseSchemaData"
+      required:
+      - type
+      - data
+      title: CreateSalableOnlySubscriptionResponseSchema
     GetSubscriptionListSchema:
       additionalProperties: false
       type: object
@@ -1172,6 +1249,27 @@ components:
       - nextCursor
       - hasMore
       title: GetSubscriptionListSchema
+    UpdateSubscriptionPlanSeatsRequestSchema:
+      type: object
+      required:
+      - quantity
+      - proration
+      properties:
+        quantity:
+          type: number
+          description: The new seat quantity. Must be within the line item's minimum
+            and maximum allowed quantities, and cannot be less than the number of
+            current grantees on the group.
+        proration:
+          type: string
+          enum:
+          - always_invoice
+          - create_prorations
+          - none
+          description: Controls how Stripe handles proration when the seat quantity
+            changes mid-billing-period. One of `always_invoice`, `create_prorations`,
+            `none`.
+      title: UpdateSubscriptionPlanSeatsRequestSchema
     GetSubscriptionPlanListSchema:
       additionalProperties: false
       type: object
@@ -1780,6 +1878,11 @@ components:
         - "$ref": "#/components/schemas/ManageGranteesRequestSchemaRemove"
         - "$ref": "#/components/schemas/ManageGranteesRequestSchemaReplace"
       title: ManageGranteesRequestSchema
+    ManageGranteesErrorResponseSchema:
+      anyOf:
+      - "$ref": "#/components/schemas/ManageGranteesActionErrorResponseSchema"
+      - "$ref": "#/components/schemas/ErrorResponseBody"
+      title: ManageGranteesErrorResponseSchema
     ManageGranteesActionErrorResponseSchema:
       additionalProperties: false
       type: object
@@ -2143,6 +2246,275 @@ components:
             "$ref": "#/components/schemas/CartItems"
       additionalProperties: false
       title: UpdateCartRequestSchema
+    GenerateQuickCheckoutLinkRequestSchema:
+      type: object
+      properties:
+        planId:
+          type: string
+          maxLength: 191
+          description: The unique identifier of the plan to checkout
+        owner:
+          type: string
+          maxLength: 191
+          minLength: 1
+          description: The unique identifier for the owner who will purchase the subscription
+        grantee:
+          type: string
+          maxLength: 191
+          description: The unique identifier for the grantee who will receive access.
+            Can be an individual grantee ID or a group ID (starting with grp_). If
+            not provided, a new group will be created for the owner.
+        interval:
+          anyOf:
+          - type: string
+            enum:
+            - day
+            - week
+            - month
+            - year
+          - type: 'null'
+          description: The billing interval for recurring charges (e.g., month, year).
+            Required for subscription mode. Set to null for one-time payments.
+        intervalCount:
+          type:
+          - number
+          - 'null'
+          description: The number of intervals between billings. For example, intervalCount
+            of 3 with interval of month represents billing every 3 months.
+        currency:
+          type: string
+          enum:
+          - USD
+          - AED
+          - AFN
+          - ALL
+          - AMD
+          - ANG
+          - AOA
+          - ARS
+          - AUD
+          - AWG
+          - AZN
+          - BAM
+          - BBD
+          - BDT
+          - BGN
+          - BIF
+          - BMD
+          - BND
+          - BOB
+          - BRL
+          - BSD
+          - BWP
+          - BYN
+          - BZD
+          - CAD
+          - CDF
+          - CHF
+          - CLP
+          - CNY
+          - COP
+          - CRC
+          - CVE
+          - CZK
+          - DJF
+          - DKK
+          - DOP
+          - DZD
+          - EGP
+          - ETB
+          - EUR
+          - FJD
+          - FKP
+          - GBP
+          - GEL
+          - GIP
+          - GMD
+          - GNF
+          - GTQ
+          - GYD
+          - HKD
+          - HNL
+          - HTG
+          - HUF
+          - IDR
+          - ILS
+          - INR
+          - ISK
+          - JMD
+          - JPY
+          - KES
+          - KGS
+          - KHR
+          - KMF
+          - KRW
+          - KYD
+          - KZT
+          - LAK
+          - LBP
+          - LKR
+          - LRD
+          - LSL
+          - MAD
+          - MDL
+          - MGA
+          - MKD
+          - MMK
+          - MNT
+          - MOP
+          - MUR
+          - MVR
+          - MWK
+          - MXN
+          - MYR
+          - MZN
+          - NAD
+          - NGN
+          - NIO
+          - NOK
+          - NPR
+          - NZD
+          - PAB
+          - PEN
+          - PGK
+          - PHP
+          - PKR
+          - PLN
+          - PYG
+          - QAR
+          - RON
+          - RSD
+          - RUB
+          - RWF
+          - SAR
+          - SBD
+          - SCR
+          - SEK
+          - SGD
+          - SHP
+          - SLE
+          - SOS
+          - SRD
+          - STD
+          - SZL
+          - THB
+          - TJS
+          - TOP
+          - TRY
+          - TTD
+          - TWD
+          - TZS
+          - UAH
+          - UGX
+          - UYU
+          - UZS
+          - VND
+          - VUV
+          - WST
+          - XAF
+          - XCD
+          - XCG
+          - XOF
+          - XPF
+          - YER
+          - ZAR
+          - ZMW
+          - BHD
+          - KWD
+          - OMR
+          description: The case-insensitive three-letter ISO 4217 currency code (e.g.,
+            USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided
+            the checkout will use geolocation. For geolocation to work all line item
+            prices on the plan must have the same default currency.
+        metadata:
+          "$ref": "#/components/schemas/GenerateQuickCheckoutLinkRequestSchemaMe2"
+        email:
+          type: string
+          maxLength: 191
+          format: email
+          description: The email address of the customer. If the owner already exists
+            in the system and does not have a Stripe email it will be used to either
+            create or update the Stripe customer record.
+        cancelUrl:
+          type: string
+          format: uri
+          description: The URL to redirect the customer to if they cancel the checkout.
+            If not provided, falls back to the product default setting, then the Salable-hosted
+            cancel page.
+        successUrl:
+          type: string
+          format: uri
+          description: The URL to redirect the customer to after successful payment.
+            If not provided, falls back to the product default setting, then the Salable-hosted
+            success page.
+        allowPromoCodes:
+          type: boolean
+          description: Whether to allow customers to enter promotional codes during
+            checkout. Defaults to product setting if not specified.
+        automaticTax:
+          type: boolean
+          description: Whether to enable automatic tax calculation based on customer
+            location. Defaults to product setting if not specified.
+        collectBillingAddress:
+          type: boolean
+          description: Whether to collect the customer billing address during checkout.
+            Defaults to product setting if not specified.
+        collectShippingAddress:
+          type: boolean
+          description: Whether to collect the customer shipping address during checkout.
+            Defaults to product setting if not specified.
+        cardPrefillPreference:
+          type: string
+          enum:
+          - none
+          - always
+          - choice
+          description: 'Controls how saved payment methods are handled. Options: "always"
+            (always save), "choice" (customer chooses), "none" (never save). Defaults
+            to product setting if not specified.'
+        paymentMethodCollection:
+          type: string
+          enum:
+          - always
+          - if_required
+          description: Whether a card is required at checkout. Applies only when trial
+            days are set on the plan or in the checkout. `always` sets the card to
+            be required, `if_required` sets the checkout to be cardless but cannot
+            be used if any one-off line items are included on the plan. Defaults to
+            the plan's product settings trial card behaviour.
+        discounts:
+          type: array
+          items:
+            "$ref": "#/components/schemas/Discounts"
+          minItems: 1
+          maxItems: 1
+          description: A single Stripe coupon or promotion code to apply to the checkout
+            session.
+        trialPeriodDays:
+          type: number
+          minimum: 1
+          maximum: 730
+          description: The number of days for the trial period on subscription. If
+            not provided, falls back to the plan default trial period.
+      required:
+      - planId
+      - owner
+      - interval
+      - intervalCount
+      additionalProperties: false
+      title: GenerateQuickCheckoutLinkRequestSchema
+    GenerateQuickCheckoutLinkResponseSchema:
+      type: object
+      properties:
+        type:
+          const: object
+          type: string
+        data:
+          "$ref": "#/components/schemas/GenerateQuickCheckoutLinkResponseSchemaData"
+      required:
+      - type
+      - data
+      title: GenerateQuickCheckoutLinkResponseSchema
     GenerateCheckoutLinkRequestSchema:
       type: object
       properties:
@@ -2184,7 +2556,7 @@ components:
         discounts:
           type: array
           items:
-            "$ref": "#/components/schemas/Discounts"
+            "$ref": "#/components/schemas/GenerateCheckoutLinkRequestSchemaDiscounts"
           minItems: 1
           maxItems: 1
           description: A single Stripe coupon or promotion code to apply to the checkout
@@ -2562,6 +2934,18 @@ components:
       - increment
       additionalProperties: false
       title: RecordUsageRequestSchema
+    CreateCartItemResponseSchema:
+      type: object
+      properties:
+        type:
+          const: object
+          type: string
+        data:
+          "$ref": "#/components/schemas/CreateCartItemResponseSchemaData"
+      required:
+      - type
+      - data
+      title: CreateCartItemResponseSchema
     CreateCartItemRequestSchema:
       type: object
       properties:
@@ -9604,6 +9988,131 @@ components:
       - skipped
       - results
       title: BatchSubscriptionActionsResponseSchemaData
+    Metadata:
+      type: object
+      properties:
+        quantity:
+          type: number
+      required:
+      - quantity
+      additionalProperties: false
+      title: Metadata
+    PlansMetadata:
+      type: object
+      additionalProperties:
+        "$ref": "#/components/schemas/Metadata"
+      description: Per-line-item quantity overrides, keyed by line item slug. Only
+        applicable to non-metered line items with a maxQuantity more than 1.
+      title: PlansMetadata
+    Plans:
+      type: object
+      properties:
+        planId:
+          type: string
+          maxLength: 191
+          pattern: "^plan\\_"
+          description: The ID of the plan to subscribe to.
+        grantee:
+          type: string
+          maxLength: 191
+          minLength: 1
+          description: A grantee is any entity that receives access to features or
+            entitlements through a Subscription. These can represent users, teams,
+            projects, boards, workspaces, or any other entity in your application
+            that needs feature access.
+        metadata:
+          "$ref": "#/components/schemas/PlansMetadata"
+      required:
+      - planId
+      additionalProperties: false
+      title: Plans
+    CreateSalableOnlySubscriptionResponseSchemaData:
+      additionalProperties: false
+      type: object
+      properties:
+        id:
+          type: string
+        organisation:
+          type: string
+        stripeSubscriptionId:
+          type:
+          - string
+          - 'null'
+        ownerId:
+          type: string
+        status:
+          type: string
+        customerId:
+          type:
+          - string
+          - 'null'
+        interval:
+          allOf:
+          - anyOf:
+            - type: 'null'
+            - additionalProperties: false
+              anyOf:
+              - const: day
+                type: string
+              - const: week
+                type: string
+              - const: month
+                type: string
+              - const: year
+                type: string
+          - anyOf:
+            - type: 'null'
+            - anyOf:
+              - const: day
+                type: string
+              - const: week
+                type: string
+              - const: month
+                type: string
+              - const: year
+                type: string
+        intervalCount:
+          type:
+          - integer
+          - 'null'
+        currencyShortCode:
+          type:
+          - string
+          - 'null'
+        cancelAtPeriodEnd:
+          type: boolean
+        isPerpetual:
+          type: boolean
+        isSalableOnly:
+          type: boolean
+        startDate:
+          type: string
+        cancelledAt:
+          type:
+          - string
+          - 'null'
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+      - id
+      - organisation
+      - stripeSubscriptionId
+      - ownerId
+      - status
+      - customerId
+      - interval
+      - intervalCount
+      - currencyShortCode
+      - cancelAtPeriodEnd
+      - isPerpetual
+      - isSalableOnly
+      - startDate
+      - cancelledAt
+      - createdAt
+      - updatedAt
+      title: CreateSalableOnlySubscriptionResponseSchemaData
     SubscriptionPlansDataPlanTierTag: *7
     DataSubscriptionPlansDataPlan:
       properties:
@@ -10389,7 +10898,7 @@ components:
       - path
       title: GetSubscriptionPlanDetailSchemaDataPlanEntitleme
     GetSubscriptionPlanDetailSchemaDataPlan:
-      properties: &11
+      properties:
         id:
           type: string
         organisation:
@@ -10414,7 +10923,7 @@ components:
           type: string
         entitlements:
           "$ref": "#/components/schemas/GetSubscriptionPlanDetailSchemaDataPlanEntitleme"
-      required: &12
+      required:
       - id
       - organisation
       - name
@@ -10683,7 +11192,7 @@ components:
       - path
       title: RecordsList
     Usage:
-      properties: &13
+      properties:
         id:
           type: string
         organisation:
@@ -10706,7 +11215,7 @@ components:
           type: string
         records:
           "$ref": "#/components/schemas/RecordsList"
-      required: &14
+      required:
       - id
       - organisation
       - ownerId
@@ -11535,10 +12044,10 @@ components:
       required:
       - type
       title: Issuer
-    Metadata:
+    DataMetadata:
       type: object
       properties: {}
-      title: Metadata
+      title: DataMetadata
     CreditedItems:
       type: object
       properties:
@@ -11839,7 +12348,7 @@ components:
         livemode:
           type: boolean
         metadata:
-          "$ref": "#/components/schemas/Metadata"
+          "$ref": "#/components/schemas/DataMetadata"
         parent:
           "$ref": "#/components/schemas/Parent"
         period:
@@ -11929,10 +12438,10 @@ components:
       - total_count
       - url
       title: Lines
-    DataMetadata:
+    GetSubscriptionInvoicesSchemaDataMetadata:
       type: object
       properties: {}
-      title: DataMetadata
+      title: GetSubscriptionInvoicesSchemaDataMetadata
     SubscriptionDetailsMetadata:
       type: object
       properties:
@@ -12158,7 +12667,7 @@ components:
         livemode:
           type: boolean
         metadata:
-          "$ref": "#/components/schemas/DataMetadata"
+          "$ref": "#/components/schemas/GetSubscriptionInvoicesSchemaDataMetadata"
         next_payment_attempt:
           type: 'null'
         number:
@@ -12766,65 +13275,6 @@ components:
       - createdAt
       - updatedAt
       title: CreateWebhookRequestResponseSchemaData
-    Plans:
-      additionalProperties: true
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        isActive:
-          type: boolean
-        tierTag:
-          type:
-          - string
-          - 'null'
-        archivedAt:
-          type:
-          - string
-          - 'null'
-        trialPeriodDays:
-          type:
-          - number
-          - 'null'
-        lineItems:
-          type: array
-          items: {}
-        entitlementNames:
-          type: array
-          items:
-            type: string
-      required:
-      - name
-      - entitlementNames
-      title: Plans
-    Proposal:
-      additionalProperties: false
-      type: object
-      properties:
-        productName:
-          type: string
-        plans:
-          type: array
-          items:
-            "$ref": "#/components/schemas/Plans"
-      required:
-      - productName
-      - plans
-      title: Proposal
-    DataPricingCreate:
-      type: object
-      properties:
-        kind:
-          const: pricing_create
-          type: string
-        proposal:
-          "$ref": "#/components/schemas/Proposal"
-      required:
-      - kind
-      - proposal
-      title: DataPricingCreate
     ProposalPlans:
       additionalProperties: true
       type: object
@@ -12858,39 +13308,32 @@ components:
       - name
       - entitlementNames
       title: ProposalPlans
-    DataProposal:
-      additionalProperties: true
+    Proposal:
+      additionalProperties: false
       type: object
       properties:
-        productId:
-          type: string
         productName:
           type: string
-        isActive:
-          type: boolean
-        settings: {}
         plans:
           type: array
           items:
             "$ref": "#/components/schemas/ProposalPlans"
       required:
-      - productId
       - productName
       - plans
-      title: DataProposal
-    DataPricingUpdate:
+      title: Proposal
+    DataPricingCreate:
       type: object
       properties:
         kind:
-          const: pricing_update
+          const: pricing_create
           type: string
         proposal:
-          "$ref": "#/components/schemas/DataProposal"
-        before: {}
+          "$ref": "#/components/schemas/Proposal"
       required:
       - kind
       - proposal
-      title: DataPricingUpdate
+      title: DataPricingCreate
     DataProposalPlans:
       additionalProperties: true
       type: object
@@ -12924,6 +13367,72 @@ components:
       - name
       - entitlementNames
       title: DataProposalPlans
+    DataProposal:
+      additionalProperties: true
+      type: object
+      properties:
+        productId:
+          type: string
+        productName:
+          type: string
+        isActive:
+          type: boolean
+        settings: {}
+        plans:
+          type: array
+          items:
+            "$ref": "#/components/schemas/DataProposalPlans"
+      required:
+      - productId
+      - productName
+      - plans
+      title: DataProposal
+    DataPricingUpdate:
+      type: object
+      properties:
+        kind:
+          const: pricing_update
+          type: string
+        proposal:
+          "$ref": "#/components/schemas/DataProposal"
+        before: {}
+      required:
+      - kind
+      - proposal
+      title: DataPricingUpdate
+    DataDataProposalPlans:
+      additionalProperties: true
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        isActive:
+          type: boolean
+        tierTag:
+          type:
+          - string
+          - 'null'
+        archivedAt:
+          type:
+          - string
+          - 'null'
+        trialPeriodDays:
+          type:
+          - number
+          - 'null'
+        lineItems:
+          type: array
+          items: {}
+        entitlementNames:
+          type: array
+          items:
+            type: string
+      required:
+      - name
+      - entitlementNames
+      title: DataDataProposalPlans
     DataDataProposal:
       additionalProperties: false
       type: object
@@ -12933,7 +13442,7 @@ components:
         plans:
           type: array
           items:
-            "$ref": "#/components/schemas/DataProposalPlans"
+            "$ref": "#/components/schemas/DataDataProposalPlans"
       required:
       - productName
       - plans
@@ -13225,65 +13734,6 @@ components:
       - updatedAt
       - summary
       title: GetAiConversationListSchemaData
-    DataDataProposalPlans:
-      additionalProperties: true
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        isActive:
-          type: boolean
-        tierTag:
-          type:
-          - string
-          - 'null'
-        archivedAt:
-          type:
-          - string
-          - 'null'
-        trialPeriodDays:
-          type:
-          - number
-          - 'null'
-        lineItems:
-          type: array
-          items: {}
-        entitlementNames:
-          type: array
-          items:
-            type: string
-      required:
-      - name
-      - entitlementNames
-      title: DataDataProposalPlans
-    MessagesDataDataProposal:
-      additionalProperties: false
-      type: object
-      properties:
-        productName:
-          type: string
-        plans:
-          type: array
-          items:
-            "$ref": "#/components/schemas/DataDataProposalPlans"
-      required:
-      - productName
-      - plans
-      title: MessagesDataDataProposal
-    GetAIConversationDetailSchemaDataMessagesDataDat:
-      type: object
-      properties:
-        kind:
-          const: pricing_create
-          type: string
-        proposal:
-          "$ref": "#/components/schemas/MessagesDataDataProposal"
-      required:
-      - kind
-      - proposal
-      title: GetAIConversationDetailSchemaDataMessagesDataDat
     MessagesDataDataProposalPlans:
       additionalProperties: true
       type: object
@@ -13317,39 +13767,32 @@ components:
       - name
       - entitlementNames
       title: MessagesDataDataProposalPlans
-    DataMessagesDataDataProposal:
-      additionalProperties: true
+    MessagesDataDataProposal:
+      additionalProperties: false
       type: object
       properties:
-        productId:
-          type: string
         productName:
           type: string
-        isActive:
-          type: boolean
-        settings: {}
         plans:
           type: array
           items:
             "$ref": "#/components/schemas/MessagesDataDataProposalPlans"
       required:
-      - productId
       - productName
       - plans
-      title: DataMessagesDataDataProposal
-    DataData:
+      title: MessagesDataDataProposal
+    GetAIConversationDetailSchemaDataMessagesDataDat:
       type: object
       properties:
         kind:
-          const: pricing_update
+          const: pricing_create
           type: string
         proposal:
-          "$ref": "#/components/schemas/DataMessagesDataDataProposal"
-        before: {}
+          "$ref": "#/components/schemas/MessagesDataDataProposal"
       required:
       - kind
       - proposal
-      title: DataData
+      title: GetAIConversationDetailSchemaDataMessagesDataDat
     DataMessagesDataDataProposalPlans:
       additionalProperties: true
       type: object
@@ -13383,7 +13826,73 @@ components:
       - name
       - entitlementNames
       title: DataMessagesDataDataProposalPlans
+    DataMessagesDataDataProposal:
+      additionalProperties: true
+      type: object
+      properties:
+        productId:
+          type: string
+        productName:
+          type: string
+        isActive:
+          type: boolean
+        settings: {}
+        plans:
+          type: array
+          items:
+            "$ref": "#/components/schemas/DataMessagesDataDataProposalPlans"
+      required:
+      - productId
+      - productName
+      - plans
+      title: DataMessagesDataDataProposal
+    DataData:
+      type: object
+      properties:
+        kind:
+          const: pricing_update
+          type: string
+        proposal:
+          "$ref": "#/components/schemas/DataMessagesDataDataProposal"
+        before: {}
+      required:
+      - kind
+      - proposal
+      title: DataData
     GetAIConversationDetailSchemaDataMessage2:
+      additionalProperties: true
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        isActive:
+          type: boolean
+        tierTag:
+          type:
+          - string
+          - 'null'
+        archivedAt:
+          type:
+          - string
+          - 'null'
+        trialPeriodDays:
+          type:
+          - number
+          - 'null'
+        lineItems:
+          type: array
+          items: {}
+        entitlementNames:
+          type: array
+          items:
+            type: string
+      required:
+      - name
+      - entitlementNames
+      title: GetAIConversationDetailSchemaDataMessage2
+    GetAIConversationDetailSchemaDataMessage3:
       additionalProperties: false
       type: object
       properties:
@@ -13392,11 +13901,11 @@ components:
         plans:
           type: array
           items:
-            "$ref": "#/components/schemas/DataMessagesDataDataProposalPlans"
+            "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage2"
       required:
       - productName
       - plans
-      title: GetAIConversationDetailSchemaDataMessage2
+      title: GetAIConversationDetailSchemaDataMessage3
     MessagesDataData:
       type: object
       properties:
@@ -13404,7 +13913,7 @@ components:
           const: pricing_view
           type: string
         proposal:
-          "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage2"
+          "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage3"
       required:
       - kind
       - proposal
@@ -13420,7 +13929,7 @@ components:
       required:
       - granteeId
       title: ProposalGrantees
-    GetAIConversationDetailSchemaDataMessage3:
+    GetAIConversationDetailSchemaDataMessage4:
       additionalProperties: false
       type: object
       properties:
@@ -13434,7 +13943,7 @@ components:
       required:
       - operation
       - grantees
-      title: GetAIConversationDetailSchemaDataMessage3
+      title: GetAIConversationDetailSchemaDataMessage4
     Actions:
       additionalProperties: false
       type: object
@@ -13481,7 +13990,7 @@ components:
       - type
       - newGranteeId
       title: DataProposalActions
-    GetAIConversationDetailSchemaDataMessage4:
+    GetAIConversationDetailSchemaDataMessage5:
       additionalProperties: false
       type: object
       properties:
@@ -13501,8 +14010,8 @@ components:
       - operation
       - groupId
       - actions
-      title: GetAIConversationDetailSchemaDataMessage4
-    GetAIConversationDetailSchemaDataMessage5:
+      title: GetAIConversationDetailSchemaDataMessage5
+    GetAIConversationDetailSchemaDataMessage6:
       additionalProperties: false
       type: object
       properties:
@@ -13517,8 +14026,8 @@ components:
       - operation
       - groupId
       - name
-      title: GetAIConversationDetailSchemaDataMessage5
-    GetAIConversationDetailSchemaDataMessage6:
+      title: GetAIConversationDetailSchemaDataMessage6
+    GetAIConversationDetailSchemaDataMessage7:
       additionalProperties: false
       type: object
       properties:
@@ -13530,7 +14039,7 @@ components:
       required:
       - operation
       - groupId
-      title: GetAIConversationDetailSchemaDataMessage6
+      title: GetAIConversationDetailSchemaDataMessage7
     DataMessagesDataData:
       type: object
       properties:
@@ -13539,16 +14048,16 @@ components:
           type: string
         proposal:
           anyOf:
-          - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage3"
           - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage4"
           - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage5"
           - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage6"
+          - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage7"
         before: {}
       required:
       - kind
       - proposal
       title: DataMessagesDataData
-    GetAIConversationDetailSchemaDataMessage7:
+    GetAIConversationDetailSchemaDataMessage8:
       additionalProperties: false
       description: A past proposal that can no longer be applied because its schema
         has changed since it was drafted.
@@ -13564,7 +14073,7 @@ components:
       required:
       - kind
       - proposalKind
-      title: GetAIConversationDetailSchemaDataMessage7
+      title: GetAIConversationDetailSchemaDataMessage8
     RequestOptions:
       additionalProperties: false
       type: object
@@ -13607,7 +14116,7 @@ components:
       required:
       - question
       title: DataRequest
-    GetAIConversationDetailSchemaDataMessage8:
+    GetAIConversationDetailSchemaDataMessage9:
       type: object
       properties:
         kind:
@@ -13618,7 +14127,7 @@ components:
       required:
       - kind
       - request
-      title: GetAIConversationDetailSchemaDataMessage8
+      title: GetAIConversationDetailSchemaDataMessage9
     MessagesData:
       additionalProperties: false
       type: object
@@ -13650,8 +14159,8 @@ components:
             - "$ref": "#/components/schemas/DataData"
             - "$ref": "#/components/schemas/MessagesDataData"
             - "$ref": "#/components/schemas/DataMessagesDataData"
-            - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage7"
             - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage8"
+            - "$ref": "#/components/schemas/GetAIConversationDetailSchemaDataMessage9"
       required:
       - id
       - organisation
@@ -14840,6 +15349,24 @@ components:
       - id
       additionalProperties: false
       title: CartItems
+    GenerateQuickCheckoutLinkRequestSchemaMetadata:
+      type: object
+      properties:
+        quantity:
+          type: number
+          description: Not applicable to metered line items and per seat line items
+            with billing scheme fixed.
+      required:
+      - quantity
+      additionalProperties: false
+      title: GenerateQuickCheckoutLinkRequestSchemaMetadata
+    GenerateQuickCheckoutLinkRequestSchemaMe2:
+      type: object
+      additionalProperties:
+        "$ref": "#/components/schemas/GenerateQuickCheckoutLinkRequestSchemaMetadata"
+      description: Optionally set config for each line item by using the line item
+        slug as the key in the object.
+      title: GenerateQuickCheckoutLinkRequestSchemaMe2
     Discounts:
       type: object
       properties:
@@ -14853,6 +15380,27 @@ components:
           description: The Stripe promotion code ID to apply to the checkout session.
       additionalProperties: false
       title: Discounts
+    GenerateQuickCheckoutLinkResponseSchemaData:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+      title: GenerateQuickCheckoutLinkResponseSchemaData
+    GenerateCheckoutLinkRequestSchemaDiscounts:
+      type: object
+      properties:
+        coupon:
+          type: string
+          minLength: 1
+          description: The Stripe coupon ID to apply to the checkout session.
+        promotionCode:
+          type: string
+          minLength: 1
+          description: The Stripe promotion code ID to apply to the checkout session.
+      additionalProperties: false
+      title: GenerateCheckoutLinkRequestSchemaDiscounts
     CreateGroupRequestSchemaGrantees:
       type: object
       properties:
@@ -15194,26 +15742,7 @@ components:
       - createdAt
       - updatedAt
       title: CreatePaymentIntegrationResponseSchemaData
-    CreateCartItemRequestSchemaMetadata:
-      type: object
-      properties:
-        quantity:
-          type: number
-          description: Not applicable to metered line items and per seat line items
-            with billing scheme flat rate.
-      required:
-      - quantity
-      additionalProperties: false
-      title: CreateCartItemRequestSchemaMetadata
-    CreateCartItemRequestSchemaMetadata2:
-      type: object
-      additionalProperties:
-        "$ref": "#/components/schemas/CreateCartItemRequestSchemaMetadata"
-      description: Optional per-line-item configuration, keyed by line item slug.
-        Use this to set the quantity for per-seat line items. Not applicable to metered
-        line items or per-seat line items with a flat-rate billing scheme.
-      title: CreateCartItemRequestSchemaMetadata2
-    PostData:
+    CreateCartItemResponseSchemaData:
       additionalProperties: false
       type: object
       properties:
@@ -15251,1422 +15780,26 @@ components:
       - groupId
       - createdAt
       - updatedAt
-      title: PostData
-    PostObject:
-      type: object
-      properties:
-        type:
-          const: object
-          type: string
-        data:
-          "$ref": "#/components/schemas/PostData"
-      required:
-      - type
-      - data
-      title: PostObject
-    PostMetadata:
+      title: CreateCartItemResponseSchemaData
+    CreateCartItemRequestSchemaMetadata:
       type: object
       properties:
         quantity:
           type: number
           description: Not applicable to metered line items and per seat line items
-            with billing scheme fixed.
+            with billing scheme flat rate.
       required:
       - quantity
       additionalProperties: false
-      title: PostMetadata
-    ApiCheckoutPostMetadata:
+      title: CreateCartItemRequestSchemaMetadata
+    CreateCartItemRequestSchemaMetadata2:
       type: object
       additionalProperties:
-        "$ref": "#/components/schemas/PostMetadata"
-      description: Optionally set config for each line item by using the line item
-        slug as the key in the object.
-      title: ApiCheckoutPostMetadata
-    PostDiscounts:
-      type: object
-      properties:
-        coupon:
-          type: string
-          minLength: 1
-          description: The Stripe coupon ID to apply to the checkout session.
-        promotionCode:
-          type: string
-          minLength: 1
-          description: The Stripe promotion code ID to apply to the checkout session.
-      additionalProperties: false
-      title: PostDiscounts
-    Post:
-      type: object
-      properties:
-        planId:
-          type: string
-          maxLength: 191
-          description: The unique identifier of the plan to checkout
-        owner:
-          type: string
-          maxLength: 191
-          minLength: 1
-          description: The unique identifier for the owner who will purchase the subscription
-        grantee:
-          type: string
-          maxLength: 191
-          description: The unique identifier for the grantee who will receive access.
-            Can be an individual grantee ID or a group ID (starting with grp_). If
-            not provided, a new group will be created for the owner.
-        interval:
-          anyOf:
-          - type: string
-            enum:
-            - day
-            - week
-            - month
-            - year
-          - type: 'null'
-          description: The billing interval for recurring charges (e.g., month, year).
-            Required for subscription mode. Set to null for one-time payments.
-        intervalCount:
-          type:
-          - number
-          - 'null'
-          description: The number of intervals between billings. For example, intervalCount
-            of 3 with interval of month represents billing every 3 months.
-        currency:
-          type: string
-          enum:
-          - USD
-          - AED
-          - AFN
-          - ALL
-          - AMD
-          - ANG
-          - AOA
-          - ARS
-          - AUD
-          - AWG
-          - AZN
-          - BAM
-          - BBD
-          - BDT
-          - BGN
-          - BIF
-          - BMD
-          - BND
-          - BOB
-          - BRL
-          - BSD
-          - BWP
-          - BYN
-          - BZD
-          - CAD
-          - CDF
-          - CHF
-          - CLP
-          - CNY
-          - COP
-          - CRC
-          - CVE
-          - CZK
-          - DJF
-          - DKK
-          - DOP
-          - DZD
-          - EGP
-          - ETB
-          - EUR
-          - FJD
-          - FKP
-          - GBP
-          - GEL
-          - GIP
-          - GMD
-          - GNF
-          - GTQ
-          - GYD
-          - HKD
-          - HNL
-          - HTG
-          - HUF
-          - IDR
-          - ILS
-          - INR
-          - ISK
-          - JMD
-          - JPY
-          - KES
-          - KGS
-          - KHR
-          - KMF
-          - KRW
-          - KYD
-          - KZT
-          - LAK
-          - LBP
-          - LKR
-          - LRD
-          - LSL
-          - MAD
-          - MDL
-          - MGA
-          - MKD
-          - MMK
-          - MNT
-          - MOP
-          - MUR
-          - MVR
-          - MWK
-          - MXN
-          - MYR
-          - MZN
-          - NAD
-          - NGN
-          - NIO
-          - NOK
-          - NPR
-          - NZD
-          - PAB
-          - PEN
-          - PGK
-          - PHP
-          - PKR
-          - PLN
-          - PYG
-          - QAR
-          - RON
-          - RSD
-          - RUB
-          - RWF
-          - SAR
-          - SBD
-          - SCR
-          - SEK
-          - SGD
-          - SHP
-          - SLE
-          - SOS
-          - SRD
-          - STD
-          - SZL
-          - THB
-          - TJS
-          - TOP
-          - TRY
-          - TTD
-          - TWD
-          - TZS
-          - UAH
-          - UGX
-          - UYU
-          - UZS
-          - VND
-          - VUV
-          - WST
-          - XAF
-          - XCD
-          - XCG
-          - XOF
-          - XPF
-          - YER
-          - ZAR
-          - ZMW
-          - BHD
-          - KWD
-          - OMR
-          description: The case-insensitive three-letter ISO 4217 currency code (e.g.,
-            USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided
-            the checkout will use geolocation. For geolocation to work all line item
-            prices on the plan must have the same default currency.
-        metadata:
-          "$ref": "#/components/schemas/ApiCheckoutPostMetadata"
-        email:
-          type: string
-          maxLength: 191
-          format: email
-          description: The email address of the customer. If the owner already exists
-            in the system and does not have a Stripe email it will be used to either
-            create or update the Stripe customer record.
-        cancelUrl:
-          type: string
-          format: uri
-          description: The URL to redirect the customer to if they cancel the checkout.
-            If not provided, falls back to the product default setting, then the Salable-hosted
-            cancel page.
-        successUrl:
-          type: string
-          format: uri
-          description: The URL to redirect the customer to after successful payment.
-            If not provided, falls back to the product default setting, then the Salable-hosted
-            success page.
-        allowPromoCodes:
-          type: boolean
-          description: Whether to allow customers to enter promotional codes during
-            checkout. Defaults to product setting if not specified.
-        automaticTax:
-          type: boolean
-          description: Whether to enable automatic tax calculation based on customer
-            location. Defaults to product setting if not specified.
-        collectBillingAddress:
-          type: boolean
-          description: Whether to collect the customer billing address during checkout.
-            Defaults to product setting if not specified.
-        collectShippingAddress:
-          type: boolean
-          description: Whether to collect the customer shipping address during checkout.
-            Defaults to product setting if not specified.
-        cardPrefillPreference:
-          type: string
-          enum:
-          - none
-          - always
-          - choice
-          description: 'Controls how saved payment methods are handled. Options: "always"
-            (always save), "choice" (customer chooses), "none" (never save). Defaults
-            to product setting if not specified.'
-        paymentMethodCollection:
-          type: string
-          enum:
-          - always
-          - if_required
-          description: Whether a card is required at checkout. Applies only when trial
-            days are set on the plan or in the checkout. `always` sets the card to
-            be required, `if_required` sets the checkout to be cardless but cannot
-            be used if any one-off line items are included on the plan. Defaults to
-            the plan's product settings trial card behaviour.
-        discounts:
-          type: array
-          items:
-            "$ref": "#/components/schemas/PostDiscounts"
-          minItems: 1
-          maxItems: 1
-          description: A single Stripe coupon or promotion code to apply to the checkout
-            session.
-        trialPeriodDays:
-          type: number
-          minimum: 1
-          maximum: 730
-          description: The number of days for the trial period on subscription. If
-            not provided, falls back to the plan default trial period.
-      required:
-      - planId
-      - owner
-      - interval
-      - intervalCount
-      additionalProperties: false
-      title: Post
-    ApiCheckoutPostData:
-      type: object
-      properties:
-        url:
-          type: string
-      required:
-      - url
-      title: ApiCheckoutPostData
-    ApiCheckoutPostObject:
-      type: object
-      properties:
-        type:
-          const: object
-          type: string
-        data:
-          "$ref": "#/components/schemas/ApiCheckoutPostData"
-      required:
-      - type
-      - data
-      title: ApiCheckoutPostObject
-    MultipartFormData:
-      type: object
-      properties:
-        file:
-          type: string
-          format: binary
-          description: YAML file containing product definition
-      required:
-      - file
-      title: MultipartFormData
-    PlansMetadata:
-      type: object
-      properties:
-        quantity:
-          type: number
-      required:
-      - quantity
-      additionalProperties: false
-      title: PlansMetadata
-    PostPlansMetadata:
-      type: object
-      additionalProperties:
-        "$ref": "#/components/schemas/PlansMetadata"
-      description: Per-line-item quantity overrides, keyed by line item slug. Only
-        applicable to non-metered line items with a maxQuantity more than 1.
-      title: PostPlansMetadata
-    PostPlans:
-      type: object
-      properties:
-        planId:
-          type: string
-          maxLength: 191
-          pattern: "^plan\\_"
-          description: The ID of the plan to subscribe to.
-        grantee:
-          type: string
-          maxLength: 191
-          minLength: 1
-          description: A grantee is any entity that receives access to features or
-            entitlements through a Subscription. These can represent users, teams,
-            projects, boards, workspaces, or any other entity in your application
-            that needs feature access.
-        metadata:
-          "$ref": "#/components/schemas/PostPlansMetadata"
-      required:
-      - planId
-      additionalProperties: false
-      title: PostPlans
-    ApiSubscriptionsPost:
-      type: object
-      properties:
-        plans:
-          type: array
-          items:
-            "$ref": "#/components/schemas/PostPlans"
-          description: The plans to include in this subscription. At least one plan
-            is required.
-        owner:
-          type: string
-          maxLength: 191
-          minLength: 1
-          description: An owner is the tenant a subscription, cart, receipt, or usage
-            record belongs to. Usually a team, organization, or workspace ID, or the
-            user ID for single-user products.
-        interval:
-          type: string
-          enum:
-          - day
-          - week
-          - month
-          - year
-          description: The billing interval for the subscription. One of `day`, `week`,
-            `month`, `year`.
-        intervalCount:
-          type: number
-          description: The number of intervals between each billing cycle. For example,
-            `2` with interval `month` means every 2 months.
-        expiryDate:
-          type: string
-          format: date-time
-          description: A future ISO 8601 date-time with a timezone offset or `Z`.
-            The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd`
-            must be `true`. Cannot be used together with `isPerpetual`.
-        isPerpetual:
-          type: boolean
-          description: When `true`, the subscription never expires. Cannot be used
-            together with `expiryDate` or `cancelAtPeriodEnd`.
-        cancelAtPeriodEnd:
-          type: boolean
-          description: When `true`, the subscription will be cancelled at the end
-            of the current billing period rather than renewing. Required and must
-            be `true` when `expiryDate` is provided without an `interval`.
-        ignoreTierTagRestrictions:
-          type: boolean
-          description: When `true`, tier-tag conflicts between requested plans or
-            an owner's active subscriptions are ignored.
-      required:
-      - plans
-      - owner
-      additionalProperties: false
-      title: ApiSubscriptionsPost
-    ApiSubscriptionsPostData:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        stripeSubscriptionId:
-          type:
-          - string
-          - 'null'
-        ownerId:
-          type: string
-        status:
-          type: string
-        customerId:
-          type:
-          - string
-          - 'null'
-        interval:
-          allOf:
-          - anyOf:
-            - type: 'null'
-            - additionalProperties: false
-              anyOf:
-              - const: day
-                type: string
-              - const: week
-                type: string
-              - const: month
-                type: string
-              - const: year
-                type: string
-          - anyOf:
-            - type: 'null'
-            - anyOf:
-              - const: day
-                type: string
-              - const: week
-                type: string
-              - const: month
-                type: string
-              - const: year
-                type: string
-        intervalCount:
-          type:
-          - integer
-          - 'null'
-        currencyShortCode:
-          type:
-          - string
-          - 'null'
-        cancelAtPeriodEnd:
-          type: boolean
-        isPerpetual:
-          type: boolean
-        isSalableOnly:
-          type: boolean
-        startDate:
-          type: string
-        cancelledAt:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - stripeSubscriptionId
-      - ownerId
-      - status
-      - customerId
-      - interval
-      - intervalCount
-      - currencyShortCode
-      - cancelAtPeriodEnd
-      - isPerpetual
-      - isSalableOnly
-      - startDate
-      - cancelledAt
-      - createdAt
-      - updatedAt
-      title: ApiSubscriptionsPostData
-    ApiSubscriptionsPostObject:
-      type: object
-      properties:
-        type:
-          const: object
-          type: string
-        data:
-          "$ref": "#/components/schemas/ApiSubscriptionsPostData"
-      required:
-      - type
-      - data
-      title: ApiSubscriptionsPostObject
-    DataSubscriptionPlanLineItemsDataLineItem:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        name:
-          type: string
-        slug:
-          type: string
-        stripeProductId:
-          type: string
-        meterId:
-          type:
-          - string
-          - 'null'
-        nickname:
-          type: string
-        priceType:
-          additionalProperties: false
-          anyOf:
-          - const: metered
-            type: string
-          - const: per_seat
-            type: string
-          - const: flat_rate
-            type: string
-          - const: token
-            type: string
-        intervalType:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: one_off
-              type: string
-            - const: recurring
-              type: string
-          - anyOf:
-            - const: one_off
-              type: string
-            - const: recurring
-              type: string
-        billingScheme:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: fixed
-              type: string
-            - const: per_unit
-              type: string
-            - const: tiered
-              type: string
-            - const: flat_rate
-              type: string
-          - anyOf:
-            - const: flat_rate
-              type: string
-            - const: fixed
-              type: string
-            - const: per_unit
-              type: string
-            - const: tiered
-              type: string
-        tiersMode:
-          allOf:
-          - anyOf:
-            - type: 'null'
-            - additionalProperties: false
-              anyOf:
-              - const: graduated
-                type: string
-              - const: volume
-                type: string
-          - anyOf:
-            - type: 'null'
-            - anyOf:
-              - const: graduated
-                type: string
-              - const: volume
-                type: string
-        minQuantity:
-          type: integer
-        maxQuantity:
-          type:
-          - integer
-          - 'null'
-        isUnlimited:
-          type: boolean
-        isActive:
-          type: boolean
-        planId:
-          type: string
-        allowChangingQuantity:
-          type: boolean
-        tokenId:
-          type:
-          - string
-          - 'null'
-        tokenQuantity:
-          type:
-          - integer
-          - 'null'
-        tokenResetBehaviour:
-          anyOf:
-          - type: 'null'
-          - additionalProperties: false
-            anyOf:
-            - const: reset
-              type: string
-            - const: accumulate
-              type: string
-        tokenExpiryDays:
-          type:
-          - integer
-          - 'null'
-        archivedAt:
-          type:
-          - string
-          - 'null'
-        unitLabel:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - name
-      - slug
-      - stripeProductId
-      - meterId
-      - nickname
-      - priceType
-      - intervalType
-      - billingScheme
-      - tiersMode
-      - minQuantity
-      - maxQuantity
-      - isUnlimited
-      - isActive
-      - planId
-      - allowChangingQuantity
-      - tokenId
-      - tokenQuantity
-      - tokenResetBehaviour
-      - tokenExpiryDays
-      - archivedAt
-      - unitLabel
-      - createdAt
-      - updatedAt
-      title: DataSubscriptionPlanLineItemsDataLineItem
-    GetDataSubscriptionPlanLineItemsData:
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        subscriptionPlanId:
-          type: string
-        lineItemStripeProductId:
-          type: string
-        type:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: unit
-              type: string
-            - const: metered
-              type: string
-          - anyOf:
-            - const: unit
-              type: string
-            - const: metered
-              type: string
-        quantity:
-          type: integer
-        usageId:
-          type:
-          - string
-          - 'null'
-        stripeSubscriptionItemId:
-          type:
-          - string
-          - 'null'
-        stripePriceId:
-          type:
-          - string
-          - 'null'
-        expiryDate:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-        lineItem:
-          "$ref": "#/components/schemas/DataSubscriptionPlanLineItemsDataLineItem"
-      required:
-      - id
-      - organisation
-      - subscriptionPlanId
-      - lineItemStripeProductId
-      - type
-      - quantity
-      - usageId
-      - stripeSubscriptionItemId
-      - stripePriceId
-      - expiryDate
-      - createdAt
-      - updatedAt
-      - lineItem
-      title: GetDataSubscriptionPlanLineItemsData
-    ApiSubscriptionPlansGetDataSubscriptionPlanLineI:
-      additionalProperties: false
-      type: object
-      properties:
-        type:
-          const: list
-          type: string
-        data:
-          type: array
-          items:
-            "$ref": "#/components/schemas/GetDataSubscriptionPlanLineItemsData"
-        hasMore:
-          type: boolean
-        path:
-          type: string
-      required:
-      - type
-      - data
-      - hasMore
-      - path
-      title: ApiSubscriptionPlansGetDataSubscriptionPlanLineI
-    GetDataPlan:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        name:
-          type: string
-        isActive:
-          type: boolean
-        productId:
-          type: string
-        tierTagId:
-          type:
-          - string
-          - 'null'
-        trialPeriodDays:
-          type:
-          - integer
-          - 'null'
-        isPerpetual:
-          type: boolean
-        archivedAt:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - name
-      - isActive
-      - productId
-      - tierTagId
-      - trialPeriodDays
-      - isPerpetual
-      - archivedAt
-      - createdAt
-      - updatedAt
-      title: GetDataPlan
-    GetData:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        ownerId:
-          type: string
-        groupId:
-          type: string
-        subscriptionId:
-          type: string
-        planId:
-          type:
-          - string
-          - 'null'
-        seats:
-          type: integer
-        status:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: active
-              type: string
-            - const: inactive
-              type: string
-          - anyOf:
-            - const: active
-              type: string
-            - const: inactive
-              type: string
-        expiryDate:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-        subscriptionPlanLineItems:
-          "$ref": "#/components/schemas/ApiSubscriptionPlansGetDataSubscriptionPlanLineI"
-        plan:
-          "$ref": "#/components/schemas/GetDataPlan"
-      required:
-      - id
-      - organisation
-      - ownerId
-      - groupId
-      - subscriptionId
-      - planId
-      - seats
-      - status
-      - expiryDate
-      - createdAt
-      - updatedAt
-      title: GetData
-    GetList:
-      additionalProperties: false
-      type: object
-      properties:
-        type:
-          const: list
-          type: string
-        data:
-          type: array
-          items:
-            "$ref": "#/components/schemas/GetData"
-        previousCursor:
-          type:
-          - string
-          - 'null'
-        nextCursor:
-          type:
-          - string
-          - 'null'
-        hasMore:
-          type: boolean
-      required:
-      - type
-      - data
-      - previousCursor
-      - nextCursor
-      - hasMore
-      title: GetList
-    GetDataOwner:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        value:
-          type: string
-        name:
-          type:
-          - string
-          - 'null'
-        stripeCustomerId:
-          type:
-          - string
-          - 'null'
-        emailAddress:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - value
-      - name
-      - stripeCustomerId
-      - emailAddress
-      - createdAt
-      - updatedAt
-      title: GetDataOwner
-    GetDataGroup:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        ownerId:
-          type: string
-        name:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - ownerId
-      - name
-      - createdAt
-      - updatedAt
-      title: GetDataGroup
-    GetDataSubscription:
-      additionalProperties: false
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        stripeSubscriptionId:
-          type:
-          - string
-          - 'null'
-        ownerId:
-          type: string
-        status:
-          type: string
-        customerId:
-          type:
-          - string
-          - 'null'
-        interval:
-          allOf:
-          - anyOf:
-            - type: 'null'
-            - additionalProperties: false
-              anyOf:
-              - const: day
-                type: string
-              - const: week
-                type: string
-              - const: month
-                type: string
-              - const: year
-                type: string
-          - anyOf:
-            - type: 'null'
-            - anyOf:
-              - const: day
-                type: string
-              - const: week
-                type: string
-              - const: month
-                type: string
-              - const: year
-                type: string
-        intervalCount:
-          type:
-          - integer
-          - 'null'
-        currencyShortCode:
-          type:
-          - string
-          - 'null'
-        cancelAtPeriodEnd:
-          type: boolean
-        isPerpetual:
-          type: boolean
-        isSalableOnly:
-          type: boolean
-        startDate:
-          type: string
-        cancelledAt:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-      required:
-      - id
-      - organisation
-      - stripeSubscriptionId
-      - ownerId
-      - status
-      - customerId
-      - interval
-      - intervalCount
-      - currencyShortCode
-      - cancelAtPeriodEnd
-      - isPerpetual
-      - isSalableOnly
-      - startDate
-      - cancelledAt
-      - createdAt
-      - updatedAt
-      title: GetDataSubscription
-    ApiSubscriptionPlansIdGetDataPlan:
-      properties: *11
-      required: *12
-      type:
-      - object
-      - 'null'
-      title: ApiSubscriptionPlansIdGetDataPlan
-    DataLineItemMeter:
-      additionalProperties: false
-      properties: *3
-      required: *4
-      type:
-      - object
-      - 'null'
-      title: DataLineItemMeter
-    SubscriptionPlanLineItemsDataLineItemToken:
-      additionalProperties: false
-      properties: *5
-      required: *6
-      type:
-      - object
-      - 'null'
-      title: SubscriptionPlanLineItemsDataLineItemToken
-    GetDataSubscriptionPlanLineItemsDataLineItem:
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        name:
-          type: string
-        slug:
-          type: string
-        stripeProductId:
-          type: string
-        meterId:
-          type:
-          - string
-          - 'null'
-        nickname:
-          type: string
-        priceType:
-          additionalProperties: false
-          anyOf:
-          - const: metered
-            type: string
-          - const: per_seat
-            type: string
-          - const: flat_rate
-            type: string
-          - const: token
-            type: string
-        intervalType:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: one_off
-              type: string
-            - const: recurring
-              type: string
-          - anyOf:
-            - const: one_off
-              type: string
-            - const: recurring
-              type: string
-        billingScheme:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: fixed
-              type: string
-            - const: per_unit
-              type: string
-            - const: tiered
-              type: string
-            - const: flat_rate
-              type: string
-          - anyOf:
-            - const: flat_rate
-              type: string
-            - const: fixed
-              type: string
-            - const: per_unit
-              type: string
-            - const: tiered
-              type: string
-        tiersMode:
-          allOf:
-          - anyOf:
-            - type: 'null'
-            - additionalProperties: false
-              anyOf:
-              - const: graduated
-                type: string
-              - const: volume
-                type: string
-          - anyOf:
-            - type: 'null'
-            - anyOf:
-              - const: graduated
-                type: string
-              - const: volume
-                type: string
-        minQuantity:
-          type: integer
-        maxQuantity:
-          type:
-          - integer
-          - 'null'
-        isUnlimited:
-          type: boolean
-        isActive:
-          type: boolean
-        planId:
-          type: string
-        allowChangingQuantity:
-          type: boolean
-        tokenId:
-          type:
-          - string
-          - 'null'
-        tokenQuantity:
-          type:
-          - integer
-          - 'null'
-        tokenResetBehaviour:
-          anyOf:
-          - type: 'null'
-          - additionalProperties: false
-            anyOf:
-            - const: reset
-              type: string
-            - const: accumulate
-              type: string
-        tokenExpiryDays:
-          type:
-          - integer
-          - 'null'
-        archivedAt:
-          type:
-          - string
-          - 'null'
-        unitLabel:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-        meter:
-          "$ref": "#/components/schemas/DataLineItemMeter"
-        token:
-          "$ref": "#/components/schemas/SubscriptionPlanLineItemsDataLineItemToken"
-      required:
-      - id
-      - organisation
-      - name
-      - slug
-      - stripeProductId
-      - meterId
-      - nickname
-      - priceType
-      - intervalType
-      - billingScheme
-      - tiersMode
-      - minQuantity
-      - maxQuantity
-      - isUnlimited
-      - isActive
-      - planId
-      - allowChangingQuantity
-      - tokenId
-      - tokenQuantity
-      - tokenResetBehaviour
-      - tokenExpiryDays
-      - archivedAt
-      - unitLabel
-      - createdAt
-      - updatedAt
-      - meter
-      - token
-      title: GetDataSubscriptionPlanLineItemsDataLineItem
-    DataUsage:
-      properties: *13
-      required: *14
-      type:
-      - object
-      - 'null'
-      title: DataUsage
-    ApiSubscriptionPlansIdGetDataSubscriptionPlanLin:
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        subscriptionPlanId:
-          type: string
-        lineItemStripeProductId:
-          type: string
-        type:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: unit
-              type: string
-            - const: metered
-              type: string
-          - anyOf:
-            - const: unit
-              type: string
-            - const: metered
-              type: string
-        quantity:
-          type: integer
-        usageId:
-          type:
-          - string
-          - 'null'
-        stripeSubscriptionItemId:
-          type:
-          - string
-          - 'null'
-        stripePriceId:
-          type:
-          - string
-          - 'null'
-        expiryDate:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-        lineItem:
-          "$ref": "#/components/schemas/GetDataSubscriptionPlanLineItemsDataLineItem"
-        usage:
-          "$ref": "#/components/schemas/DataUsage"
-      required:
-      - id
-      - organisation
-      - subscriptionPlanId
-      - lineItemStripeProductId
-      - type
-      - quantity
-      - usageId
-      - stripeSubscriptionItemId
-      - stripePriceId
-      - expiryDate
-      - createdAt
-      - updatedAt
-      - lineItem
-      - usage
-      title: ApiSubscriptionPlansIdGetDataSubscriptionPlanLin
-    DataSubscriptionPlanLineItems:
-      additionalProperties: false
-      type: object
-      properties:
-        type:
-          const: list
-          type: string
-        data:
-          type: array
-          items:
-            "$ref": "#/components/schemas/ApiSubscriptionPlansIdGetDataSubscriptionPlanLin"
-        hasMore:
-          type: boolean
-        path:
-          type: string
-      required:
-      - type
-      - data
-      - hasMore
-      - path
-      title: DataSubscriptionPlanLineItems
-    ApiSubscriptionPlansIdGetData:
-      type: object
-      properties:
-        id:
-          type: string
-        organisation:
-          type: string
-        ownerId:
-          type: string
-        groupId:
-          type: string
-        subscriptionId:
-          type: string
-        planId:
-          type:
-          - string
-          - 'null'
-        seats:
-          type: integer
-        status:
-          allOf:
-          - additionalProperties: false
-            anyOf:
-            - const: active
-              type: string
-            - const: inactive
-              type: string
-          - anyOf:
-            - const: active
-              type: string
-            - const: inactive
-              type: string
-        expiryDate:
-          type:
-          - string
-          - 'null'
-        createdAt:
-          type: string
-        updatedAt:
-          type: string
-        owner:
-          "$ref": "#/components/schemas/GetDataOwner"
-        group:
-          "$ref": "#/components/schemas/GetDataGroup"
-        subscription:
-          "$ref": "#/components/schemas/GetDataSubscription"
-        plan:
-          "$ref": "#/components/schemas/ApiSubscriptionPlansIdGetDataPlan"
-        subscriptionPlanLineItems:
-          "$ref": "#/components/schemas/DataSubscriptionPlanLineItems"
-      required:
-      - id
-      - organisation
-      - ownerId
-      - groupId
-      - subscriptionId
-      - planId
-      - seats
-      - status
-      - expiryDate
-      - createdAt
-      - updatedAt
-      title: ApiSubscriptionPlansIdGetData
-    GetObject:
-      additionalProperties: false
-      type: object
-      properties:
-        type:
-          const: object
-          type: string
-        data:
-          "$ref": "#/components/schemas/ApiSubscriptionPlansIdGetData"
-      required:
-      - type
-      - data
-      title: GetObject
-    Put:
-      type: object
-      required:
-      - quantity
-      - proration
-      properties:
-        quantity:
-          type: number
-          description: The new seat quantity. Must be within the line item's minimum
-            and maximum allowed quantities, and cannot be less than the number of
-            current grantees on the group.
-        proration:
-          type: string
-          enum:
-          - always_invoice
-          - create_prorations
-          - none
-          description: Controls how Stripe handles proration when the seat quantity
-            changes mid-billing-period. One of `always_invoice`, `create_prorations`,
-            `none`.
-      title: Put
+        "$ref": "#/components/schemas/CreateCartItemRequestSchemaMetadata"
+      description: Optional per-line-item configuration, keyed by line item slug.
+        Use this to set the quantity for per-seat line items. Not applicable to metered
+        line items or per-seat line items with a flat-rate billing scheme.
+      title: CreateCartItemRequestSchemaMetadata2
 security:
 - BearerAuth: []
 paths:
@@ -17557,7 +16690,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/PostObject"
+                "$ref": "#/components/schemas/CreateCartItemResponseSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -17733,14 +16866,14 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/Post"
+              "$ref": "#/components/schemas/GenerateQuickCheckoutLinkRequestSchema"
       responses:
         '200':
           description: Successfully generated checkout link
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/ApiCheckoutPostObject"
+                "$ref": "#/components/schemas/GenerateQuickCheckoutLinkResponseSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -19718,9 +18851,7 @@ paths:
           content:
             application/json:
               schema:
-                anyOf:
-                - "$ref": "#/components/schemas/ManageGranteesActionErrorResponseSchema"
-                - "$ref": "#/components/schemas/ErrorResponseBody"
+                "$ref": "#/components/schemas/ManageGranteesErrorResponseSchema"
         '401':
           description: Unauthenticated
           content:
@@ -22217,7 +21348,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              "$ref": "#/components/schemas/MultipartFormData"
+              "$ref": "#/components/schemas/ImportProductRequestSchema"
       responses:
         '201':
           description: Successfully imported product
@@ -23054,14 +22185,14 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/ApiSubscriptionsPost"
+              "$ref": "#/components/schemas/CreateSalableOnlySubscriptionRequestSchema"
       responses:
         '201':
           description: Successfully created subscription
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/ApiSubscriptionsPostObject"
+                "$ref": "#/components/schemas/CreateSalableOnlySubscriptionResponseSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -23904,7 +23035,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/GetList"
+                "$ref": "#/components/schemas/GetSubscriptionPlanListSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -23981,7 +23112,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/GetObject"
+                "$ref": "#/components/schemas/GetSubscriptionPlanDetailSchema"
         '400':
           description: Invalid request or validation error
           content:
@@ -24041,7 +23172,7 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/Put"
+              "$ref": "#/components/schemas/UpdateSubscriptionPlanSeatsRequestSchema"
       responses:
         '204':
           description: Successfully updated subscription plan seats

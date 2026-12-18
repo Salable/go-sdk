@@ -21,7 +21,7 @@ type GenerateCheckoutLinkRequestSchema struct {
 	// The collectShippingAddress property
 	collectShippingAddress *bool
 	// A single Stripe coupon or promotion code to apply to the checkout session.
-	discounts []Discountsable
+	discounts []GenerateCheckoutLinkRequestSchemaDiscountsable
 	// The email property
 	email *string
 	// Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
@@ -81,8 +81,8 @@ func (m *GenerateCheckoutLinkRequestSchema) GetCollectShippingAddress() *bool {
 }
 
 // GetDiscounts gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-// returns a []Discountsable when successful
-func (m *GenerateCheckoutLinkRequestSchema) GetDiscounts() []Discountsable {
+// returns a []GenerateCheckoutLinkRequestSchemaDiscountsable when successful
+func (m *GenerateCheckoutLinkRequestSchema) GetDiscounts() []GenerateCheckoutLinkRequestSchemaDiscountsable {
 	return m.discounts
 }
 
@@ -157,15 +157,15 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 		return nil
 	}
 	res["discounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateDiscountsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateGenerateCheckoutLinkRequestSchemaDiscountsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]Discountsable, len(val))
+			res := make([]GenerateCheckoutLinkRequestSchemaDiscountsable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(Discountsable)
+					res[i] = v.(GenerateCheckoutLinkRequestSchemaDiscountsable)
 				}
 			}
 			m.SetDiscounts(res)
@@ -343,7 +343,7 @@ func (m *GenerateCheckoutLinkRequestSchema) SetCollectShippingAddress(value *boo
 }
 
 // SetDiscounts sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-func (m *GenerateCheckoutLinkRequestSchema) SetDiscounts(value []Discountsable) {
+func (m *GenerateCheckoutLinkRequestSchema) SetDiscounts(value []GenerateCheckoutLinkRequestSchemaDiscountsable) {
 	m.discounts = value
 }
 
@@ -375,7 +375,7 @@ type GenerateCheckoutLinkRequestSchemaable interface {
 	GetCardPrefillPreference() *GenerateCheckoutLinkRequestSchema_cardPrefillPreference
 	GetCollectBillingAddress() *bool
 	GetCollectShippingAddress() *bool
-	GetDiscounts() []Discountsable
+	GetDiscounts() []GenerateCheckoutLinkRequestSchemaDiscountsable
 	GetEmail() *string
 	GetPaymentMethodCollection() *GenerateCheckoutLinkRequestSchema_paymentMethodCollection
 	GetSuccessUrl() *string
@@ -386,7 +386,7 @@ type GenerateCheckoutLinkRequestSchemaable interface {
 	SetCardPrefillPreference(value *GenerateCheckoutLinkRequestSchema_cardPrefillPreference)
 	SetCollectBillingAddress(value *bool)
 	SetCollectShippingAddress(value *bool)
-	SetDiscounts(value []Discountsable)
+	SetDiscounts(value []GenerateCheckoutLinkRequestSchemaDiscountsable)
 	SetEmail(value *string)
 	SetPaymentMethodCollection(value *GenerateCheckoutLinkRequestSchema_paymentMethodCollection)
 	SetSuccessUrl(value *string)

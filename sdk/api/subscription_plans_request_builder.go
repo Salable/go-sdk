@@ -62,7 +62,7 @@ func NewSubscriptionPlansRequestBuilder(rawUrl string, requestAdapter i2ae4187f7
 }
 
 // Get returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.
-// returns a GetListable when successful
+// returns a GetSubscriptionPlanListSchemaable when successful
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
@@ -70,7 +70,7 @@ func NewSubscriptionPlansRequestBuilder(rawUrl string, requestAdapter i2ae4187f7
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
-func (m *SubscriptionPlansRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[SubscriptionPlansRequestBuilderGetQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetListable, error) {
+func (m *SubscriptionPlansRequestBuilder) Get(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[SubscriptionPlansRequestBuilderGetQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetSubscriptionPlanListSchemaable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
@@ -84,14 +84,14 @@ func (m *SubscriptionPlansRequestBuilder) Get(ctx context.Context, requestConfig
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateGetListFromDiscriminatorValue, errorMapping)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateGetSubscriptionPlanListSchemaFromDiscriminatorValue, errorMapping)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetListable), nil
+	return res.(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GetSubscriptionPlanListSchemaable), nil
 }
 
 // ToGetRequestInformation returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.

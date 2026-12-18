@@ -33,7 +33,7 @@ type LinesData struct {
 	// The livemode property
 	livemode *bool
 	// The metadata property
-	metadata Metadataable
+	metadata DataMetadataable
 	// The object property
 	object *string
 	// The parent property
@@ -246,12 +246,12 @@ func (m *LinesData) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689
 		return nil
 	}
 	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateMetadataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateDataMetadataFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMetadata(val.(Metadataable))
+			m.SetMetadata(val.(DataMetadataable))
 		}
 		return nil
 	}
@@ -453,8 +453,8 @@ func (m *LinesData) GetLivemode() *bool {
 }
 
 // GetMetadata gets the metadata property value. The metadata property
-// returns a Metadataable when successful
-func (m *LinesData) GetMetadata() Metadataable {
+// returns a DataMetadataable when successful
+func (m *LinesData) GetMetadata() DataMetadataable {
 	return m.metadata
 }
 
@@ -806,7 +806,7 @@ func (m *LinesData) SetLivemode(value *bool) {
 }
 
 // SetMetadata sets the metadata property value. The metadata property
-func (m *LinesData) SetMetadata(value Metadataable) {
+func (m *LinesData) SetMetadata(value DataMetadataable) {
 	m.metadata = value
 }
 
@@ -909,7 +909,7 @@ type LinesDataable interface {
 	GetInvoice() *string
 	GetInvoiceItem() *string
 	GetLivemode() *bool
-	GetMetadata() Metadataable
+	GetMetadata() DataMetadataable
 	GetObject() *string
 	GetParent() Parentable
 	GetPeriod() Periodable
@@ -938,7 +938,7 @@ type LinesDataable interface {
 	SetInvoice(value *string)
 	SetInvoiceItem(value *string)
 	SetLivemode(value *bool)
-	SetMetadata(value Metadataable)
+	SetMetadata(value DataMetadataable)
 	SetObject(value *string)
 	SetParent(value Parentable)
 	SetPeriod(value Periodable)

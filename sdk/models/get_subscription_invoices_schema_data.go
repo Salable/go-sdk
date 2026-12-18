@@ -107,7 +107,7 @@ type GetSubscriptionInvoicesSchemaData struct {
 	// The livemode property
 	livemode *bool
 	// The metadata property
-	metadata DataMetadataable
+	metadata GetSubscriptionInvoicesSchemaDataMetadataable
 	// The next_payment_attempt property
 	next_payment_attempt i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The number property
@@ -981,12 +981,12 @@ func (m *GetSubscriptionInvoicesSchemaData) GetFieldDeserializers() map[string]f
 		return nil
 	}
 	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateDataMetadataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateGetSubscriptionInvoicesSchemaDataMetadataFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMetadata(val.(DataMetadataable))
+			m.SetMetadata(val.(GetSubscriptionInvoicesSchemaDataMetadataable))
 		}
 		return nil
 	}
@@ -1414,8 +1414,8 @@ func (m *GetSubscriptionInvoicesSchemaData) GetLivemode() *bool {
 }
 
 // GetMetadata gets the metadata property value. The metadata property
-// returns a DataMetadataable when successful
-func (m *GetSubscriptionInvoicesSchemaData) GetMetadata() DataMetadataable {
+// returns a GetSubscriptionInvoicesSchemaDataMetadataable when successful
+func (m *GetSubscriptionInvoicesSchemaData) GetMetadata() GetSubscriptionInvoicesSchemaDataMetadataable {
 	return m.metadata
 }
 
@@ -2402,7 +2402,7 @@ func (m *GetSubscriptionInvoicesSchemaData) SetLivemode(value *bool) {
 }
 
 // SetMetadata sets the metadata property value. The metadata property
-func (m *GetSubscriptionInvoicesSchemaData) SetMetadata(value DataMetadataable) {
+func (m *GetSubscriptionInvoicesSchemaData) SetMetadata(value GetSubscriptionInvoicesSchemaDataMetadataable) {
 	m.metadata = value
 }
 
@@ -2637,7 +2637,7 @@ type GetSubscriptionInvoicesSchemaDataable interface {
 	GetLatestRevision() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetLines() Linesable
 	GetLivemode() *bool
-	GetMetadata() DataMetadataable
+	GetMetadata() GetSubscriptionInvoicesSchemaDataMetadataable
 	GetNextPaymentAttempt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetNumber() *string
 	GetObject() *string
@@ -2722,7 +2722,7 @@ type GetSubscriptionInvoicesSchemaDataable interface {
 	SetLatestRevision(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetLines(value Linesable)
 	SetLivemode(value *bool)
-	SetMetadata(value DataMetadataable)
+	SetMetadata(value GetSubscriptionInvoicesSchemaDataMetadataable)
 	SetNextPaymentAttempt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetNumber(value *string)
 	SetObject(value *string)
