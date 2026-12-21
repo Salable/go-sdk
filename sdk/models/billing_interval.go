@@ -3,6 +3,7 @@
 
 package models
 
+// The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
 type BillingInterval int
 
 const (
