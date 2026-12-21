@@ -3,7 +3,6 @@
 
 package models
 
-// The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
 type BillingInterval int
 
 const (
