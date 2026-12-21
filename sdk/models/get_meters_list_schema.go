@@ -9,7 +9,7 @@ import (
 
 type GetMetersListSchema struct {
 	// The data property
-	data []GetMetersListSchemaDataable
+	data []Meterable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetMetersListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetMetersListSchemaDataable when successful
-func (m *GetMetersListSchema) GetData() []GetMetersListSchemaDataable {
+// returns a []Meterable when successful
+func (m *GetMetersListSchema) GetData() []Meterable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetMetersListSchema) GetData() []GetMetersListSchemaDataable {
 func (m *GetMetersListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetMetersListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateMeterFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetMetersListSchemaDataable, len(val))
+			res := make([]Meterable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetMetersListSchemaDataable)
+					res[i] = v.(Meterable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetMetersListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetMetersListSchema) SetData(value []GetMetersListSchemaDataable) {
+func (m *GetMetersListSchema) SetData(value []Meterable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetMetersListSchema) SetTypeEscaped(value *string) {
 
 type GetMetersListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetMetersListSchemaDataable
+	GetData() []Meterable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetMetersListSchemaDataable)
+	SetData(value []Meterable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

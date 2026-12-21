@@ -9,7 +9,7 @@ import (
 
 type CreateAccountSessionResponseSchema struct {
 	// The data property
-	data CreateAccountSessionResponseSchemaDataable
+	data AccountSessionable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateCreateAccountSessionResponseSchemaFromDiscriminatorValue(parseNode i8
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateAccountSessionResponseSchemaDataable when successful
-func (m *CreateAccountSessionResponseSchema) GetData() CreateAccountSessionResponseSchemaDataable {
+// returns a AccountSessionable when successful
+func (m *CreateAccountSessionResponseSchema) GetData() AccountSessionable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *CreateAccountSessionResponseSchema) GetData() CreateAccountSessionRespo
 func (m *CreateAccountSessionResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateAccountSessionResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateAccountSessionFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateAccountSessionResponseSchemaDataable))
+			m.SetData(val.(AccountSessionable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateAccountSessionResponseSchema) Serialize(writer i878a80d2330e89d26
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateAccountSessionResponseSchema) SetData(value CreateAccountSessionResponseSchemaDataable) {
+func (m *CreateAccountSessionResponseSchema) SetData(value AccountSessionable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateAccountSessionResponseSchema) SetTypeEscaped(value *string) {
 
 type CreateAccountSessionResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateAccountSessionResponseSchemaDataable
+	GetData() AccountSessionable
 	GetTypeEscaped() *string
-	SetData(value CreateAccountSessionResponseSchemaDataable)
+	SetData(value AccountSessionable)
 	SetTypeEscaped(value *string)
 }

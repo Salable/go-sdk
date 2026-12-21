@@ -9,107 +9,13 @@ import (
 
 type CreateCartRequestSchema struct {
 	// The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-	currency *CreateCartRequestSchema_currency
+	currency *Currency
 	// The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-	interval CreateCartRequestSchema_CreateCartRequestSchema_intervalable
+	interval *BillingInterval
 	// The number of intervals between billing cycles. Must be set if `interval` is not `null`.
 	intervalCount *float64
 	// An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
 	owner *string
-}
-
-// CreateCartRequestSchema_CreateCartRequestSchema_interval composed type wrapper for classes CreateCartRequestSchema_intervalMember1able, string
-type CreateCartRequestSchema_CreateCartRequestSchema_interval struct {
-	// Composed type representation for type CreateCartRequestSchema_intervalMember1able
-	createCartRequestSchema_intervalMember1 CreateCartRequestSchema_intervalMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCreateCartRequestSchema_CreateCartRequestSchema_interval instantiates a new CreateCartRequestSchema_CreateCartRequestSchema_interval and sets the default values.
-func NewCreateCartRequestSchema_CreateCartRequestSchema_interval() *CreateCartRequestSchema_CreateCartRequestSchema_interval {
-	m := &CreateCartRequestSchema_CreateCartRequestSchema_interval{}
-	return m
-}
-
-// CreateCreateCartRequestSchema_CreateCartRequestSchema_intervalFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCreateCartRequestSchema_CreateCartRequestSchema_intervalFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCreateCartRequestSchema_CreateCartRequestSchema_interval()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateCreateCartRequestSchema_intervalMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(CreateCartRequestSchema_intervalMember1able); ok {
-				result.SetCreateCartRequestSchemaIntervalMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetCreateCartRequestSchemaIntervalMember1 gets the CreateCartRequestSchema_intervalMember1 property value. Composed type representation for type CreateCartRequestSchema_intervalMember1able
-// returns a CreateCartRequestSchema_intervalMember1able when successful
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) GetCreateCartRequestSchemaIntervalMember1() CreateCartRequestSchema_intervalMember1able {
-	return m.createCartRequestSchema_intervalMember1
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetCreateCartRequestSchemaIntervalMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetCreateCartRequestSchemaIntervalMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetCreateCartRequestSchemaIntervalMember1 sets the CreateCartRequestSchema_intervalMember1 property value. Composed type representation for type CreateCartRequestSchema_intervalMember1able
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) SetCreateCartRequestSchemaIntervalMember1(value CreateCartRequestSchema_intervalMember1able) {
-	m.createCartRequestSchema_intervalMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CreateCartRequestSchema_CreateCartRequestSchema_interval) SetString(value *string) {
-	m.string = value
-}
-
-type CreateCartRequestSchema_CreateCartRequestSchema_intervalable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCreateCartRequestSchemaIntervalMember1() CreateCartRequestSchema_intervalMember1able
-	GetString() *string
-	SetCreateCartRequestSchemaIntervalMember1(value CreateCartRequestSchema_intervalMember1able)
-	SetString(value *string)
 }
 
 // NewCreateCartRequestSchema instantiates a new CreateCartRequestSchema and sets the default values.
@@ -125,8 +31,8 @@ func CreateCreateCartRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e
 }
 
 // GetCurrency gets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-// returns a *CreateCartRequestSchema_currency when successful
-func (m *CreateCartRequestSchema) GetCurrency() *CreateCartRequestSchema_currency {
+// returns a *Currency when successful
+func (m *CreateCartRequestSchema) GetCurrency() *Currency {
 	return m.currency
 }
 
@@ -135,22 +41,22 @@ func (m *CreateCartRequestSchema) GetCurrency() *CreateCartRequestSchema_currenc
 func (m *CreateCartRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["currency"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseCreateCartRequestSchema_currency)
+		val, err := n.GetEnumValue(ParseCurrency)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCurrency(val.(*CreateCartRequestSchema_currency))
+			m.SetCurrency(val.(*Currency))
 		}
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateCartRequestSchema_CreateCartRequestSchema_intervalFromDiscriminatorValue)
+		val, err := n.GetEnumValue(ParseBillingInterval)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(CreateCartRequestSchema_CreateCartRequestSchema_intervalable))
+			m.SetInterval(val.(*BillingInterval))
 		}
 		return nil
 	}
@@ -178,8 +84,8 @@ func (m *CreateCartRequestSchema) GetFieldDeserializers() map[string]func(i878a8
 }
 
 // GetInterval gets the interval property value. The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-// returns a CreateCartRequestSchema_CreateCartRequestSchema_intervalable when successful
-func (m *CreateCartRequestSchema) GetInterval() CreateCartRequestSchema_CreateCartRequestSchema_intervalable {
+// returns a *BillingInterval when successful
+func (m *CreateCartRequestSchema) GetInterval() *BillingInterval {
 	return m.interval
 }
 
@@ -204,8 +110,9 @@ func (m *CreateCartRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f48
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("interval", m.GetInterval())
+	if m.GetInterval() != nil {
+		cast := (*m.GetInterval()).String()
+		err := writer.WriteStringValue("interval", &cast)
 		if err != nil {
 			return err
 		}
@@ -226,12 +133,12 @@ func (m *CreateCartRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f48
 }
 
 // SetCurrency sets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-func (m *CreateCartRequestSchema) SetCurrency(value *CreateCartRequestSchema_currency) {
+func (m *CreateCartRequestSchema) SetCurrency(value *Currency) {
 	m.currency = value
 }
 
 // SetInterval sets the interval property value. The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-func (m *CreateCartRequestSchema) SetInterval(value CreateCartRequestSchema_CreateCartRequestSchema_intervalable) {
+func (m *CreateCartRequestSchema) SetInterval(value *BillingInterval) {
 	m.interval = value
 }
 
@@ -247,12 +154,12 @@ func (m *CreateCartRequestSchema) SetOwner(value *string) {
 
 type CreateCartRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCurrency() *CreateCartRequestSchema_currency
-	GetInterval() CreateCartRequestSchema_CreateCartRequestSchema_intervalable
+	GetCurrency() *Currency
+	GetInterval() *BillingInterval
 	GetIntervalCount() *float64
 	GetOwner() *string
-	SetCurrency(value *CreateCartRequestSchema_currency)
-	SetInterval(value CreateCartRequestSchema_CreateCartRequestSchema_intervalable)
+	SetCurrency(value *Currency)
+	SetInterval(value *BillingInterval)
 	SetIntervalCount(value *float64)
 	SetOwner(value *string)
 }

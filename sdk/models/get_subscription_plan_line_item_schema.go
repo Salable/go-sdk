@@ -11,7 +11,7 @@ type GetSubscriptionPlanLineItemSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data GetSubscriptionPlanLineItemSchemaDataable
+	data SubscriptionPlanLineItemExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *GetSubscriptionPlanLineItemSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a GetSubscriptionPlanLineItemSchemaDataable when successful
-func (m *GetSubscriptionPlanLineItemSchema) GetData() GetSubscriptionPlanLineItemSchemaDataable {
+// returns a SubscriptionPlanLineItemExpandedable when successful
+func (m *GetSubscriptionPlanLineItemSchema) GetData() SubscriptionPlanLineItemExpandedable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *GetSubscriptionPlanLineItemSchema) GetData() GetSubscriptionPlanLineIte
 func (m *GetSubscriptionPlanLineItemSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetSubscriptionPlanLineItemSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSubscriptionPlanLineItemExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetSubscriptionPlanLineItemSchemaDataable))
+			m.SetData(val.(SubscriptionPlanLineItemExpandedable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *GetSubscriptionPlanLineItemSchema) SetAdditionalData(value map[string]a
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSubscriptionPlanLineItemSchema) SetData(value GetSubscriptionPlanLineItemSchemaDataable) {
+func (m *GetSubscriptionPlanLineItemSchema) SetData(value SubscriptionPlanLineItemExpandedable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *GetSubscriptionPlanLineItemSchema) SetTypeEscaped(value *string) {
 type GetSubscriptionPlanLineItemSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetSubscriptionPlanLineItemSchemaDataable
+	GetData() SubscriptionPlanLineItemExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetSubscriptionPlanLineItemSchemaDataable)
+	SetData(value SubscriptionPlanLineItemExpandedable)
 	SetTypeEscaped(value *string)
 }

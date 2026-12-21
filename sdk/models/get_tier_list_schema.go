@@ -9,7 +9,7 @@ import (
 
 type GetTierListSchema struct {
 	// The data property
-	data []GetTierListSchemaDataable
+	data []Tierable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetTierListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d268
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetTierListSchemaDataable when successful
-func (m *GetTierListSchema) GetData() []GetTierListSchemaDataable {
+// returns a []Tierable when successful
+func (m *GetTierListSchema) GetData() []Tierable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetTierListSchema) GetData() []GetTierListSchemaDataable {
 func (m *GetTierListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetTierListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateTierFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetTierListSchemaDataable, len(val))
+			res := make([]Tierable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetTierListSchemaDataable)
+					res[i] = v.(Tierable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetTierListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 }
 
 // SetData sets the data property value. The data property
-func (m *GetTierListSchema) SetData(value []GetTierListSchemaDataable) {
+func (m *GetTierListSchema) SetData(value []Tierable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetTierListSchema) SetTypeEscaped(value *string) {
 
 type GetTierListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetTierListSchemaDataable
+	GetData() []Tierable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetTierListSchemaDataable)
+	SetData(value []Tierable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

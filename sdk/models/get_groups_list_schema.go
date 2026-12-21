@@ -11,7 +11,7 @@ type GetGroupsListSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data []GetGroupsListSchemaDataable
+	data []GroupWithOwnerable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -42,8 +42,8 @@ func (m *GetGroupsListSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetGroupsListSchemaDataable when successful
-func (m *GetGroupsListSchema) GetData() []GetGroupsListSchemaDataable {
+// returns a []GroupWithOwnerable when successful
+func (m *GetGroupsListSchema) GetData() []GroupWithOwnerable {
 	return m.data
 }
 
@@ -52,15 +52,15 @@ func (m *GetGroupsListSchema) GetData() []GetGroupsListSchemaDataable {
 func (m *GetGroupsListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetGroupsListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateGroupWithOwnerFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetGroupsListSchemaDataable, len(val))
+			res := make([]GroupWithOwnerable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetGroupsListSchemaDataable)
+					res[i] = v.(GroupWithOwnerable)
 				}
 			}
 			m.SetData(res)
@@ -187,7 +187,7 @@ func (m *GetGroupsListSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *GetGroupsListSchema) SetData(value []GetGroupsListSchemaDataable) {
+func (m *GetGroupsListSchema) SetData(value []GroupWithOwnerable) {
 	m.data = value
 }
 
@@ -214,12 +214,12 @@ func (m *GetGroupsListSchema) SetTypeEscaped(value *string) {
 type GetGroupsListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetGroupsListSchemaDataable
+	GetData() []GroupWithOwnerable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetGroupsListSchemaDataable)
+	SetData(value []GroupWithOwnerable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

@@ -20,7 +20,7 @@ type SavePlanRequestSchema struct {
 	// The isPerpetual property
 	isPerpetual *bool
 	// The lineItems property
-	lineItems []SavePlanRequestSchemaLineItemsable
+	lineItems []SaveLineItemInputable
 	// The name property
 	name *string
 	// The productId property
@@ -116,15 +116,15 @@ func (m *SavePlanRequestSchema) GetFieldDeserializers() map[string]func(i878a80d
 		return nil
 	}
 	res["lineItems"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateSavePlanRequestSchemaLineItemsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateSaveLineItemInputFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]SavePlanRequestSchemaLineItemsable, len(val))
+			res := make([]SaveLineItemInputable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(SavePlanRequestSchemaLineItemsable)
+					res[i] = v.(SaveLineItemInputable)
 				}
 			}
 			m.SetLineItems(res)
@@ -193,8 +193,8 @@ func (m *SavePlanRequestSchema) GetIsPerpetual() *bool {
 }
 
 // GetLineItems gets the lineItems property value. The lineItems property
-// returns a []SavePlanRequestSchemaLineItemsable when successful
-func (m *SavePlanRequestSchema) GetLineItems() []SavePlanRequestSchemaLineItemsable {
+// returns a []SaveLineItemInputable when successful
+func (m *SavePlanRequestSchema) GetLineItems() []SaveLineItemInputable {
 	return m.lineItems
 }
 
@@ -319,7 +319,7 @@ func (m *SavePlanRequestSchema) SetIsPerpetual(value *bool) {
 }
 
 // SetLineItems sets the lineItems property value. The lineItems property
-func (m *SavePlanRequestSchema) SetLineItems(value []SavePlanRequestSchemaLineItemsable) {
+func (m *SavePlanRequestSchema) SetLineItems(value []SaveLineItemInputable) {
 	m.lineItems = value
 }
 
@@ -350,7 +350,7 @@ type SavePlanRequestSchemaable interface {
 	GetId() *string
 	GetIsActive() *bool
 	GetIsPerpetual() *bool
-	GetLineItems() []SavePlanRequestSchemaLineItemsable
+	GetLineItems() []SaveLineItemInputable
 	GetName() *string
 	GetProductId() *string
 	GetTierTag() *string
@@ -360,7 +360,7 @@ type SavePlanRequestSchemaable interface {
 	SetId(value *string)
 	SetIsActive(value *bool)
 	SetIsPerpetual(value *bool)
-	SetLineItems(value []SavePlanRequestSchemaLineItemsable)
+	SetLineItems(value []SaveLineItemInputable)
 	SetName(value *string)
 	SetProductId(value *string)
 	SetTierTag(value *string)

@@ -9,7 +9,7 @@ import (
 
 type GetEventListSchema struct {
 	// The data property
-	data []GetEventListSchemaDataable
+	data []Eventable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetEventListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetEventListSchemaDataable when successful
-func (m *GetEventListSchema) GetData() []GetEventListSchemaDataable {
+// returns a []Eventable when successful
+func (m *GetEventListSchema) GetData() []Eventable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetEventListSchema) GetData() []GetEventListSchemaDataable {
 func (m *GetEventListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetEventListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateEventFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetEventListSchemaDataable, len(val))
+			res := make([]Eventable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetEventListSchemaDataable)
+					res[i] = v.(Eventable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetEventListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 }
 
 // SetData sets the data property value. The data property
-func (m *GetEventListSchema) SetData(value []GetEventListSchemaDataable) {
+func (m *GetEventListSchema) SetData(value []Eventable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetEventListSchema) SetTypeEscaped(value *string) {
 
 type GetEventListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetEventListSchemaDataable
+	GetData() []Eventable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetEventListSchemaDataable)
+	SetData(value []Eventable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

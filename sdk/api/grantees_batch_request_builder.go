@@ -39,7 +39,7 @@ func NewGranteesBatchRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
-func (m *GranteesBatchRequestBuilder) Post(ctx context.Context, body []ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchCreateGranteesRequestSchema2able, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchCreateGranteesResponseSchemaable, error) {
+func (m *GranteesBatchRequestBuilder) Post(ctx context.Context, body []ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchGranteeInputable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchCreateGranteesResponseSchemaable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
 		return nil, err
@@ -65,7 +65,7 @@ func (m *GranteesBatchRequestBuilder) Post(ctx context.Context, body []ia38c1b70
 
 // ToPostRequestInformation creates up to 500 grantees in a single request. Duplicate granteeIds in the request, grantees that already exist in the organisation, and grantees created concurrently are skipped. For repeated request entries, the first occurrence is used for creation.
 // returns a *RequestInformation when successful
-func (m *GranteesBatchRequestBuilder) ToPostRequestInformation(ctx context.Context, body []ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchCreateGranteesRequestSchema2able, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+func (m *GranteesBatchRequestBuilder) ToPostRequestInformation(ctx context.Context, body []ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BatchGranteeInputable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
 	requestInfo.Headers.TryAdd("Accept", "application/json")

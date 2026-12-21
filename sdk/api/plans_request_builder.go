@@ -17,15 +17,15 @@ type PlansRequestBuilder struct {
 
 // PlansRequestBuilderGetQueryParameters list Plans
 type PlansRequestBuilderGetQueryParameters struct {
-	After                *string                                                                                                      "uriparametername:\"after\""
-	Before               *string                                                                                                      "uriparametername:\"before\""
-	Currency             *ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetCurrencyQueryParameterType             "uriparametername:\"currency\""
-	Expand               []ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetExpandQueryParameterType              "uriparametername:\"expand\""
-	IncludeArchived      *bool                                                                                                        "uriparametername:\"includeArchived\""
-	IncludeFilterOptions *ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetIncludeFilterOptionsQueryParameterType "uriparametername:\"includeFilterOptions\""
-	Interval             *ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetIntervalQueryParameterType             "uriparametername:\"interval\""
-	IntervalCount        *string                                                                                                      "uriparametername:\"intervalCount\""
-	IsActive             *string                                                                                                      "uriparametername:\"isActive\""
+	After                *string                                                                                          "uriparametername:\"after\""
+	Before               *string                                                                                          "uriparametername:\"before\""
+	Currency             *ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.Currency                      "uriparametername:\"currency\""
+	Expand               []ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetExpandQueryParameterType  "uriparametername:\"expand\""
+	IncludeArchived      *ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BooleanString                 "uriparametername:\"includeArchived\""
+	IncludeFilterOptions *ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BooleanString                 "uriparametername:\"includeFilterOptions\""
+	Interval             *ie01c8289c8ee84d1fcad667894908a9d705f428a0bbb3043a19bc8cd15c75969.GetIntervalQueryParameterType "uriparametername:\"interval\""
+	IntervalCount        *string                                                                                          "uriparametername:\"intervalCount\""
+	IsActive             *string                                                                                          "uriparametername:\"isActive\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.

@@ -9,7 +9,7 @@ import (
 
 type GetApiKeyListSchema struct {
 	// The data property
-	data []GetApiKeyListSchemaDataable
+	data []ApiKeyable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetApiKeyListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetApiKeyListSchemaDataable when successful
-func (m *GetApiKeyListSchema) GetData() []GetApiKeyListSchemaDataable {
+// returns a []ApiKeyable when successful
+func (m *GetApiKeyListSchema) GetData() []ApiKeyable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetApiKeyListSchema) GetData() []GetApiKeyListSchemaDataable {
 func (m *GetApiKeyListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetApiKeyListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateApiKeyFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetApiKeyListSchemaDataable, len(val))
+			res := make([]ApiKeyable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetApiKeyListSchemaDataable)
+					res[i] = v.(ApiKeyable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetApiKeyListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetApiKeyListSchema) SetData(value []GetApiKeyListSchemaDataable) {
+func (m *GetApiKeyListSchema) SetData(value []ApiKeyable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetApiKeyListSchema) SetTypeEscaped(value *string) {
 
 type GetApiKeyListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetApiKeyListSchemaDataable
+	GetData() []ApiKeyable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetApiKeyListSchemaDataable)
+	SetData(value []ApiKeyable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

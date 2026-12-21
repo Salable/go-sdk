@@ -9,7 +9,7 @@ import (
 
 type CreateSubscriptionPortalRequestSchema struct {
 	// The portal features to enable for this session.
-	features Featuresable
+	features PortalFeaturesable
 	// The URL to redirect customers to after they have finished managing their subscription in the portal.
 	returnUrl *string
 }
@@ -27,8 +27,8 @@ func CreateCreateSubscriptionPortalRequestSchemaFromDiscriminatorValue(parseNode
 }
 
 // GetFeatures gets the features property value. The portal features to enable for this session.
-// returns a Featuresable when successful
-func (m *CreateSubscriptionPortalRequestSchema) GetFeatures() Featuresable {
+// returns a PortalFeaturesable when successful
+func (m *CreateSubscriptionPortalRequestSchema) GetFeatures() PortalFeaturesable {
 	return m.features
 }
 
@@ -37,12 +37,12 @@ func (m *CreateSubscriptionPortalRequestSchema) GetFeatures() Featuresable {
 func (m *CreateSubscriptionPortalRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["features"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateFeaturesFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePortalFeaturesFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetFeatures(val.(Featuresable))
+			m.SetFeatures(val.(PortalFeaturesable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateSubscriptionPortalRequestSchema) Serialize(writer i878a80d2330e89
 }
 
 // SetFeatures sets the features property value. The portal features to enable for this session.
-func (m *CreateSubscriptionPortalRequestSchema) SetFeatures(value Featuresable) {
+func (m *CreateSubscriptionPortalRequestSchema) SetFeatures(value PortalFeaturesable) {
 	m.features = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateSubscriptionPortalRequestSchema) SetReturnUrl(value *string) {
 
 type CreateSubscriptionPortalRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetFeatures() Featuresable
+	GetFeatures() PortalFeaturesable
 	GetReturnUrl() *string
-	SetFeatures(value Featuresable)
+	SetFeatures(value PortalFeaturesable)
 	SetReturnUrl(value *string)
 }

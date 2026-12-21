@@ -11,7 +11,7 @@ type CreateGranteeResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data CreateGranteeResponseSchemaDataable
+	data Granteeable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *CreateGranteeResponseSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateGranteeResponseSchemaDataable when successful
-func (m *CreateGranteeResponseSchema) GetData() CreateGranteeResponseSchemaDataable {
+// returns a Granteeable when successful
+func (m *CreateGranteeResponseSchema) GetData() Granteeable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *CreateGranteeResponseSchema) GetData() CreateGranteeResponseSchemaDataa
 func (m *CreateGranteeResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateGranteeResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateGranteeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateGranteeResponseSchemaDataable))
+			m.SetData(val.(Granteeable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *CreateGranteeResponseSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateGranteeResponseSchema) SetData(value CreateGranteeResponseSchemaDataable) {
+func (m *CreateGranteeResponseSchema) SetData(value Granteeable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *CreateGranteeResponseSchema) SetTypeEscaped(value *string) {
 type CreateGranteeResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateGranteeResponseSchemaDataable
+	GetData() Granteeable
 	GetTypeEscaped() *string
-	SetData(value CreateGranteeResponseSchemaDataable)
+	SetData(value Granteeable)
 	SetTypeEscaped(value *string)
 }

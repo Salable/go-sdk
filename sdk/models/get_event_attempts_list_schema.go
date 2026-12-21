@@ -9,7 +9,7 @@ import (
 
 type GetEventAttemptsListSchema struct {
 	// The data property
-	data []GetEventAttemptsListSchemaDataable
+	data []EventAttemptable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetEventAttemptsListSchemaFromDiscriminatorValue(parseNode i878a80d23
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetEventAttemptsListSchemaDataable when successful
-func (m *GetEventAttemptsListSchema) GetData() []GetEventAttemptsListSchemaDataable {
+// returns a []EventAttemptable when successful
+func (m *GetEventAttemptsListSchema) GetData() []EventAttemptable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetEventAttemptsListSchema) GetData() []GetEventAttemptsListSchemaDataa
 func (m *GetEventAttemptsListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetEventAttemptsListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateEventAttemptFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetEventAttemptsListSchemaDataable, len(val))
+			res := make([]EventAttemptable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetEventAttemptsListSchemaDataable)
+					res[i] = v.(EventAttemptable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetEventAttemptsListSchema) Serialize(writer i878a80d2330e89d26896388a3
 }
 
 // SetData sets the data property value. The data property
-func (m *GetEventAttemptsListSchema) SetData(value []GetEventAttemptsListSchemaDataable) {
+func (m *GetEventAttemptsListSchema) SetData(value []EventAttemptable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetEventAttemptsListSchema) SetTypeEscaped(value *string) {
 
 type GetEventAttemptsListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetEventAttemptsListSchemaDataable
+	GetData() []EventAttemptable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetEventAttemptsListSchemaDataable)
+	SetData(value []EventAttemptable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

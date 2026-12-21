@@ -9,7 +9,7 @@ import (
 
 type GetPriceListSchema struct {
 	// The data property
-	data []GetPriceListSchemaDataable
+	data []Priceable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetPriceListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetPriceListSchemaDataable when successful
-func (m *GetPriceListSchema) GetData() []GetPriceListSchemaDataable {
+// returns a []Priceable when successful
+func (m *GetPriceListSchema) GetData() []Priceable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetPriceListSchema) GetData() []GetPriceListSchemaDataable {
 func (m *GetPriceListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetPriceListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreatePriceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetPriceListSchemaDataable, len(val))
+			res := make([]Priceable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetPriceListSchemaDataable)
+					res[i] = v.(Priceable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetPriceListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 }
 
 // SetData sets the data property value. The data property
-func (m *GetPriceListSchema) SetData(value []GetPriceListSchemaDataable) {
+func (m *GetPriceListSchema) SetData(value []Priceable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetPriceListSchema) SetTypeEscaped(value *string) {
 
 type GetPriceListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetPriceListSchemaDataable
+	GetData() []Priceable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetPriceListSchemaDataable)
+	SetData(value []Priceable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

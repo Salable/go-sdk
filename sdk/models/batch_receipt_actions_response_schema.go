@@ -9,7 +9,7 @@ import (
 
 type BatchReceiptActionsResponseSchema struct {
 	// The data property
-	data BatchReceiptActionsResponseSchemaDataable
+	data ReceiptBatchActionResultable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateBatchReceiptActionsResponseSchemaFromDiscriminatorValue(parseNode i87
 }
 
 // GetData gets the data property value. The data property
-// returns a BatchReceiptActionsResponseSchemaDataable when successful
-func (m *BatchReceiptActionsResponseSchema) GetData() BatchReceiptActionsResponseSchemaDataable {
+// returns a ReceiptBatchActionResultable when successful
+func (m *BatchReceiptActionsResponseSchema) GetData() ReceiptBatchActionResultable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *BatchReceiptActionsResponseSchema) GetData() BatchReceiptActionsRespons
 func (m *BatchReceiptActionsResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateBatchReceiptActionsResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateReceiptBatchActionResultFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(BatchReceiptActionsResponseSchemaDataable))
+			m.SetData(val.(ReceiptBatchActionResultable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *BatchReceiptActionsResponseSchema) Serialize(writer i878a80d2330e89d268
 }
 
 // SetData sets the data property value. The data property
-func (m *BatchReceiptActionsResponseSchema) SetData(value BatchReceiptActionsResponseSchemaDataable) {
+func (m *BatchReceiptActionsResponseSchema) SetData(value ReceiptBatchActionResultable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *BatchReceiptActionsResponseSchema) SetTypeEscaped(value *string) {
 
 type BatchReceiptActionsResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() BatchReceiptActionsResponseSchemaDataable
+	GetData() ReceiptBatchActionResultable
 	GetTypeEscaped() *string
-	SetData(value BatchReceiptActionsResponseSchemaDataable)
+	SetData(value ReceiptBatchActionResultable)
 	SetTypeEscaped(value *string)
 }

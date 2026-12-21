@@ -16,7 +16,7 @@ type CreateSalableOnlySubscriptionRequestSchema struct {
 	// When `true`, tier-tag conflicts between requested plans or an owner's active subscriptions are ignored.
 	ignoreTierTagRestrictions *bool
 	// The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-	interval *CreateSalableOnlySubscriptionRequestSchema_interval
+	interval *BillingInterval
 	// The number of intervals between each billing cycle. For example, `2` with interval `month` means every 2 months.
 	intervalCount *float64
 	// When `true`, the subscription never expires. Cannot be used together with `expiryDate` or `cancelAtPeriodEnd`.
@@ -24,7 +24,7 @@ type CreateSalableOnlySubscriptionRequestSchema struct {
 	// An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
 	owner *string
 	// The plans to include in this subscription. At least one plan is required.
-	plans []Plansable
+	plans []SalableSubscriptionPlanInputable
 }
 
 // NewCreateSalableOnlySubscriptionRequestSchema instantiates a new CreateSalableOnlySubscriptionRequestSchema and sets the default values.
@@ -86,12 +86,12 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) GetFieldDeserializers() map
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseCreateSalableOnlySubscriptionRequestSchema_interval)
+		val, err := n.GetEnumValue(ParseBillingInterval)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(*CreateSalableOnlySubscriptionRequestSchema_interval))
+			m.SetInterval(val.(*BillingInterval))
 		}
 		return nil
 	}
@@ -126,15 +126,15 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) GetFieldDeserializers() map
 		return nil
 	}
 	res["plans"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreatePlansFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateSalableSubscriptionPlanInputFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]Plansable, len(val))
+			res := make([]SalableSubscriptionPlanInputable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(Plansable)
+					res[i] = v.(SalableSubscriptionPlanInputable)
 				}
 			}
 			m.SetPlans(res)
@@ -151,8 +151,8 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) GetIgnoreTierTagRestriction
 }
 
 // GetInterval gets the interval property value. The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-// returns a *CreateSalableOnlySubscriptionRequestSchema_interval when successful
-func (m *CreateSalableOnlySubscriptionRequestSchema) GetInterval() *CreateSalableOnlySubscriptionRequestSchema_interval {
+// returns a *BillingInterval when successful
+func (m *CreateSalableOnlySubscriptionRequestSchema) GetInterval() *BillingInterval {
 	return m.interval
 }
 
@@ -175,8 +175,8 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) GetOwner() *string {
 }
 
 // GetPlans gets the plans property value. The plans to include in this subscription. At least one plan is required.
-// returns a []Plansable when successful
-func (m *CreateSalableOnlySubscriptionRequestSchema) GetPlans() []Plansable {
+// returns a []SalableSubscriptionPlanInputable when successful
+func (m *CreateSalableOnlySubscriptionRequestSchema) GetPlans() []SalableSubscriptionPlanInputable {
 	return m.plans
 }
 
@@ -256,7 +256,7 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) SetIgnoreTierTagRestriction
 }
 
 // SetInterval sets the interval property value. The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-func (m *CreateSalableOnlySubscriptionRequestSchema) SetInterval(value *CreateSalableOnlySubscriptionRequestSchema_interval) {
+func (m *CreateSalableOnlySubscriptionRequestSchema) SetInterval(value *BillingInterval) {
 	m.interval = value
 }
 
@@ -276,7 +276,7 @@ func (m *CreateSalableOnlySubscriptionRequestSchema) SetOwner(value *string) {
 }
 
 // SetPlans sets the plans property value. The plans to include in this subscription. At least one plan is required.
-func (m *CreateSalableOnlySubscriptionRequestSchema) SetPlans(value []Plansable) {
+func (m *CreateSalableOnlySubscriptionRequestSchema) SetPlans(value []SalableSubscriptionPlanInputable) {
 	m.plans = value
 }
 
@@ -285,17 +285,17 @@ type CreateSalableOnlySubscriptionRequestSchemaable interface {
 	GetCancelAtPeriodEnd() *bool
 	GetExpiryDate() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetIgnoreTierTagRestrictions() *bool
-	GetInterval() *CreateSalableOnlySubscriptionRequestSchema_interval
+	GetInterval() *BillingInterval
 	GetIntervalCount() *float64
 	GetIsPerpetual() *bool
 	GetOwner() *string
-	GetPlans() []Plansable
+	GetPlans() []SalableSubscriptionPlanInputable
 	SetCancelAtPeriodEnd(value *bool)
 	SetExpiryDate(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetIgnoreTierTagRestrictions(value *bool)
-	SetInterval(value *CreateSalableOnlySubscriptionRequestSchema_interval)
+	SetInterval(value *BillingInterval)
 	SetIntervalCount(value *float64)
 	SetIsPerpetual(value *bool)
 	SetOwner(value *string)
-	SetPlans(value []Plansable)
+	SetPlans(value []SalableSubscriptionPlanInputable)
 }

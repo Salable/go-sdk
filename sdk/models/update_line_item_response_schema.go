@@ -9,7 +9,7 @@ import (
 
 type UpdateLineItemResponseSchema struct {
 	// The data property
-	data UpdateLineItemResponseSchemaDataable
+	data LineItemable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateUpdateLineItemResponseSchemaFromDiscriminatorValue(parseNode i878a80d
 }
 
 // GetData gets the data property value. The data property
-// returns a UpdateLineItemResponseSchemaDataable when successful
-func (m *UpdateLineItemResponseSchema) GetData() UpdateLineItemResponseSchemaDataable {
+// returns a LineItemable when successful
+func (m *UpdateLineItemResponseSchema) GetData() LineItemable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *UpdateLineItemResponseSchema) GetData() UpdateLineItemResponseSchemaDat
 func (m *UpdateLineItemResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUpdateLineItemResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateLineItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(UpdateLineItemResponseSchemaDataable))
+			m.SetData(val.(LineItemable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *UpdateLineItemResponseSchema) Serialize(writer i878a80d2330e89d26896388
 }
 
 // SetData sets the data property value. The data property
-func (m *UpdateLineItemResponseSchema) SetData(value UpdateLineItemResponseSchemaDataable) {
+func (m *UpdateLineItemResponseSchema) SetData(value LineItemable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *UpdateLineItemResponseSchema) SetTypeEscaped(value *string) {
 
 type UpdateLineItemResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() UpdateLineItemResponseSchemaDataable
+	GetData() LineItemable
 	GetTypeEscaped() *string
-	SetData(value UpdateLineItemResponseSchemaDataable)
+	SetData(value LineItemable)
 	SetTypeEscaped(value *string)
 }

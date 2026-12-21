@@ -11,7 +11,7 @@ type CreateSubscriptionPortalResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data CreateSubscriptionPortalResponseSchemaDataable
+	data SubscriptionPortalLinkable
 	// The message property
 	message *string
 	// The type property
@@ -38,8 +38,8 @@ func (m *CreateSubscriptionPortalResponseSchema) GetAdditionalData() map[string]
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateSubscriptionPortalResponseSchemaDataable when successful
-func (m *CreateSubscriptionPortalResponseSchema) GetData() CreateSubscriptionPortalResponseSchemaDataable {
+// returns a SubscriptionPortalLinkable when successful
+func (m *CreateSubscriptionPortalResponseSchema) GetData() SubscriptionPortalLinkable {
 	return m.data
 }
 
@@ -48,12 +48,12 @@ func (m *CreateSubscriptionPortalResponseSchema) GetData() CreateSubscriptionPor
 func (m *CreateSubscriptionPortalResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateSubscriptionPortalResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSubscriptionPortalLinkFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateSubscriptionPortalResponseSchemaDataable))
+			m.SetData(val.(SubscriptionPortalLinkable))
 		}
 		return nil
 	}
@@ -127,7 +127,7 @@ func (m *CreateSubscriptionPortalResponseSchema) SetAdditionalData(value map[str
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateSubscriptionPortalResponseSchema) SetData(value CreateSubscriptionPortalResponseSchemaDataable) {
+func (m *CreateSubscriptionPortalResponseSchema) SetData(value SubscriptionPortalLinkable) {
 	m.data = value
 }
 
@@ -144,10 +144,10 @@ func (m *CreateSubscriptionPortalResponseSchema) SetTypeEscaped(value *string) {
 type CreateSubscriptionPortalResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateSubscriptionPortalResponseSchemaDataable
+	GetData() SubscriptionPortalLinkable
 	GetMessage() *string
 	GetTypeEscaped() *string
-	SetData(value CreateSubscriptionPortalResponseSchemaDataable)
+	SetData(value SubscriptionPortalLinkable)
 	SetMessage(value *string)
 	SetTypeEscaped(value *string)
 }

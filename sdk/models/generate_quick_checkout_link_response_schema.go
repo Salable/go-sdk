@@ -11,7 +11,7 @@ type GenerateQuickCheckoutLinkResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data GenerateQuickCheckoutLinkResponseSchemaDataable
+	data QuickCheckoutLinkable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *GenerateQuickCheckoutLinkResponseSchema) GetAdditionalData() map[string
 }
 
 // GetData gets the data property value. The data property
-// returns a GenerateQuickCheckoutLinkResponseSchemaDataable when successful
-func (m *GenerateQuickCheckoutLinkResponseSchema) GetData() GenerateQuickCheckoutLinkResponseSchemaDataable {
+// returns a QuickCheckoutLinkable when successful
+func (m *GenerateQuickCheckoutLinkResponseSchema) GetData() QuickCheckoutLinkable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *GenerateQuickCheckoutLinkResponseSchema) GetData() GenerateQuickCheckou
 func (m *GenerateQuickCheckoutLinkResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGenerateQuickCheckoutLinkResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateQuickCheckoutLinkFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GenerateQuickCheckoutLinkResponseSchemaDataable))
+			m.SetData(val.(QuickCheckoutLinkable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *GenerateQuickCheckoutLinkResponseSchema) SetAdditionalData(value map[st
 }
 
 // SetData sets the data property value. The data property
-func (m *GenerateQuickCheckoutLinkResponseSchema) SetData(value GenerateQuickCheckoutLinkResponseSchemaDataable) {
+func (m *GenerateQuickCheckoutLinkResponseSchema) SetData(value QuickCheckoutLinkable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *GenerateQuickCheckoutLinkResponseSchema) SetTypeEscaped(value *string) 
 type GenerateQuickCheckoutLinkResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GenerateQuickCheckoutLinkResponseSchemaDataable
+	GetData() QuickCheckoutLinkable
 	GetTypeEscaped() *string
-	SetData(value GenerateQuickCheckoutLinkResponseSchemaDataable)
+	SetData(value QuickCheckoutLinkable)
 	SetTypeEscaped(value *string)
 }

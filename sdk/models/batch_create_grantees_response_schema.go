@@ -9,7 +9,7 @@ import (
 
 type BatchCreateGranteesResponseSchema struct {
 	// The data property
-	data BatchCreateGranteesResponseSchemaDataable
+	data BatchGranteeResultable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateBatchCreateGranteesResponseSchemaFromDiscriminatorValue(parseNode i87
 }
 
 // GetData gets the data property value. The data property
-// returns a BatchCreateGranteesResponseSchemaDataable when successful
-func (m *BatchCreateGranteesResponseSchema) GetData() BatchCreateGranteesResponseSchemaDataable {
+// returns a BatchGranteeResultable when successful
+func (m *BatchCreateGranteesResponseSchema) GetData() BatchGranteeResultable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *BatchCreateGranteesResponseSchema) GetData() BatchCreateGranteesRespons
 func (m *BatchCreateGranteesResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateBatchCreateGranteesResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateBatchGranteeResultFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(BatchCreateGranteesResponseSchemaDataable))
+			m.SetData(val.(BatchGranteeResultable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *BatchCreateGranteesResponseSchema) Serialize(writer i878a80d2330e89d268
 }
 
 // SetData sets the data property value. The data property
-func (m *BatchCreateGranteesResponseSchema) SetData(value BatchCreateGranteesResponseSchemaDataable) {
+func (m *BatchCreateGranteesResponseSchema) SetData(value BatchGranteeResultable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *BatchCreateGranteesResponseSchema) SetTypeEscaped(value *string) {
 
 type BatchCreateGranteesResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() BatchCreateGranteesResponseSchemaDataable
+	GetData() BatchGranteeResultable
 	GetTypeEscaped() *string
-	SetData(value BatchCreateGranteesResponseSchemaDataable)
+	SetData(value BatchGranteeResultable)
 	SetTypeEscaped(value *string)
 }

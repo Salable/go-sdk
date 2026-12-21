@@ -9,7 +9,7 @@ import (
 
 type GetSubscriptionDetailSchema struct {
 	// The data property
-	data GetSubscriptionDetailSchemaDataable
+	data SubscriptionExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetSubscriptionDetailSchemaFromDiscriminatorValue(parseNode i878a80d2
 }
 
 // GetData gets the data property value. The data property
-// returns a GetSubscriptionDetailSchemaDataable when successful
-func (m *GetSubscriptionDetailSchema) GetData() GetSubscriptionDetailSchemaDataable {
+// returns a SubscriptionExpandedable when successful
+func (m *GetSubscriptionDetailSchema) GetData() SubscriptionExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetSubscriptionDetailSchema) GetData() GetSubscriptionDetailSchemaDataa
 func (m *GetSubscriptionDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetSubscriptionDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSubscriptionExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetSubscriptionDetailSchemaDataable))
+			m.SetData(val.(SubscriptionExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetSubscriptionDetailSchema) Serialize(writer i878a80d2330e89d26896388a
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSubscriptionDetailSchema) SetData(value GetSubscriptionDetailSchemaDataable) {
+func (m *GetSubscriptionDetailSchema) SetData(value SubscriptionExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetSubscriptionDetailSchema) SetTypeEscaped(value *string) {
 
 type GetSubscriptionDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetSubscriptionDetailSchemaDataable
+	GetData() SubscriptionExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetSubscriptionDetailSchemaDataable)
+	SetData(value SubscriptionExpandedable)
 	SetTypeEscaped(value *string)
 }

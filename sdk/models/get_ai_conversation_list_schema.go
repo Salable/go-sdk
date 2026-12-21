@@ -9,7 +9,7 @@ import (
 
 type GetAiConversationListSchema struct {
 	// The data property
-	data []GetAiConversationListSchemaDataable
+	data []AiConversationSummaryable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetAiConversationListSchemaFromDiscriminatorValue(parseNode i878a80d2
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetAiConversationListSchemaDataable when successful
-func (m *GetAiConversationListSchema) GetData() []GetAiConversationListSchemaDataable {
+// returns a []AiConversationSummaryable when successful
+func (m *GetAiConversationListSchema) GetData() []AiConversationSummaryable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetAiConversationListSchema) GetData() []GetAiConversationListSchemaDat
 func (m *GetAiConversationListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetAiConversationListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateAiConversationSummaryFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetAiConversationListSchemaDataable, len(val))
+			res := make([]AiConversationSummaryable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetAiConversationListSchemaDataable)
+					res[i] = v.(AiConversationSummaryable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetAiConversationListSchema) Serialize(writer i878a80d2330e89d26896388a
 }
 
 // SetData sets the data property value. The data property
-func (m *GetAiConversationListSchema) SetData(value []GetAiConversationListSchemaDataable) {
+func (m *GetAiConversationListSchema) SetData(value []AiConversationSummaryable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetAiConversationListSchema) SetTypeEscaped(value *string) {
 
 type GetAiConversationListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetAiConversationListSchemaDataable
+	GetData() []AiConversationSummaryable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetAiConversationListSchemaDataable)
+	SetData(value []AiConversationSummaryable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

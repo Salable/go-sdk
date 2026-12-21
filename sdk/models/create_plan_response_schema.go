@@ -11,7 +11,7 @@ type CreatePlanResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data CreatePlanResponseSchemaDataable
+	data Planable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *CreatePlanResponseSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a CreatePlanResponseSchemaDataable when successful
-func (m *CreatePlanResponseSchema) GetData() CreatePlanResponseSchemaDataable {
+// returns a Planable when successful
+func (m *CreatePlanResponseSchema) GetData() Planable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *CreatePlanResponseSchema) GetData() CreatePlanResponseSchemaDataable {
 func (m *CreatePlanResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreatePlanResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePlanFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreatePlanResponseSchemaDataable))
+			m.SetData(val.(Planable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *CreatePlanResponseSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *CreatePlanResponseSchema) SetData(value CreatePlanResponseSchemaDataable) {
+func (m *CreatePlanResponseSchema) SetData(value Planable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *CreatePlanResponseSchema) SetTypeEscaped(value *string) {
 type CreatePlanResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreatePlanResponseSchemaDataable
+	GetData() Planable
 	GetTypeEscaped() *string
-	SetData(value CreatePlanResponseSchemaDataable)
+	SetData(value Planable)
 	SetTypeEscaped(value *string)
 }

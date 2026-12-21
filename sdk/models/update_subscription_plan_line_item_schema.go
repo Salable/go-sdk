@@ -9,7 +9,7 @@ import (
 
 type UpdateSubscriptionPlanLineItemSchema struct {
 	// Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-	proration *UpdateSubscriptionPlanLineItemSchema_proration
+	proration *Proration
 	// The new quantity for this subscription plan line item. Must be within the line item's minimum and maximum allowed quantities, and cannot be less than the number of current grantees on the attached group.
 	quantity *float64
 }
@@ -31,12 +31,12 @@ func CreateUpdateSubscriptionPlanLineItemSchemaFromDiscriminatorValue(parseNode 
 func (m *UpdateSubscriptionPlanLineItemSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["proration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseUpdateSubscriptionPlanLineItemSchema_proration)
+		val, err := n.GetEnumValue(ParseProration)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProration(val.(*UpdateSubscriptionPlanLineItemSchema_proration))
+			m.SetProration(val.(*Proration))
 		}
 		return nil
 	}
@@ -54,8 +54,8 @@ func (m *UpdateSubscriptionPlanLineItemSchema) GetFieldDeserializers() map[strin
 }
 
 // GetProration gets the proration property value. Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-// returns a *UpdateSubscriptionPlanLineItemSchema_proration when successful
-func (m *UpdateSubscriptionPlanLineItemSchema) GetProration() *UpdateSubscriptionPlanLineItemSchema_proration {
+// returns a *Proration when successful
+func (m *UpdateSubscriptionPlanLineItemSchema) GetProration() *Proration {
 	return m.proration
 }
 
@@ -84,7 +84,7 @@ func (m *UpdateSubscriptionPlanLineItemSchema) Serialize(writer i878a80d2330e89d
 }
 
 // SetProration sets the proration property value. Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-func (m *UpdateSubscriptionPlanLineItemSchema) SetProration(value *UpdateSubscriptionPlanLineItemSchema_proration) {
+func (m *UpdateSubscriptionPlanLineItemSchema) SetProration(value *Proration) {
 	m.proration = value
 }
 
@@ -95,8 +95,8 @@ func (m *UpdateSubscriptionPlanLineItemSchema) SetQuantity(value *float64) {
 
 type UpdateSubscriptionPlanLineItemSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetProration() *UpdateSubscriptionPlanLineItemSchema_proration
+	GetProration() *Proration
 	GetQuantity() *float64
-	SetProration(value *UpdateSubscriptionPlanLineItemSchema_proration)
+	SetProration(value *Proration)
 	SetQuantity(value *float64)
 }

@@ -8,52 +8,29 @@ import (
 )
 
 type Price struct {
-	// The active property
-	active *bool
-	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-	additionalData map[string]any
-	// The billing_scheme property
-	billing_scheme *string
-	// The created property
-	created *int32
-	// The currency property
-	currency *string
-	// The custom_unit_amount property
-	custom_unit_amount i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The archivedAt property
+	archivedAt *string
+	// The createdAt property
+	createdAt *string
 	// The id property
 	id *string
-	// The livemode property
-	livemode *bool
-	// The lookup_key property
-	lookup_key i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The metadata property
-	metadata PriceMetadataable
-	// The nickname property
-	nickname *string
-	// The object property
-	object *string
-	// The product property
-	product *string
-	// The recurring property
-	recurring Recurringable
-	// The tax_behavior property
-	tax_behavior *string
-	// The tiers_mode property
-	tiers_mode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The transform_quantity property
-	transform_quantity i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The type property
-	typeEscaped *string
-	// The unit_amount property
-	unit_amount *int32
-	// The unit_amount_decimal property
-	unit_amount_decimal *string
+	// The interval property
+	interval i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// The intervalCount property
+	intervalCount *int32
+	// The lineItemId property
+	lineItemId *string
+	// The organisation property
+	organisation *string
+	// The stripePriceId property
+	stripePriceId *string
+	// The updatedAt property
+	updatedAt *string
 }
 
 // NewPrice instantiates a new Price and sets the default values.
 func NewPrice() *Price {
 	m := &Price{}
-	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
@@ -63,93 +40,39 @@ func CreatePriceFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487e
 	return NewPrice(), nil
 }
 
-// GetActive gets the active property value. The active property
-// returns a *bool when successful
-func (m *Price) GetActive() *bool {
-	return m.active
-}
-
-// GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-// returns a map[string]any when successful
-func (m *Price) GetAdditionalData() map[string]any {
-	return m.additionalData
-}
-
-// GetBillingScheme gets the billing_scheme property value. The billing_scheme property
+// GetArchivedAt gets the archivedAt property value. The archivedAt property
 // returns a *string when successful
-func (m *Price) GetBillingScheme() *string {
-	return m.billing_scheme
+func (m *Price) GetArchivedAt() *string {
+	return m.archivedAt
 }
 
-// GetCreated gets the created property value. The created property
-// returns a *int32 when successful
-func (m *Price) GetCreated() *int32 {
-	return m.created
-}
-
-// GetCurrency gets the currency property value. The currency property
+// GetCreatedAt gets the createdAt property value. The createdAt property
 // returns a *string when successful
-func (m *Price) GetCurrency() *string {
-	return m.currency
-}
-
-// GetCustomUnitAmount gets the custom_unit_amount property value. The custom_unit_amount property
-// returns a UntypedNodeable when successful
-func (m *Price) GetCustomUnitAmount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.custom_unit_amount
+func (m *Price) GetCreatedAt() *string {
+	return m.createdAt
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *Price) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-	res["active"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetActive(val)
-		}
-		return nil
-	}
-	res["billing_scheme"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["archivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetBillingScheme(val)
+			m.SetArchivedAt(val)
 		}
 		return nil
 	}
-	res["created"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetInt32Value()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetCreated(val)
-		}
-		return nil
-	}
-	res["currency"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["createdAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCurrency(val)
-		}
-		return nil
-	}
-	res["custom_unit_amount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetCustomUnitAmount(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCreatedAt(val)
 		}
 		return nil
 	}
@@ -163,133 +86,63 @@ func (m *Price) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		}
 		return nil
 	}
-	res["livemode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetLivemode(val)
-		}
-		return nil
-	}
-	res["lookup_key"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetLookupKey(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetInterval(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
 		}
 		return nil
 	}
-	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePriceMetadataFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMetadata(val.(PriceMetadataable))
-		}
-		return nil
-	}
-	res["nickname"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetNickname(val)
-		}
-		return nil
-	}
-	res["object"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetObject(val)
-		}
-		return nil
-	}
-	res["product"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetProduct(val)
-		}
-		return nil
-	}
-	res["recurring"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateRecurringFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetRecurring(val.(Recurringable))
-		}
-		return nil
-	}
-	res["tax_behavior"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTaxBehavior(val)
-		}
-		return nil
-	}
-	res["tiers_mode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTiersMode(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["transform_quantity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTransformQuantity(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTypeEscaped(val)
-		}
-		return nil
-	}
-	res["unit_amount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["intervalCount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetUnitAmount(val)
+			m.SetIntervalCount(val)
 		}
 		return nil
 	}
-	res["unit_amount_decimal"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["lineItemId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetUnitAmountDecimal(val)
+			m.SetLineItemId(val)
+		}
+		return nil
+	}
+	res["organisation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOrganisation(val)
+		}
+		return nil
+	}
+	res["stripePriceId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStripePriceId(val)
+		}
+		return nil
+	}
+	res["updatedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUpdatedAt(val)
 		}
 		return nil
 	}
@@ -302,112 +155,52 @@ func (m *Price) GetId() *string {
 	return m.id
 }
 
-// GetLivemode gets the livemode property value. The livemode property
-// returns a *bool when successful
-func (m *Price) GetLivemode() *bool {
-	return m.livemode
-}
-
-// GetLookupKey gets the lookup_key property value. The lookup_key property
+// GetInterval gets the interval property value. The interval property
 // returns a UntypedNodeable when successful
-func (m *Price) GetLookupKey() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.lookup_key
+func (m *Price) GetInterval() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.interval
 }
 
-// GetMetadata gets the metadata property value. The metadata property
-// returns a PriceMetadataable when successful
-func (m *Price) GetMetadata() PriceMetadataable {
-	return m.metadata
-}
-
-// GetNickname gets the nickname property value. The nickname property
-// returns a *string when successful
-func (m *Price) GetNickname() *string {
-	return m.nickname
-}
-
-// GetObject gets the object property value. The object property
-// returns a *string when successful
-func (m *Price) GetObject() *string {
-	return m.object
-}
-
-// GetProduct gets the product property value. The product property
-// returns a *string when successful
-func (m *Price) GetProduct() *string {
-	return m.product
-}
-
-// GetRecurring gets the recurring property value. The recurring property
-// returns a Recurringable when successful
-func (m *Price) GetRecurring() Recurringable {
-	return m.recurring
-}
-
-// GetTaxBehavior gets the tax_behavior property value. The tax_behavior property
-// returns a *string when successful
-func (m *Price) GetTaxBehavior() *string {
-	return m.tax_behavior
-}
-
-// GetTiersMode gets the tiers_mode property value. The tiers_mode property
-// returns a UntypedNodeable when successful
-func (m *Price) GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.tiers_mode
-}
-
-// GetTransformQuantity gets the transform_quantity property value. The transform_quantity property
-// returns a UntypedNodeable when successful
-func (m *Price) GetTransformQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.transform_quantity
-}
-
-// GetTypeEscaped gets the type property value. The type property
-// returns a *string when successful
-func (m *Price) GetTypeEscaped() *string {
-	return m.typeEscaped
-}
-
-// GetUnitAmount gets the unit_amount property value. The unit_amount property
+// GetIntervalCount gets the intervalCount property value. The intervalCount property
 // returns a *int32 when successful
-func (m *Price) GetUnitAmount() *int32 {
-	return m.unit_amount
+func (m *Price) GetIntervalCount() *int32 {
+	return m.intervalCount
 }
 
-// GetUnitAmountDecimal gets the unit_amount_decimal property value. The unit_amount_decimal property
+// GetLineItemId gets the lineItemId property value. The lineItemId property
 // returns a *string when successful
-func (m *Price) GetUnitAmountDecimal() *string {
-	return m.unit_amount_decimal
+func (m *Price) GetLineItemId() *string {
+	return m.lineItemId
+}
+
+// GetOrganisation gets the organisation property value. The organisation property
+// returns a *string when successful
+func (m *Price) GetOrganisation() *string {
+	return m.organisation
+}
+
+// GetStripePriceId gets the stripePriceId property value. The stripePriceId property
+// returns a *string when successful
+func (m *Price) GetStripePriceId() *string {
+	return m.stripePriceId
+}
+
+// GetUpdatedAt gets the updatedAt property value. The updatedAt property
+// returns a *string when successful
+func (m *Price) GetUpdatedAt() *string {
+	return m.updatedAt
 }
 
 // Serialize serializes information the current object
 func (m *Price) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteBoolValue("active", m.GetActive())
+		err := writer.WriteStringValue("archivedAt", m.GetArchivedAt())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("billing_scheme", m.GetBillingScheme())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteInt32Value("created", m.GetCreated())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("currency", m.GetCurrency())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("custom_unit_amount", m.GetCustomUnitAmount())
+		err := writer.WriteStringValue("createdAt", m.GetCreatedAt())
 		if err != nil {
 			return err
 		}
@@ -419,85 +212,37 @@ func (m *Price) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 		}
 	}
 	{
-		err := writer.WriteBoolValue("livemode", m.GetLivemode())
+		err := writer.WriteObjectValue("interval", m.GetInterval())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("lookup_key", m.GetLookupKey())
+		err := writer.WriteInt32Value("intervalCount", m.GetIntervalCount())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("metadata", m.GetMetadata())
+		err := writer.WriteStringValue("lineItemId", m.GetLineItemId())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("nickname", m.GetNickname())
+		err := writer.WriteStringValue("organisation", m.GetOrganisation())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("object", m.GetObject())
+		err := writer.WriteStringValue("stripePriceId", m.GetStripePriceId())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("product", m.GetProduct())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("recurring", m.GetRecurring())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("tax_behavior", m.GetTaxBehavior())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("tiers_mode", m.GetTiersMode())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("transform_quantity", m.GetTransformQuantity())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("type", m.GetTypeEscaped())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteInt32Value("unit_amount", m.GetUnitAmount())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("unit_amount_decimal", m.GetUnitAmountDecimal())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		err := writer.WriteStringValue("updatedAt", m.GetUpdatedAt())
 		if err != nil {
 			return err
 		}
@@ -505,34 +250,14 @@ func (m *Price) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 	return nil
 }
 
-// SetActive sets the active property value. The active property
-func (m *Price) SetActive(value *bool) {
-	m.active = value
+// SetArchivedAt sets the archivedAt property value. The archivedAt property
+func (m *Price) SetArchivedAt(value *string) {
+	m.archivedAt = value
 }
 
-// SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *Price) SetAdditionalData(value map[string]any) {
-	m.additionalData = value
-}
-
-// SetBillingScheme sets the billing_scheme property value. The billing_scheme property
-func (m *Price) SetBillingScheme(value *string) {
-	m.billing_scheme = value
-}
-
-// SetCreated sets the created property value. The created property
-func (m *Price) SetCreated(value *int32) {
-	m.created = value
-}
-
-// SetCurrency sets the currency property value. The currency property
-func (m *Price) SetCurrency(value *string) {
-	m.currency = value
-}
-
-// SetCustomUnitAmount sets the custom_unit_amount property value. The custom_unit_amount property
-func (m *Price) SetCustomUnitAmount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.custom_unit_amount = value
+// SetCreatedAt sets the createdAt property value. The createdAt property
+func (m *Price) SetCreatedAt(value *string) {
+	m.createdAt = value
 }
 
 // SetId sets the id property value. The id property
@@ -540,110 +265,54 @@ func (m *Price) SetId(value *string) {
 	m.id = value
 }
 
-// SetLivemode sets the livemode property value. The livemode property
-func (m *Price) SetLivemode(value *bool) {
-	m.livemode = value
+// SetInterval sets the interval property value. The interval property
+func (m *Price) SetInterval(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.interval = value
 }
 
-// SetLookupKey sets the lookup_key property value. The lookup_key property
-func (m *Price) SetLookupKey(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.lookup_key = value
+// SetIntervalCount sets the intervalCount property value. The intervalCount property
+func (m *Price) SetIntervalCount(value *int32) {
+	m.intervalCount = value
 }
 
-// SetMetadata sets the metadata property value. The metadata property
-func (m *Price) SetMetadata(value PriceMetadataable) {
-	m.metadata = value
+// SetLineItemId sets the lineItemId property value. The lineItemId property
+func (m *Price) SetLineItemId(value *string) {
+	m.lineItemId = value
 }
 
-// SetNickname sets the nickname property value. The nickname property
-func (m *Price) SetNickname(value *string) {
-	m.nickname = value
+// SetOrganisation sets the organisation property value. The organisation property
+func (m *Price) SetOrganisation(value *string) {
+	m.organisation = value
 }
 
-// SetObject sets the object property value. The object property
-func (m *Price) SetObject(value *string) {
-	m.object = value
+// SetStripePriceId sets the stripePriceId property value. The stripePriceId property
+func (m *Price) SetStripePriceId(value *string) {
+	m.stripePriceId = value
 }
 
-// SetProduct sets the product property value. The product property
-func (m *Price) SetProduct(value *string) {
-	m.product = value
-}
-
-// SetRecurring sets the recurring property value. The recurring property
-func (m *Price) SetRecurring(value Recurringable) {
-	m.recurring = value
-}
-
-// SetTaxBehavior sets the tax_behavior property value. The tax_behavior property
-func (m *Price) SetTaxBehavior(value *string) {
-	m.tax_behavior = value
-}
-
-// SetTiersMode sets the tiers_mode property value. The tiers_mode property
-func (m *Price) SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.tiers_mode = value
-}
-
-// SetTransformQuantity sets the transform_quantity property value. The transform_quantity property
-func (m *Price) SetTransformQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.transform_quantity = value
-}
-
-// SetTypeEscaped sets the type property value. The type property
-func (m *Price) SetTypeEscaped(value *string) {
-	m.typeEscaped = value
-}
-
-// SetUnitAmount sets the unit_amount property value. The unit_amount property
-func (m *Price) SetUnitAmount(value *int32) {
-	m.unit_amount = value
-}
-
-// SetUnitAmountDecimal sets the unit_amount_decimal property value. The unit_amount_decimal property
-func (m *Price) SetUnitAmountDecimal(value *string) {
-	m.unit_amount_decimal = value
+// SetUpdatedAt sets the updatedAt property value. The updatedAt property
+func (m *Price) SetUpdatedAt(value *string) {
+	m.updatedAt = value
 }
 
 type Priceable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetActive() *bool
-	GetBillingScheme() *string
-	GetCreated() *int32
-	GetCurrency() *string
-	GetCustomUnitAmount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetArchivedAt() *string
+	GetCreatedAt() *string
 	GetId() *string
-	GetLivemode() *bool
-	GetLookupKey() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetMetadata() PriceMetadataable
-	GetNickname() *string
-	GetObject() *string
-	GetProduct() *string
-	GetRecurring() Recurringable
-	GetTaxBehavior() *string
-	GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTransformQuantity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTypeEscaped() *string
-	GetUnitAmount() *int32
-	GetUnitAmountDecimal() *string
-	SetActive(value *bool)
-	SetBillingScheme(value *string)
-	SetCreated(value *int32)
-	SetCurrency(value *string)
-	SetCustomUnitAmount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	GetInterval() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetIntervalCount() *int32
+	GetLineItemId() *string
+	GetOrganisation() *string
+	GetStripePriceId() *string
+	GetUpdatedAt() *string
+	SetArchivedAt(value *string)
+	SetCreatedAt(value *string)
 	SetId(value *string)
-	SetLivemode(value *bool)
-	SetLookupKey(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetMetadata(value PriceMetadataable)
-	SetNickname(value *string)
-	SetObject(value *string)
-	SetProduct(value *string)
-	SetRecurring(value Recurringable)
-	SetTaxBehavior(value *string)
-	SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTransformQuantity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTypeEscaped(value *string)
-	SetUnitAmount(value *int32)
-	SetUnitAmountDecimal(value *string)
+	SetInterval(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetIntervalCount(value *int32)
+	SetLineItemId(value *string)
+	SetOrganisation(value *string)
+	SetStripePriceId(value *string)
+	SetUpdatedAt(value *string)
 }

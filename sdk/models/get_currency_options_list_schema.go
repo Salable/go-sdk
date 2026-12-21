@@ -9,7 +9,7 @@ import (
 
 type GetCurrencyOptionsListSchema struct {
 	// The data property
-	data []GetCurrencyOptionsListSchemaDataable
+	data []CurrencyOptionListItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetCurrencyOptionsListSchemaFromDiscriminatorValue(parseNode i878a80d
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetCurrencyOptionsListSchemaDataable when successful
-func (m *GetCurrencyOptionsListSchema) GetData() []GetCurrencyOptionsListSchemaDataable {
+// returns a []CurrencyOptionListItemable when successful
+func (m *GetCurrencyOptionsListSchema) GetData() []CurrencyOptionListItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetCurrencyOptionsListSchema) GetData() []GetCurrencyOptionsListSchemaD
 func (m *GetCurrencyOptionsListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetCurrencyOptionsListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateCurrencyOptionListItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetCurrencyOptionsListSchemaDataable, len(val))
+			res := make([]CurrencyOptionListItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetCurrencyOptionsListSchemaDataable)
+					res[i] = v.(CurrencyOptionListItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetCurrencyOptionsListSchema) Serialize(writer i878a80d2330e89d26896388
 }
 
 // SetData sets the data property value. The data property
-func (m *GetCurrencyOptionsListSchema) SetData(value []GetCurrencyOptionsListSchemaDataable) {
+func (m *GetCurrencyOptionsListSchema) SetData(value []CurrencyOptionListItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetCurrencyOptionsListSchema) SetTypeEscaped(value *string) {
 
 type GetCurrencyOptionsListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetCurrencyOptionsListSchemaDataable
+	GetData() []CurrencyOptionListItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetCurrencyOptionsListSchemaDataable)
+	SetData(value []CurrencyOptionListItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

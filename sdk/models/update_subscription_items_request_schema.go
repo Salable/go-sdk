@@ -11,17 +11,17 @@ type UpdateSubscriptionItemsRequestSchema struct {
 	// The list of plan changes to apply to the subscription. Maximum of 100 items per request.
 	items []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable
 	// Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-	proration *UpdateSubscriptionItemsRequestSchema_proration
+	proration *Proration
 }
 
-// UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items composed type wrapper for classes UpdateSubscriptionItemsRequestSchemaAddable, UpdateSubscriptionItemsRequestSchemaRemoveable, UpdateSubscriptionItemsRequestSchemaReplaceable
+// UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items composed type wrapper for classes SubscriptionItemAddable, SubscriptionItemRemoveable, SubscriptionItemReplaceable
 type UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items struct {
-	// Composed type representation for type UpdateSubscriptionItemsRequestSchemaAddable
-	updateSubscriptionItemsRequestSchemaAdd UpdateSubscriptionItemsRequestSchemaAddable
-	// Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemoveable
-	updateSubscriptionItemsRequestSchemaRemove UpdateSubscriptionItemsRequestSchemaRemoveable
-	// Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplaceable
-	updateSubscriptionItemsRequestSchemaReplace UpdateSubscriptionItemsRequestSchemaReplaceable
+	// Composed type representation for type SubscriptionItemAddable
+	subscriptionItemAdd SubscriptionItemAddable
+	// Composed type representation for type SubscriptionItemRemoveable
+	subscriptionItemRemove SubscriptionItemRemoveable
+	// Composed type representation for type SubscriptionItemReplaceable
+	subscriptionItemReplace SubscriptionItemReplaceable
 }
 
 // NewUpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items instantiates a new UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items and sets the default values.
@@ -35,26 +35,26 @@ func NewUpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchem
 func CreateUpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	result := NewUpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items()
 	if parseNode != nil {
-		if val, err := parseNode.GetObjectValue(CreateUpdateSubscriptionItemsRequestSchemaAddFromDiscriminatorValue); val != nil {
+		if val, err := parseNode.GetObjectValue(CreateSubscriptionItemAddFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateSubscriptionItemsRequestSchemaAddable); ok {
-				result.SetUpdateSubscriptionItemsRequestSchemaAdd(cast)
+			if cast, ok := val.(SubscriptionItemAddable); ok {
+				result.SetSubscriptionItemAdd(cast)
 			}
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateSubscriptionItemsRequestSchemaRemoveFromDiscriminatorValue); val != nil {
+		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionItemRemoveFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateSubscriptionItemsRequestSchemaRemoveable); ok {
-				result.SetUpdateSubscriptionItemsRequestSchemaRemove(cast)
+			if cast, ok := val.(SubscriptionItemRemoveable); ok {
+				result.SetSubscriptionItemRemove(cast)
 			}
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateSubscriptionItemsRequestSchemaReplaceFromDiscriminatorValue); val != nil {
+		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionItemReplaceFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateSubscriptionItemsRequestSchemaReplaceable); ok {
-				result.SetUpdateSubscriptionItemsRequestSchemaReplace(cast)
+			if cast, ok := val.(SubscriptionItemReplaceable); ok {
+				result.SetSubscriptionItemReplace(cast)
 			}
 		}
 	}
@@ -73,38 +73,38 @@ func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSche
 	return true
 }
 
-// GetUpdateSubscriptionItemsRequestSchemaAdd gets the UpdateSubscriptionItemsRequestSchemaAdd property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaAddable
-// returns a UpdateSubscriptionItemsRequestSchemaAddable when successful
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetUpdateSubscriptionItemsRequestSchemaAdd() UpdateSubscriptionItemsRequestSchemaAddable {
-	return m.updateSubscriptionItemsRequestSchemaAdd
+// GetSubscriptionItemAdd gets the SubscriptionItemAdd property value. Composed type representation for type SubscriptionItemAddable
+// returns a SubscriptionItemAddable when successful
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetSubscriptionItemAdd() SubscriptionItemAddable {
+	return m.subscriptionItemAdd
 }
 
-// GetUpdateSubscriptionItemsRequestSchemaRemove gets the UpdateSubscriptionItemsRequestSchemaRemove property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemoveable
-// returns a UpdateSubscriptionItemsRequestSchemaRemoveable when successful
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetUpdateSubscriptionItemsRequestSchemaRemove() UpdateSubscriptionItemsRequestSchemaRemoveable {
-	return m.updateSubscriptionItemsRequestSchemaRemove
+// GetSubscriptionItemRemove gets the SubscriptionItemRemove property value. Composed type representation for type SubscriptionItemRemoveable
+// returns a SubscriptionItemRemoveable when successful
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetSubscriptionItemRemove() SubscriptionItemRemoveable {
+	return m.subscriptionItemRemove
 }
 
-// GetUpdateSubscriptionItemsRequestSchemaReplace gets the UpdateSubscriptionItemsRequestSchemaReplace property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplaceable
-// returns a UpdateSubscriptionItemsRequestSchemaReplaceable when successful
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetUpdateSubscriptionItemsRequestSchemaReplace() UpdateSubscriptionItemsRequestSchemaReplaceable {
-	return m.updateSubscriptionItemsRequestSchemaReplace
+// GetSubscriptionItemReplace gets the SubscriptionItemReplace property value. Composed type representation for type SubscriptionItemReplaceable
+// returns a SubscriptionItemReplaceable when successful
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) GetSubscriptionItemReplace() SubscriptionItemReplaceable {
+	return m.subscriptionItemReplace
 }
 
 // Serialize serializes information the current object
 func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetUpdateSubscriptionItemsRequestSchemaAdd() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateSubscriptionItemsRequestSchemaAdd())
+	if m.GetSubscriptionItemAdd() != nil {
+		err := writer.WriteObjectValue("", m.GetSubscriptionItemAdd())
 		if err != nil {
 			return err
 		}
-	} else if m.GetUpdateSubscriptionItemsRequestSchemaRemove() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateSubscriptionItemsRequestSchemaRemove())
+	} else if m.GetSubscriptionItemRemove() != nil {
+		err := writer.WriteObjectValue("", m.GetSubscriptionItemRemove())
 		if err != nil {
 			return err
 		}
-	} else if m.GetUpdateSubscriptionItemsRequestSchemaReplace() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateSubscriptionItemsRequestSchemaReplace())
+	} else if m.GetSubscriptionItemReplace() != nil {
+		err := writer.WriteObjectValue("", m.GetSubscriptionItemReplace())
 		if err != nil {
 			return err
 		}
@@ -112,29 +112,29 @@ func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSche
 	return nil
 }
 
-// SetUpdateSubscriptionItemsRequestSchemaAdd sets the UpdateSubscriptionItemsRequestSchemaAdd property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaAddable
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetUpdateSubscriptionItemsRequestSchemaAdd(value UpdateSubscriptionItemsRequestSchemaAddable) {
-	m.updateSubscriptionItemsRequestSchemaAdd = value
+// SetSubscriptionItemAdd sets the SubscriptionItemAdd property value. Composed type representation for type SubscriptionItemAddable
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetSubscriptionItemAdd(value SubscriptionItemAddable) {
+	m.subscriptionItemAdd = value
 }
 
-// SetUpdateSubscriptionItemsRequestSchemaRemove sets the UpdateSubscriptionItemsRequestSchemaRemove property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemoveable
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetUpdateSubscriptionItemsRequestSchemaRemove(value UpdateSubscriptionItemsRequestSchemaRemoveable) {
-	m.updateSubscriptionItemsRequestSchemaRemove = value
+// SetSubscriptionItemRemove sets the SubscriptionItemRemove property value. Composed type representation for type SubscriptionItemRemoveable
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetSubscriptionItemRemove(value SubscriptionItemRemoveable) {
+	m.subscriptionItemRemove = value
 }
 
-// SetUpdateSubscriptionItemsRequestSchemaReplace sets the UpdateSubscriptionItemsRequestSchemaReplace property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplaceable
-func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetUpdateSubscriptionItemsRequestSchemaReplace(value UpdateSubscriptionItemsRequestSchemaReplaceable) {
-	m.updateSubscriptionItemsRequestSchemaReplace = value
+// SetSubscriptionItemReplace sets the SubscriptionItemReplace property value. Composed type representation for type SubscriptionItemReplaceable
+func (m *UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_items) SetSubscriptionItemReplace(value SubscriptionItemReplaceable) {
+	m.subscriptionItemReplace = value
 }
 
 type UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetUpdateSubscriptionItemsRequestSchemaAdd() UpdateSubscriptionItemsRequestSchemaAddable
-	GetUpdateSubscriptionItemsRequestSchemaRemove() UpdateSubscriptionItemsRequestSchemaRemoveable
-	GetUpdateSubscriptionItemsRequestSchemaReplace() UpdateSubscriptionItemsRequestSchemaReplaceable
-	SetUpdateSubscriptionItemsRequestSchemaAdd(value UpdateSubscriptionItemsRequestSchemaAddable)
-	SetUpdateSubscriptionItemsRequestSchemaRemove(value UpdateSubscriptionItemsRequestSchemaRemoveable)
-	SetUpdateSubscriptionItemsRequestSchemaReplace(value UpdateSubscriptionItemsRequestSchemaReplaceable)
+	GetSubscriptionItemAdd() SubscriptionItemAddable
+	GetSubscriptionItemRemove() SubscriptionItemRemoveable
+	GetSubscriptionItemReplace() SubscriptionItemReplaceable
+	SetSubscriptionItemAdd(value SubscriptionItemAddable)
+	SetSubscriptionItemRemove(value SubscriptionItemRemoveable)
+	SetSubscriptionItemReplace(value SubscriptionItemReplaceable)
 }
 
 // NewUpdateSubscriptionItemsRequestSchema instantiates a new UpdateSubscriptionItemsRequestSchema and sets the default values.
@@ -170,12 +170,12 @@ func (m *UpdateSubscriptionItemsRequestSchema) GetFieldDeserializers() map[strin
 		return nil
 	}
 	res["proration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseUpdateSubscriptionItemsRequestSchema_proration)
+		val, err := n.GetEnumValue(ParseProration)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProration(val.(*UpdateSubscriptionItemsRequestSchema_proration))
+			m.SetProration(val.(*Proration))
 		}
 		return nil
 	}
@@ -189,8 +189,8 @@ func (m *UpdateSubscriptionItemsRequestSchema) GetItems() []UpdateSubscriptionIt
 }
 
 // GetProration gets the proration property value. Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-// returns a *UpdateSubscriptionItemsRequestSchema_proration when successful
-func (m *UpdateSubscriptionItemsRequestSchema) GetProration() *UpdateSubscriptionItemsRequestSchema_proration {
+// returns a *Proration when successful
+func (m *UpdateSubscriptionItemsRequestSchema) GetProration() *Proration {
 	return m.proration
 }
 
@@ -224,14 +224,14 @@ func (m *UpdateSubscriptionItemsRequestSchema) SetItems(value []UpdateSubscripti
 }
 
 // SetProration sets the proration property value. Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-func (m *UpdateSubscriptionItemsRequestSchema) SetProration(value *UpdateSubscriptionItemsRequestSchema_proration) {
+func (m *UpdateSubscriptionItemsRequestSchema) SetProration(value *Proration) {
 	m.proration = value
 }
 
 type UpdateSubscriptionItemsRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetItems() []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable
-	GetProration() *UpdateSubscriptionItemsRequestSchema_proration
+	GetProration() *Proration
 	SetItems(value []UpdateSubscriptionItemsRequestSchema_UpdateSubscriptionItemsRequestSchema_itemsable)
-	SetProration(value *UpdateSubscriptionItemsRequestSchema_proration)
+	SetProration(value *Proration)
 }

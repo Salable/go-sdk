@@ -9,7 +9,7 @@ import (
 
 type GetCurrencyOptionDetailSchema struct {
 	// The data property
-	data GetCurrencyOptionDetailSchemaDataable
+	data CurrencyOptionExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetCurrencyOptionDetailSchemaFromDiscriminatorValue(parseNode i878a80
 }
 
 // GetData gets the data property value. The data property
-// returns a GetCurrencyOptionDetailSchemaDataable when successful
-func (m *GetCurrencyOptionDetailSchema) GetData() GetCurrencyOptionDetailSchemaDataable {
+// returns a CurrencyOptionExpandedable when successful
+func (m *GetCurrencyOptionDetailSchema) GetData() CurrencyOptionExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetCurrencyOptionDetailSchema) GetData() GetCurrencyOptionDetailSchemaD
 func (m *GetCurrencyOptionDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetCurrencyOptionDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCurrencyOptionExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetCurrencyOptionDetailSchemaDataable))
+			m.SetData(val.(CurrencyOptionExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetCurrencyOptionDetailSchema) Serialize(writer i878a80d2330e89d2689638
 }
 
 // SetData sets the data property value. The data property
-func (m *GetCurrencyOptionDetailSchema) SetData(value GetCurrencyOptionDetailSchemaDataable) {
+func (m *GetCurrencyOptionDetailSchema) SetData(value CurrencyOptionExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetCurrencyOptionDetailSchema) SetTypeEscaped(value *string) {
 
 type GetCurrencyOptionDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetCurrencyOptionDetailSchemaDataable
+	GetData() CurrencyOptionExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetCurrencyOptionDetailSchemaDataable)
+	SetData(value CurrencyOptionExpandedable)
 	SetTypeEscaped(value *string)
 }

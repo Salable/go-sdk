@@ -9,7 +9,7 @@ import (
 
 type GetAIConversationDetailSchema struct {
 	// The data property
-	data GetAIConversationDetailSchemaDataable
+	data AiConversationExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetAIConversationDetailSchemaFromDiscriminatorValue(parseNode i878a80
 }
 
 // GetData gets the data property value. The data property
-// returns a GetAIConversationDetailSchemaDataable when successful
-func (m *GetAIConversationDetailSchema) GetData() GetAIConversationDetailSchemaDataable {
+// returns a AiConversationExpandedable when successful
+func (m *GetAIConversationDetailSchema) GetData() AiConversationExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetAIConversationDetailSchema) GetData() GetAIConversationDetailSchemaD
 func (m *GetAIConversationDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetAIConversationDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateAiConversationExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetAIConversationDetailSchemaDataable))
+			m.SetData(val.(AiConversationExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetAIConversationDetailSchema) Serialize(writer i878a80d2330e89d2689638
 }
 
 // SetData sets the data property value. The data property
-func (m *GetAIConversationDetailSchema) SetData(value GetAIConversationDetailSchemaDataable) {
+func (m *GetAIConversationDetailSchema) SetData(value AiConversationExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetAIConversationDetailSchema) SetTypeEscaped(value *string) {
 
 type GetAIConversationDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetAIConversationDetailSchemaDataable
+	GetData() AiConversationExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetAIConversationDetailSchemaDataable)
+	SetData(value AiConversationExpandedable)
 	SetTypeEscaped(value *string)
 }

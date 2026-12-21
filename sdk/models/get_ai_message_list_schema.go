@@ -9,7 +9,7 @@ import (
 
 type GetAiMessageListSchema struct {
 	// The data property
-	data []GetAiMessageListSchemaDataable
+	data []AiMessageable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetAiMessageListSchemaFromDiscriminatorValue(parseNode i878a80d2330e8
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetAiMessageListSchemaDataable when successful
-func (m *GetAiMessageListSchema) GetData() []GetAiMessageListSchemaDataable {
+// returns a []AiMessageable when successful
+func (m *GetAiMessageListSchema) GetData() []AiMessageable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetAiMessageListSchema) GetData() []GetAiMessageListSchemaDataable {
 func (m *GetAiMessageListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetAiMessageListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateAiMessageFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetAiMessageListSchemaDataable, len(val))
+			res := make([]AiMessageable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetAiMessageListSchemaDataable)
+					res[i] = v.(AiMessageable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetAiMessageListSchema) Serialize(writer i878a80d2330e89d26896388a3f487
 }
 
 // SetData sets the data property value. The data property
-func (m *GetAiMessageListSchema) SetData(value []GetAiMessageListSchemaDataable) {
+func (m *GetAiMessageListSchema) SetData(value []AiMessageable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetAiMessageListSchema) SetTypeEscaped(value *string) {
 
 type GetAiMessageListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetAiMessageListSchemaDataable
+	GetData() []AiMessageable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetAiMessageListSchemaDataable)
+	SetData(value []AiMessageable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

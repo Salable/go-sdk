@@ -9,7 +9,7 @@ import (
 
 type GetTokensListSchema struct {
 	// The data property
-	data []GetTokensListSchemaDataable
+	data []Tokenable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetTokensListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetTokensListSchemaDataable when successful
-func (m *GetTokensListSchema) GetData() []GetTokensListSchemaDataable {
+// returns a []Tokenable when successful
+func (m *GetTokensListSchema) GetData() []Tokenable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetTokensListSchema) GetData() []GetTokensListSchemaDataable {
 func (m *GetTokensListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetTokensListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateTokenFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetTokensListSchemaDataable, len(val))
+			res := make([]Tokenable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetTokensListSchemaDataable)
+					res[i] = v.(Tokenable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetTokensListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetTokensListSchema) SetData(value []GetTokensListSchemaDataable) {
+func (m *GetTokensListSchema) SetData(value []Tokenable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetTokensListSchema) SetTypeEscaped(value *string) {
 
 type GetTokensListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetTokensListSchemaDataable
+	GetData() []Tokenable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetTokensListSchemaDataable)
+	SetData(value []Tokenable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

@@ -9,7 +9,7 @@ import (
 
 type GetTierTagsListSchema struct {
 	// The data property
-	data []GetTierTagsListSchemaDataable
+	data []TierTagable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetTierTagsListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetTierTagsListSchemaDataable when successful
-func (m *GetTierTagsListSchema) GetData() []GetTierTagsListSchemaDataable {
+// returns a []TierTagable when successful
+func (m *GetTierTagsListSchema) GetData() []TierTagable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetTierTagsListSchema) GetData() []GetTierTagsListSchemaDataable {
 func (m *GetTierTagsListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetTierTagsListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateTierTagFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetTierTagsListSchemaDataable, len(val))
+			res := make([]TierTagable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetTierTagsListSchemaDataable)
+					res[i] = v.(TierTagable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetTierTagsListSchema) Serialize(writer i878a80d2330e89d26896388a3f487e
 }
 
 // SetData sets the data property value. The data property
-func (m *GetTierTagsListSchema) SetData(value []GetTierTagsListSchemaDataable) {
+func (m *GetTierTagsListSchema) SetData(value []TierTagable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetTierTagsListSchema) SetTypeEscaped(value *string) {
 
 type GetTierTagsListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetTierTagsListSchemaDataable
+	GetData() []TierTagable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetTierTagsListSchemaDataable)
+	SetData(value []TierTagable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

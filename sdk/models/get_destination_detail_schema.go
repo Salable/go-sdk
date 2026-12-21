@@ -9,7 +9,7 @@ import (
 
 type GetDestinationDetailSchema struct {
 	// The data property
-	data GetDestinationDetailSchemaDataable
+	data DestinationExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetDestinationDetailSchemaFromDiscriminatorValue(parseNode i878a80d23
 }
 
 // GetData gets the data property value. The data property
-// returns a GetDestinationDetailSchemaDataable when successful
-func (m *GetDestinationDetailSchema) GetData() GetDestinationDetailSchemaDataable {
+// returns a DestinationExpandedable when successful
+func (m *GetDestinationDetailSchema) GetData() DestinationExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetDestinationDetailSchema) GetData() GetDestinationDetailSchemaDataabl
 func (m *GetDestinationDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetDestinationDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateDestinationExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetDestinationDetailSchemaDataable))
+			m.SetData(val.(DestinationExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetDestinationDetailSchema) Serialize(writer i878a80d2330e89d26896388a3
 }
 
 // SetData sets the data property value. The data property
-func (m *GetDestinationDetailSchema) SetData(value GetDestinationDetailSchemaDataable) {
+func (m *GetDestinationDetailSchema) SetData(value DestinationExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetDestinationDetailSchema) SetTypeEscaped(value *string) {
 
 type GetDestinationDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetDestinationDetailSchemaDataable
+	GetData() DestinationExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetDestinationDetailSchemaDataable)
+	SetData(value DestinationExpandedable)
 	SetTypeEscaped(value *string)
 }

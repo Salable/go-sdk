@@ -13,7 +13,7 @@ type UpdateWebhookRequestSchema struct {
 	// When true, new events are dropped until the webhook is enabled; dropped events are not replayed.
 	disabled *bool
 	// The events property
-	events []UpdateWebhookRequestSchema_events
+	events []WebhookEvent
 	// The name property
 	name *string
 	// The url property
@@ -45,8 +45,8 @@ func (m *UpdateWebhookRequestSchema) GetDisabled() *bool {
 }
 
 // GetEvents gets the events property value. The events property
-// returns a []UpdateWebhookRequestSchema_events when successful
-func (m *UpdateWebhookRequestSchema) GetEvents() []UpdateWebhookRequestSchema_events {
+// returns a []WebhookEvent when successful
+func (m *UpdateWebhookRequestSchema) GetEvents() []WebhookEvent {
 	return m.events
 }
 
@@ -75,15 +75,15 @@ func (m *UpdateWebhookRequestSchema) GetFieldDeserializers() map[string]func(i87
 		return nil
 	}
 	res["events"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfEnumValues(ParseUpdateWebhookRequestSchema_events)
+		val, err := n.GetCollectionOfEnumValues(ParseWebhookEvent)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]UpdateWebhookRequestSchema_events, len(val))
+			res := make([]WebhookEvent, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = *(v.(*UpdateWebhookRequestSchema_events))
+					res[i] = *(v.(*WebhookEvent))
 				}
 			}
 			m.SetEvents(res)
@@ -140,7 +140,7 @@ func (m *UpdateWebhookRequestSchema) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	if m.GetEvents() != nil {
-		err := writer.WriteCollectionOfStringValues("events", SerializeUpdateWebhookRequestSchema_events(m.GetEvents()))
+		err := writer.WriteCollectionOfStringValues("events", SerializeWebhookEvent(m.GetEvents()))
 		if err != nil {
 			return err
 		}
@@ -171,7 +171,7 @@ func (m *UpdateWebhookRequestSchema) SetDisabled(value *bool) {
 }
 
 // SetEvents sets the events property value. The events property
-func (m *UpdateWebhookRequestSchema) SetEvents(value []UpdateWebhookRequestSchema_events) {
+func (m *UpdateWebhookRequestSchema) SetEvents(value []WebhookEvent) {
 	m.events = value
 }
 
@@ -189,12 +189,12 @@ type UpdateWebhookRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDescription() *string
 	GetDisabled() *bool
-	GetEvents() []UpdateWebhookRequestSchema_events
+	GetEvents() []WebhookEvent
 	GetName() *string
 	GetUrl() *string
 	SetDescription(value *string)
 	SetDisabled(value *bool)
-	SetEvents(value []UpdateWebhookRequestSchema_events)
+	SetEvents(value []WebhookEvent)
 	SetName(value *string)
 	SetUrl(value *string)
 }

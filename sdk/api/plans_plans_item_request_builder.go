@@ -18,7 +18,7 @@ type PlansPlansItemRequestBuilder struct {
 // PlansPlansItemRequestBuilderGetQueryParameters retrieve Plan
 type PlansPlansItemRequestBuilderGetQueryParameters struct {
 	Expand          []i586f0551b357aa99fe9bdb073292171144b979285f9f65701fb26f1562aa9b5a.GetExpandQueryParameterType "uriparametername:\"expand\""
-	IncludeArchived *bool                                                                                           "uriparametername:\"includeArchived\""
+	IncludeArchived *ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BooleanString                "uriparametername:\"includeArchived\""
 }
 
 // Archive the archive property

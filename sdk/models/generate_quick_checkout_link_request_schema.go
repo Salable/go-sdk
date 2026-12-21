@@ -15,129 +15,35 @@ type GenerateQuickCheckoutLinkRequestSchema struct {
 	// The URL to redirect the customer to if they cancel the checkout. If not provided, falls back to the product default setting, then the Salable-hosted cancel page.
 	cancelUrl *string
 	// Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-	cardPrefillPreference *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference
+	cardPrefillPreference *CardPrefillPreference
 	// Whether to collect the customer billing address during checkout. Defaults to product setting if not specified.
 	collectBillingAddress *bool
 	// Whether to collect the customer shipping address during checkout. Defaults to product setting if not specified.
 	collectShippingAddress *bool
 	// The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-	currency *GenerateQuickCheckoutLinkRequestSchema_currency
+	currency *Currency
 	// A single Stripe coupon or promotion code to apply to the checkout session.
-	discounts []Discountsable
+	discounts []QuickCheckoutDiscountable
 	// The email address of the customer. If the owner already exists in the system and does not have a Stripe email it will be used to either create or update the Stripe customer record.
 	email *string
 	// The unique identifier for the grantee who will receive access. Can be an individual grantee ID or a group ID (starting with grp_). If not provided, a new group will be created for the owner.
 	grantee *string
 	// The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-	interval GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable
+	interval *BillingInterval
 	// The number of intervals between billings. For example, intervalCount of 3 with interval of month represents billing every 3 months.
 	intervalCount *float64
 	// Optionally set config for each line item by using the line item slug as the key in the object.
-	metadata GenerateQuickCheckoutLinkRequestSchemaMe2able
+	metadata QuickCheckoutMetadataable
 	// The unique identifier for the owner who will purchase the subscription
 	owner *string
 	// Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-	paymentMethodCollection *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection
+	paymentMethodCollection *PaymentMethodCollection
 	// The unique identifier of the plan to checkout
 	planId *string
 	// The URL to redirect the customer to after successful payment. If not provided, falls back to the product default setting, then the Salable-hosted success page.
 	successUrl *string
 	// The number of days for the trial period on subscription. If not provided, falls back to the plan default trial period.
 	trialPeriodDays *float64
-}
-
-// GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval composed type wrapper for classes GenerateQuickCheckoutLinkRequestSchema_intervalMember1able, string
-type GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval struct {
-	// Composed type representation for type GenerateQuickCheckoutLinkRequestSchema_intervalMember1able
-	generateQuickCheckoutLinkRequestSchema_intervalMember1 GenerateQuickCheckoutLinkRequestSchema_intervalMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval instantiates a new GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval and sets the default values.
-func NewGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval() *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval {
-	m := &GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval{}
-	return m
-}
-
-// CreateGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateGenerateQuickCheckoutLinkRequestSchema_intervalMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(GenerateQuickCheckoutLinkRequestSchema_intervalMember1able); ok {
-				result.SetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1 gets the GenerateQuickCheckoutLinkRequestSchema_intervalMember1 property value. Composed type representation for type GenerateQuickCheckoutLinkRequestSchema_intervalMember1able
-// returns a GenerateQuickCheckoutLinkRequestSchema_intervalMember1able when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) GetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1() GenerateQuickCheckoutLinkRequestSchema_intervalMember1able {
-	return m.generateQuickCheckoutLinkRequestSchema_intervalMember1
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1 sets the GenerateQuickCheckoutLinkRequestSchema_intervalMember1 property value. Composed type representation for type GenerateQuickCheckoutLinkRequestSchema_intervalMember1able
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) SetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1(value GenerateQuickCheckoutLinkRequestSchema_intervalMember1able) {
-	m.generateQuickCheckoutLinkRequestSchema_intervalMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_interval) SetString(value *string) {
-	m.string = value
-}
-
-type GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1() GenerateQuickCheckoutLinkRequestSchema_intervalMember1able
-	GetString() *string
-	SetGenerateQuickCheckoutLinkRequestSchemaIntervalMember1(value GenerateQuickCheckoutLinkRequestSchema_intervalMember1able)
-	SetString(value *string)
 }
 
 // NewGenerateQuickCheckoutLinkRequestSchema instantiates a new GenerateQuickCheckoutLinkRequestSchema and sets the default values.
@@ -171,8 +77,8 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetCancelUrl() *string {
 }
 
 // GetCardPrefillPreference gets the cardPrefillPreference property value. Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-// returns a *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetCardPrefillPreference() *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference {
+// returns a *CardPrefillPreference when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetCardPrefillPreference() *CardPrefillPreference {
 	return m.cardPrefillPreference
 }
 
@@ -189,14 +95,14 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetCollectShippingAddress() *bo
 }
 
 // GetCurrency gets the currency property value. The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-// returns a *GenerateQuickCheckoutLinkRequestSchema_currency when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetCurrency() *GenerateQuickCheckoutLinkRequestSchema_currency {
+// returns a *Currency when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetCurrency() *Currency {
 	return m.currency
 }
 
 // GetDiscounts gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-// returns a []Discountsable when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetDiscounts() []Discountsable {
+// returns a []QuickCheckoutDiscountable when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetDiscounts() []QuickCheckoutDiscountable {
 	return m.discounts
 }
 
@@ -241,12 +147,12 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetFieldDeserializers() map[str
 		return nil
 	}
 	res["cardPrefillPreference"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseGenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference)
+		val, err := n.GetEnumValue(ParseCardPrefillPreference)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCardPrefillPreference(val.(*GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference))
+			m.SetCardPrefillPreference(val.(*CardPrefillPreference))
 		}
 		return nil
 	}
@@ -271,25 +177,25 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetFieldDeserializers() map[str
 		return nil
 	}
 	res["currency"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseGenerateQuickCheckoutLinkRequestSchema_currency)
+		val, err := n.GetEnumValue(ParseCurrency)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCurrency(val.(*GenerateQuickCheckoutLinkRequestSchema_currency))
+			m.SetCurrency(val.(*Currency))
 		}
 		return nil
 	}
 	res["discounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateDiscountsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateQuickCheckoutDiscountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]Discountsable, len(val))
+			res := make([]QuickCheckoutDiscountable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(Discountsable)
+					res[i] = v.(QuickCheckoutDiscountable)
 				}
 			}
 			m.SetDiscounts(res)
@@ -317,12 +223,12 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetFieldDeserializers() map[str
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalFromDiscriminatorValue)
+		val, err := n.GetEnumValue(ParseBillingInterval)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable))
+			m.SetInterval(val.(*BillingInterval))
 		}
 		return nil
 	}
@@ -337,12 +243,12 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetFieldDeserializers() map[str
 		return nil
 	}
 	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGenerateQuickCheckoutLinkRequestSchemaMe2FromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateQuickCheckoutMetadataFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMetadata(val.(GenerateQuickCheckoutLinkRequestSchemaMe2able))
+			m.SetMetadata(val.(QuickCheckoutMetadataable))
 		}
 		return nil
 	}
@@ -357,12 +263,12 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetFieldDeserializers() map[str
 		return nil
 	}
 	res["paymentMethodCollection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseGenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection)
+		val, err := n.GetEnumValue(ParsePaymentMethodCollection)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPaymentMethodCollection(val.(*GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection))
+			m.SetPaymentMethodCollection(val.(*PaymentMethodCollection))
 		}
 		return nil
 	}
@@ -406,8 +312,8 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetGrantee() *string {
 }
 
 // GetInterval gets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-// returns a GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetInterval() GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable {
+// returns a *BillingInterval when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetInterval() *BillingInterval {
 	return m.interval
 }
 
@@ -418,8 +324,8 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetIntervalCount() *float64 {
 }
 
 // GetMetadata gets the metadata property value. Optionally set config for each line item by using the line item slug as the key in the object.
-// returns a GenerateQuickCheckoutLinkRequestSchemaMe2able when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetMetadata() GenerateQuickCheckoutLinkRequestSchemaMe2able {
+// returns a QuickCheckoutMetadataable when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetMetadata() QuickCheckoutMetadataable {
 	return m.metadata
 }
 
@@ -430,8 +336,8 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) GetOwner() *string {
 }
 
 // GetPaymentMethodCollection gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-// returns a *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection when successful
-func (m *GenerateQuickCheckoutLinkRequestSchema) GetPaymentMethodCollection() *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection {
+// returns a *PaymentMethodCollection when successful
+func (m *GenerateQuickCheckoutLinkRequestSchema) GetPaymentMethodCollection() *PaymentMethodCollection {
 	return m.paymentMethodCollection
 }
 
@@ -523,8 +429,9 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) Serialize(writer i878a80d2330e8
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("interval", m.GetInterval())
+	if m.GetInterval() != nil {
+		cast := (*m.GetInterval()).String()
+		err := writer.WriteStringValue("interval", &cast)
 		if err != nil {
 			return err
 		}
@@ -591,7 +498,7 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) SetCancelUrl(value *string) {
 }
 
 // SetCardPrefillPreference sets the cardPrefillPreference property value. Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetCardPrefillPreference(value *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetCardPrefillPreference(value *CardPrefillPreference) {
 	m.cardPrefillPreference = value
 }
 
@@ -606,12 +513,12 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) SetCollectShippingAddress(value
 }
 
 // SetCurrency sets the currency property value. The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetCurrency(value *GenerateQuickCheckoutLinkRequestSchema_currency) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetCurrency(value *Currency) {
 	m.currency = value
 }
 
 // SetDiscounts sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetDiscounts(value []Discountsable) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetDiscounts(value []QuickCheckoutDiscountable) {
 	m.discounts = value
 }
 
@@ -626,7 +533,7 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) SetGrantee(value *string) {
 }
 
 // SetInterval sets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetInterval(value GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetInterval(value *BillingInterval) {
 	m.interval = value
 }
 
@@ -636,7 +543,7 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) SetIntervalCount(value *float64
 }
 
 // SetMetadata sets the metadata property value. Optionally set config for each line item by using the line item slug as the key in the object.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetMetadata(value GenerateQuickCheckoutLinkRequestSchemaMe2able) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetMetadata(value QuickCheckoutMetadataable) {
 	m.metadata = value
 }
 
@@ -646,7 +553,7 @@ func (m *GenerateQuickCheckoutLinkRequestSchema) SetOwner(value *string) {
 }
 
 // SetPaymentMethodCollection sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-func (m *GenerateQuickCheckoutLinkRequestSchema) SetPaymentMethodCollection(value *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection) {
+func (m *GenerateQuickCheckoutLinkRequestSchema) SetPaymentMethodCollection(value *PaymentMethodCollection) {
 	m.paymentMethodCollection = value
 }
 
@@ -670,36 +577,36 @@ type GenerateQuickCheckoutLinkRequestSchemaable interface {
 	GetAllowPromoCodes() *bool
 	GetAutomaticTax() *bool
 	GetCancelUrl() *string
-	GetCardPrefillPreference() *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference
+	GetCardPrefillPreference() *CardPrefillPreference
 	GetCollectBillingAddress() *bool
 	GetCollectShippingAddress() *bool
-	GetCurrency() *GenerateQuickCheckoutLinkRequestSchema_currency
-	GetDiscounts() []Discountsable
+	GetCurrency() *Currency
+	GetDiscounts() []QuickCheckoutDiscountable
 	GetEmail() *string
 	GetGrantee() *string
-	GetInterval() GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable
+	GetInterval() *BillingInterval
 	GetIntervalCount() *float64
-	GetMetadata() GenerateQuickCheckoutLinkRequestSchemaMe2able
+	GetMetadata() QuickCheckoutMetadataable
 	GetOwner() *string
-	GetPaymentMethodCollection() *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection
+	GetPaymentMethodCollection() *PaymentMethodCollection
 	GetPlanId() *string
 	GetSuccessUrl() *string
 	GetTrialPeriodDays() *float64
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
 	SetCancelUrl(value *string)
-	SetCardPrefillPreference(value *GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference)
+	SetCardPrefillPreference(value *CardPrefillPreference)
 	SetCollectBillingAddress(value *bool)
 	SetCollectShippingAddress(value *bool)
-	SetCurrency(value *GenerateQuickCheckoutLinkRequestSchema_currency)
-	SetDiscounts(value []Discountsable)
+	SetCurrency(value *Currency)
+	SetDiscounts(value []QuickCheckoutDiscountable)
 	SetEmail(value *string)
 	SetGrantee(value *string)
-	SetInterval(value GenerateQuickCheckoutLinkRequestSchema_GenerateQuickCheckoutLinkRequestSchema_intervalable)
+	SetInterval(value *BillingInterval)
 	SetIntervalCount(value *float64)
-	SetMetadata(value GenerateQuickCheckoutLinkRequestSchemaMe2able)
+	SetMetadata(value QuickCheckoutMetadataable)
 	SetOwner(value *string)
-	SetPaymentMethodCollection(value *GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection)
+	SetPaymentMethodCollection(value *PaymentMethodCollection)
 	SetPlanId(value *string)
 	SetSuccessUrl(value *string)
 	SetTrialPeriodDays(value *float64)

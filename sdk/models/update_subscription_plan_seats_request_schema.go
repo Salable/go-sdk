@@ -11,7 +11,7 @@ type UpdateSubscriptionPlanSeatsRequestSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-	proration *UpdateSubscriptionPlanSeatsRequestSchema_proration
+	proration *Proration
 	// The new seat quantity. Must be within the line item's minimum and maximum allowed quantities, and cannot be less than the number of current grantees on the group.
 	quantity *float64
 }
@@ -40,12 +40,12 @@ func (m *UpdateSubscriptionPlanSeatsRequestSchema) GetAdditionalData() map[strin
 func (m *UpdateSubscriptionPlanSeatsRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["proration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseUpdateSubscriptionPlanSeatsRequestSchema_proration)
+		val, err := n.GetEnumValue(ParseProration)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProration(val.(*UpdateSubscriptionPlanSeatsRequestSchema_proration))
+			m.SetProration(val.(*Proration))
 		}
 		return nil
 	}
@@ -63,8 +63,8 @@ func (m *UpdateSubscriptionPlanSeatsRequestSchema) GetFieldDeserializers() map[s
 }
 
 // GetProration gets the proration property value. Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-// returns a *UpdateSubscriptionPlanSeatsRequestSchema_proration when successful
-func (m *UpdateSubscriptionPlanSeatsRequestSchema) GetProration() *UpdateSubscriptionPlanSeatsRequestSchema_proration {
+// returns a *Proration when successful
+func (m *UpdateSubscriptionPlanSeatsRequestSchema) GetProration() *Proration {
 	return m.proration
 }
 
@@ -104,7 +104,7 @@ func (m *UpdateSubscriptionPlanSeatsRequestSchema) SetAdditionalData(value map[s
 }
 
 // SetProration sets the proration property value. Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-func (m *UpdateSubscriptionPlanSeatsRequestSchema) SetProration(value *UpdateSubscriptionPlanSeatsRequestSchema_proration) {
+func (m *UpdateSubscriptionPlanSeatsRequestSchema) SetProration(value *Proration) {
 	m.proration = value
 }
 
@@ -116,8 +116,8 @@ func (m *UpdateSubscriptionPlanSeatsRequestSchema) SetQuantity(value *float64) {
 type UpdateSubscriptionPlanSeatsRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetProration() *UpdateSubscriptionPlanSeatsRequestSchema_proration
+	GetProration() *Proration
 	GetQuantity() *float64
-	SetProration(value *UpdateSubscriptionPlanSeatsRequestSchema_proration)
+	SetProration(value *Proration)
 	SetQuantity(value *float64)
 }

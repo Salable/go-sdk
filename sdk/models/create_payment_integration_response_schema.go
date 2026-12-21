@@ -9,7 +9,7 @@ import (
 
 type CreatePaymentIntegrationResponseSchema struct {
 	// The data property
-	data CreatePaymentIntegrationResponseSchemaDataable
+	data PaymentIntegrationable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateCreatePaymentIntegrationResponseSchemaFromDiscriminatorValue(parseNod
 }
 
 // GetData gets the data property value. The data property
-// returns a CreatePaymentIntegrationResponseSchemaDataable when successful
-func (m *CreatePaymentIntegrationResponseSchema) GetData() CreatePaymentIntegrationResponseSchemaDataable {
+// returns a PaymentIntegrationable when successful
+func (m *CreatePaymentIntegrationResponseSchema) GetData() PaymentIntegrationable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *CreatePaymentIntegrationResponseSchema) GetData() CreatePaymentIntegrat
 func (m *CreatePaymentIntegrationResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreatePaymentIntegrationResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePaymentIntegrationFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreatePaymentIntegrationResponseSchemaDataable))
+			m.SetData(val.(PaymentIntegrationable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreatePaymentIntegrationResponseSchema) Serialize(writer i878a80d2330e8
 }
 
 // SetData sets the data property value. The data property
-func (m *CreatePaymentIntegrationResponseSchema) SetData(value CreatePaymentIntegrationResponseSchemaDataable) {
+func (m *CreatePaymentIntegrationResponseSchema) SetData(value PaymentIntegrationable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreatePaymentIntegrationResponseSchema) SetTypeEscaped(value *string) {
 
 type CreatePaymentIntegrationResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreatePaymentIntegrationResponseSchemaDataable
+	GetData() PaymentIntegrationable
 	GetTypeEscaped() *string
-	SetData(value CreatePaymentIntegrationResponseSchemaDataable)
+	SetData(value PaymentIntegrationable)
 	SetTypeEscaped(value *string)
 }

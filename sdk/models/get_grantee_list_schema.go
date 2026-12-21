@@ -9,7 +9,7 @@ import (
 
 type GetGranteeListSchema struct {
 	// The data property
-	data []GetGranteeListSchemaDataable
+	data []Granteeable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetGranteeListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetGranteeListSchemaDataable when successful
-func (m *GetGranteeListSchema) GetData() []GetGranteeListSchemaDataable {
+// returns a []Granteeable when successful
+func (m *GetGranteeListSchema) GetData() []Granteeable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetGranteeListSchema) GetData() []GetGranteeListSchemaDataable {
 func (m *GetGranteeListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetGranteeListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateGranteeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetGranteeListSchemaDataable, len(val))
+			res := make([]Granteeable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetGranteeListSchemaDataable)
+					res[i] = v.(Granteeable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetGranteeListSchema) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetData sets the data property value. The data property
-func (m *GetGranteeListSchema) SetData(value []GetGranteeListSchemaDataable) {
+func (m *GetGranteeListSchema) SetData(value []Granteeable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetGranteeListSchema) SetTypeEscaped(value *string) {
 
 type GetGranteeListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetGranteeListSchemaDataable
+	GetData() []Granteeable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetGranteeListSchemaDataable)
+	SetData(value []Granteeable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

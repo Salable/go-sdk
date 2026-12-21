@@ -8,8 +8,6 @@ import (
 )
 
 type LineItem struct {
-	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-	additionalData map[string]any
 	// The allowChangingQuantity property
 	allowChangingQuantity *bool
 	// The archivedAt property
@@ -48,8 +46,6 @@ type LineItem struct {
 	stripeProductId *string
 	// The tiersMode property
 	tiersMode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The token property
-	token LineItemTokenable
 	// The tokenExpiryDays property
 	tokenExpiryDays *int32
 	// The tokenId property
@@ -134,7 +130,6 @@ type LineItem_LineItem_priceTypeable interface {
 // NewLineItem instantiates a new LineItem and sets the default values.
 func NewLineItem() *LineItem {
 	m := &LineItem{}
-	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
@@ -142,12 +137,6 @@ func NewLineItem() *LineItem {
 // returns a Parsable when successful
 func CreateLineItemFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	return NewLineItem(), nil
-}
-
-// GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-// returns a map[string]any when successful
-func (m *LineItem) GetAdditionalData() map[string]any {
-	return m.additionalData
 }
 
 // GetAllowChangingQuantity gets the allowChangingQuantity property value. The allowChangingQuantity property
@@ -368,16 +357,6 @@ func (m *LineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896
 		}
 		return nil
 	}
-	res["token"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateLineItemTokenFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetToken(val.(LineItemTokenable))
-		}
-		return nil
-	}
 	res["tokenExpiryDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -529,12 +508,6 @@ func (m *LineItem) GetStripeProductId() *string {
 // returns a UntypedNodeable when successful
 func (m *LineItem) GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	return m.tiersMode
-}
-
-// GetToken gets the token property value. The token property
-// returns a LineItemTokenable when successful
-func (m *LineItem) GetToken() LineItemTokenable {
-	return m.token
 }
 
 // GetTokenExpiryDays gets the tokenExpiryDays property value. The tokenExpiryDays property
@@ -690,12 +663,6 @@ func (m *LineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 		}
 	}
 	{
-		err := writer.WriteObjectValue("token", m.GetToken())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteInt32Value("tokenExpiryDays", m.GetTokenExpiryDays())
 		if err != nil {
 			return err
@@ -731,18 +698,7 @@ func (m *LineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c01
 			return err
 		}
 	}
-	{
-		err := writer.WriteAdditionalData(m.GetAdditionalData())
-		if err != nil {
-			return err
-		}
-	}
 	return nil
-}
-
-// SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *LineItem) SetAdditionalData(value map[string]any) {
-	m.additionalData = value
 }
 
 // SetAllowChangingQuantity sets the allowChangingQuantity property value. The allowChangingQuantity property
@@ -840,11 +796,6 @@ func (m *LineItem) SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c
 	m.tiersMode = value
 }
 
-// SetToken sets the token property value. The token property
-func (m *LineItem) SetToken(value LineItemTokenable) {
-	m.token = value
-}
-
 // SetTokenExpiryDays sets the tokenExpiryDays property value. The tokenExpiryDays property
 func (m *LineItem) SetTokenExpiryDays(value *int32) {
 	m.tokenExpiryDays = value
@@ -876,7 +827,6 @@ func (m *LineItem) SetUpdatedAt(value *string) {
 }
 
 type LineItemable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowChangingQuantity() *bool
 	GetArchivedAt() *string
@@ -897,7 +847,6 @@ type LineItemable interface {
 	GetSlug() *string
 	GetStripeProductId() *string
 	GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetToken() LineItemTokenable
 	GetTokenExpiryDays() *int32
 	GetTokenId() *string
 	GetTokenQuantity() *int32
@@ -923,7 +872,6 @@ type LineItemable interface {
 	SetSlug(value *string)
 	SetStripeProductId(value *string)
 	SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetToken(value LineItemTokenable)
 	SetTokenExpiryDays(value *int32)
 	SetTokenId(value *string)
 	SetTokenQuantity(value *int32)

@@ -9,9 +9,9 @@ import (
 
 type GetPlanListSchema struct {
 	// The data property
-	data []GetPlanListSchemaDataable
+	data []PlanListItemable
 	// The filterOptions property
-	filterOptions FilterOptionsable
+	filterOptions PlanFilterOptionsable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -35,8 +35,8 @@ func CreateGetPlanListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d268
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetPlanListSchemaDataable when successful
-func (m *GetPlanListSchema) GetData() []GetPlanListSchemaDataable {
+// returns a []PlanListItemable when successful
+func (m *GetPlanListSchema) GetData() []PlanListItemable {
 	return m.data
 }
 
@@ -45,15 +45,15 @@ func (m *GetPlanListSchema) GetData() []GetPlanListSchemaDataable {
 func (m *GetPlanListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetPlanListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreatePlanListItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetPlanListSchemaDataable, len(val))
+			res := make([]PlanListItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetPlanListSchemaDataable)
+					res[i] = v.(PlanListItemable)
 				}
 			}
 			m.SetData(res)
@@ -61,12 +61,12 @@ func (m *GetPlanListSchema) GetFieldDeserializers() map[string]func(i878a80d2330
 		return nil
 	}
 	res["filterOptions"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateFilterOptionsFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePlanFilterOptionsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetFilterOptions(val.(FilterOptionsable))
+			m.SetFilterOptions(val.(PlanFilterOptionsable))
 		}
 		return nil
 	}
@@ -114,8 +114,8 @@ func (m *GetPlanListSchema) GetFieldDeserializers() map[string]func(i878a80d2330
 }
 
 // GetFilterOptions gets the filterOptions property value. The filterOptions property
-// returns a FilterOptionsable when successful
-func (m *GetPlanListSchema) GetFilterOptions() FilterOptionsable {
+// returns a PlanFilterOptionsable when successful
+func (m *GetPlanListSchema) GetFilterOptions() PlanFilterOptionsable {
 	return m.filterOptions
 }
 
@@ -191,12 +191,12 @@ func (m *GetPlanListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 }
 
 // SetData sets the data property value. The data property
-func (m *GetPlanListSchema) SetData(value []GetPlanListSchemaDataable) {
+func (m *GetPlanListSchema) SetData(value []PlanListItemable) {
 	m.data = value
 }
 
 // SetFilterOptions sets the filterOptions property value. The filterOptions property
-func (m *GetPlanListSchema) SetFilterOptions(value FilterOptionsable) {
+func (m *GetPlanListSchema) SetFilterOptions(value PlanFilterOptionsable) {
 	m.filterOptions = value
 }
 
@@ -222,14 +222,14 @@ func (m *GetPlanListSchema) SetTypeEscaped(value *string) {
 
 type GetPlanListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetPlanListSchemaDataable
-	GetFilterOptions() FilterOptionsable
+	GetData() []PlanListItemable
+	GetFilterOptions() PlanFilterOptionsable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetPlanListSchemaDataable)
-	SetFilterOptions(value FilterOptionsable)
+	SetData(value []PlanListItemable)
+	SetFilterOptions(value PlanFilterOptionsable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

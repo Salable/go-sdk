@@ -24,7 +24,7 @@ type ProductsRequestBuilderGetQueryParameters struct {
 	// Expand related resources inline. Accepts a comma-separated list. Supported values: `plans`, `settings`.
 	Expand []i31dc00c89037155db352ac6b2b63304e18e1d2404762f298f0ee6999dd394cf7.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// When set to `true`, includes archived products in the results. Defaults to `false`.
-	IncludeArchived *bool "uriparametername:\"includeArchived\""
+	IncludeArchived *ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.BooleanString "uriparametername:\"includeArchived\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
 	Limit *int32 "uriparametername:\"limit\""
 	// Filter products by name.

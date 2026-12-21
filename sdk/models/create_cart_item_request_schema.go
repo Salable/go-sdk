@@ -13,107 +13,13 @@ type CreateCartItemRequestSchema struct {
 	// The grantee to assign this cart item to. Pass any identifier like a user ID to assign to an individual grantee. If the value is not provided, the cart `owner` is used. To assign to a group, pass a group ID prefixed with `grp_`, useful for onboarding entire teams (only applicable to per-seat). The grantee will receive access to the plan's when the subscription is active.
 	grantee *string
 	// The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-	interval CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable
+	interval *BillingInterval
 	// The number of intervals between billing cycles. If the cart already has an interval count set, this value must match it.
 	intervalCount *float64
 	// Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-	metadata CreateCartItemRequestSchemaMetadata2able
+	metadata CartItemMetadataable
 	// The ID of the plan to add to the cart. Each plan can only appear once per cart.
 	planId *string
-}
-
-// CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval composed type wrapper for classes CreateCartItemRequestSchema_intervalMember1able, string
-type CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval struct {
-	// Composed type representation for type CreateCartItemRequestSchema_intervalMember1able
-	createCartItemRequestSchema_intervalMember1 CreateCartItemRequestSchema_intervalMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCreateCartItemRequestSchema_CreateCartItemRequestSchema_interval instantiates a new CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval and sets the default values.
-func NewCreateCartItemRequestSchema_CreateCartItemRequestSchema_interval() *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval {
-	m := &CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval{}
-	return m
-}
-
-// CreateCreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCreateCartItemRequestSchema_CreateCartItemRequestSchema_interval()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateCreateCartItemRequestSchema_intervalMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(CreateCartItemRequestSchema_intervalMember1able); ok {
-				result.SetCreateCartItemRequestSchemaIntervalMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetCreateCartItemRequestSchemaIntervalMember1 gets the CreateCartItemRequestSchema_intervalMember1 property value. Composed type representation for type CreateCartItemRequestSchema_intervalMember1able
-// returns a CreateCartItemRequestSchema_intervalMember1able when successful
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) GetCreateCartItemRequestSchemaIntervalMember1() CreateCartItemRequestSchema_intervalMember1able {
-	return m.createCartItemRequestSchema_intervalMember1
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetCreateCartItemRequestSchemaIntervalMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetCreateCartItemRequestSchemaIntervalMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetCreateCartItemRequestSchemaIntervalMember1 sets the CreateCartItemRequestSchema_intervalMember1 property value. Composed type representation for type CreateCartItemRequestSchema_intervalMember1able
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) SetCreateCartItemRequestSchemaIntervalMember1(value CreateCartItemRequestSchema_intervalMember1able) {
-	m.createCartItemRequestSchema_intervalMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CreateCartItemRequestSchema_CreateCartItemRequestSchema_interval) SetString(value *string) {
-	m.string = value
-}
-
-type CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCreateCartItemRequestSchemaIntervalMember1() CreateCartItemRequestSchema_intervalMember1able
-	GetString() *string
-	SetCreateCartItemRequestSchemaIntervalMember1(value CreateCartItemRequestSchema_intervalMember1able)
-	SetString(value *string)
 }
 
 // NewCreateCartItemRequestSchema instantiates a new CreateCartItemRequestSchema and sets the default values.
@@ -159,12 +65,12 @@ func (m *CreateCartItemRequestSchema) GetFieldDeserializers() map[string]func(i8
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalFromDiscriminatorValue)
+		val, err := n.GetEnumValue(ParseBillingInterval)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable))
+			m.SetInterval(val.(*BillingInterval))
 		}
 		return nil
 	}
@@ -179,12 +85,12 @@ func (m *CreateCartItemRequestSchema) GetFieldDeserializers() map[string]func(i8
 		return nil
 	}
 	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateCartItemRequestSchemaMetadata2FromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCartItemMetadataFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMetadata(val.(CreateCartItemRequestSchemaMetadata2able))
+			m.SetMetadata(val.(CartItemMetadataable))
 		}
 		return nil
 	}
@@ -208,8 +114,8 @@ func (m *CreateCartItemRequestSchema) GetGrantee() *string {
 }
 
 // GetInterval gets the interval property value. The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-// returns a CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable when successful
-func (m *CreateCartItemRequestSchema) GetInterval() CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable {
+// returns a *BillingInterval when successful
+func (m *CreateCartItemRequestSchema) GetInterval() *BillingInterval {
 	return m.interval
 }
 
@@ -220,8 +126,8 @@ func (m *CreateCartItemRequestSchema) GetIntervalCount() *float64 {
 }
 
 // GetMetadata gets the metadata property value. Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-// returns a CreateCartItemRequestSchemaMetadata2able when successful
-func (m *CreateCartItemRequestSchema) GetMetadata() CreateCartItemRequestSchemaMetadata2able {
+// returns a CartItemMetadataable when successful
+func (m *CreateCartItemRequestSchema) GetMetadata() CartItemMetadataable {
 	return m.metadata
 }
 
@@ -245,8 +151,9 @@ func (m *CreateCartItemRequestSchema) Serialize(writer i878a80d2330e89d26896388a
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("interval", m.GetInterval())
+	if m.GetInterval() != nil {
+		cast := (*m.GetInterval()).String()
+		err := writer.WriteStringValue("interval", &cast)
 		if err != nil {
 			return err
 		}
@@ -283,7 +190,7 @@ func (m *CreateCartItemRequestSchema) SetGrantee(value *string) {
 }
 
 // SetInterval sets the interval property value. The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-func (m *CreateCartItemRequestSchema) SetInterval(value CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable) {
+func (m *CreateCartItemRequestSchema) SetInterval(value *BillingInterval) {
 	m.interval = value
 }
 
@@ -293,7 +200,7 @@ func (m *CreateCartItemRequestSchema) SetIntervalCount(value *float64) {
 }
 
 // SetMetadata sets the metadata property value. Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-func (m *CreateCartItemRequestSchema) SetMetadata(value CreateCartItemRequestSchemaMetadata2able) {
+func (m *CreateCartItemRequestSchema) SetMetadata(value CartItemMetadataable) {
 	m.metadata = value
 }
 
@@ -306,14 +213,14 @@ type CreateCartItemRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCartId() *string
 	GetGrantee() *string
-	GetInterval() CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable
+	GetInterval() *BillingInterval
 	GetIntervalCount() *float64
-	GetMetadata() CreateCartItemRequestSchemaMetadata2able
+	GetMetadata() CartItemMetadataable
 	GetPlanId() *string
 	SetCartId(value *string)
 	SetGrantee(value *string)
-	SetInterval(value CreateCartItemRequestSchema_CreateCartItemRequestSchema_intervalable)
+	SetInterval(value *BillingInterval)
 	SetIntervalCount(value *float64)
-	SetMetadata(value CreateCartItemRequestSchemaMetadata2able)
+	SetMetadata(value CartItemMetadataable)
 	SetPlanId(value *string)
 }

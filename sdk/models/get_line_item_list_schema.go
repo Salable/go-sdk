@@ -9,7 +9,7 @@ import (
 
 type GetLineItemListSchema struct {
 	// The data property
-	data []GetLineItemListSchemaDataable
+	data []LineItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetLineItemListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetLineItemListSchemaDataable when successful
-func (m *GetLineItemListSchema) GetData() []GetLineItemListSchemaDataable {
+// returns a []LineItemable when successful
+func (m *GetLineItemListSchema) GetData() []LineItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetLineItemListSchema) GetData() []GetLineItemListSchemaDataable {
 func (m *GetLineItemListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetLineItemListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateLineItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetLineItemListSchemaDataable, len(val))
+			res := make([]LineItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetLineItemListSchemaDataable)
+					res[i] = v.(LineItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetLineItemListSchema) Serialize(writer i878a80d2330e89d26896388a3f487e
 }
 
 // SetData sets the data property value. The data property
-func (m *GetLineItemListSchema) SetData(value []GetLineItemListSchemaDataable) {
+func (m *GetLineItemListSchema) SetData(value []LineItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetLineItemListSchema) SetTypeEscaped(value *string) {
 
 type GetLineItemListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetLineItemListSchemaDataable
+	GetData() []LineItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetLineItemListSchemaDataable)
+	SetData(value []LineItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

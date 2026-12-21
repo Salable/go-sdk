@@ -9,7 +9,7 @@ import (
 
 type GetEntitlementDetailSchema struct {
 	// The data property
-	data GetEntitlementDetailSchemaDataable
+	data Entitlementable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetEntitlementDetailSchemaFromDiscriminatorValue(parseNode i878a80d23
 }
 
 // GetData gets the data property value. The data property
-// returns a GetEntitlementDetailSchemaDataable when successful
-func (m *GetEntitlementDetailSchema) GetData() GetEntitlementDetailSchemaDataable {
+// returns a Entitlementable when successful
+func (m *GetEntitlementDetailSchema) GetData() Entitlementable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetEntitlementDetailSchema) GetData() GetEntitlementDetailSchemaDataabl
 func (m *GetEntitlementDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetEntitlementDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateEntitlementFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetEntitlementDetailSchemaDataable))
+			m.SetData(val.(Entitlementable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetEntitlementDetailSchema) Serialize(writer i878a80d2330e89d26896388a3
 }
 
 // SetData sets the data property value. The data property
-func (m *GetEntitlementDetailSchema) SetData(value GetEntitlementDetailSchemaDataable) {
+func (m *GetEntitlementDetailSchema) SetData(value Entitlementable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetEntitlementDetailSchema) SetTypeEscaped(value *string) {
 
 type GetEntitlementDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetEntitlementDetailSchemaDataable
+	GetData() Entitlementable
 	GetTypeEscaped() *string
-	SetData(value GetEntitlementDetailSchemaDataable)
+	SetData(value Entitlementable)
 	SetTypeEscaped(value *string)
 }

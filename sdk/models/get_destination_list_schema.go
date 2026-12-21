@@ -9,7 +9,7 @@ import (
 
 type GetDestinationListSchema struct {
 	// The data property
-	data []GetDestinationListSchemaDataable
+	data []Destinationable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetDestinationListSchemaFromDiscriminatorValue(parseNode i878a80d2330
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetDestinationListSchemaDataable when successful
-func (m *GetDestinationListSchema) GetData() []GetDestinationListSchemaDataable {
+// returns a []Destinationable when successful
+func (m *GetDestinationListSchema) GetData() []Destinationable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetDestinationListSchema) GetData() []GetDestinationListSchemaDataable 
 func (m *GetDestinationListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetDestinationListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateDestinationFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetDestinationListSchemaDataable, len(val))
+			res := make([]Destinationable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetDestinationListSchemaDataable)
+					res[i] = v.(Destinationable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetDestinationListSchema) Serialize(writer i878a80d2330e89d26896388a3f4
 }
 
 // SetData sets the data property value. The data property
-func (m *GetDestinationListSchema) SetData(value []GetDestinationListSchemaDataable) {
+func (m *GetDestinationListSchema) SetData(value []Destinationable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetDestinationListSchema) SetTypeEscaped(value *string) {
 
 type GetDestinationListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetDestinationListSchemaDataable
+	GetData() []Destinationable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetDestinationListSchemaDataable)
+	SetData(value []Destinationable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

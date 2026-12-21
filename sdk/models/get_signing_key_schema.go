@@ -9,7 +9,7 @@ import (
 
 type GetSigningKeySchema struct {
 	// The data property
-	data GetSigningKeySchemaDataable
+	data SigningKeyable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetSigningKeySchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a GetSigningKeySchemaDataable when successful
-func (m *GetSigningKeySchema) GetData() GetSigningKeySchemaDataable {
+// returns a SigningKeyable when successful
+func (m *GetSigningKeySchema) GetData() SigningKeyable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetSigningKeySchema) GetData() GetSigningKeySchemaDataable {
 func (m *GetSigningKeySchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetSigningKeySchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSigningKeyFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetSigningKeySchemaDataable))
+			m.SetData(val.(SigningKeyable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetSigningKeySchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSigningKeySchema) SetData(value GetSigningKeySchemaDataable) {
+func (m *GetSigningKeySchema) SetData(value SigningKeyable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetSigningKeySchema) SetTypeEscaped(value *string) {
 
 type GetSigningKeySchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetSigningKeySchemaDataable
+	GetData() SigningKeyable
 	GetTypeEscaped() *string
-	SetData(value GetSigningKeySchemaDataable)
+	SetData(value SigningKeyable)
 	SetTypeEscaped(value *string)
 }

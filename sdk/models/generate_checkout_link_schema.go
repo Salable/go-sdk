@@ -11,7 +11,7 @@ type GenerateCheckoutLinkSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data GenerateCheckoutLinkSchemaDataable
+	data CheckoutLinkable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *GenerateCheckoutLinkSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a GenerateCheckoutLinkSchemaDataable when successful
-func (m *GenerateCheckoutLinkSchema) GetData() GenerateCheckoutLinkSchemaDataable {
+// returns a CheckoutLinkable when successful
+func (m *GenerateCheckoutLinkSchema) GetData() CheckoutLinkable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *GenerateCheckoutLinkSchema) GetData() GenerateCheckoutLinkSchemaDataabl
 func (m *GenerateCheckoutLinkSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGenerateCheckoutLinkSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCheckoutLinkFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GenerateCheckoutLinkSchemaDataable))
+			m.SetData(val.(CheckoutLinkable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *GenerateCheckoutLinkSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *GenerateCheckoutLinkSchema) SetData(value GenerateCheckoutLinkSchemaDataable) {
+func (m *GenerateCheckoutLinkSchema) SetData(value CheckoutLinkable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *GenerateCheckoutLinkSchema) SetTypeEscaped(value *string) {
 type GenerateCheckoutLinkSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GenerateCheckoutLinkSchemaDataable
+	GetData() CheckoutLinkable
 	GetTypeEscaped() *string
-	SetData(value GenerateCheckoutLinkSchemaDataable)
+	SetData(value CheckoutLinkable)
 	SetTypeEscaped(value *string)
 }

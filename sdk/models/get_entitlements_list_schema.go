@@ -9,7 +9,7 @@ import (
 
 type GetEntitlementsListSchema struct {
 	// The data property
-	data []GetEntitlementsListSchemaDataable
+	data []Entitlementable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetEntitlementsListSchemaFromDiscriminatorValue(parseNode i878a80d233
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetEntitlementsListSchemaDataable when successful
-func (m *GetEntitlementsListSchema) GetData() []GetEntitlementsListSchemaDataable {
+// returns a []Entitlementable when successful
+func (m *GetEntitlementsListSchema) GetData() []Entitlementable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetEntitlementsListSchema) GetData() []GetEntitlementsListSchemaDataabl
 func (m *GetEntitlementsListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetEntitlementsListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateEntitlementFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetEntitlementsListSchemaDataable, len(val))
+			res := make([]Entitlementable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetEntitlementsListSchemaDataable)
+					res[i] = v.(Entitlementable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetEntitlementsListSchema) Serialize(writer i878a80d2330e89d26896388a3f
 }
 
 // SetData sets the data property value. The data property
-func (m *GetEntitlementsListSchema) SetData(value []GetEntitlementsListSchemaDataable) {
+func (m *GetEntitlementsListSchema) SetData(value []Entitlementable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetEntitlementsListSchema) SetTypeEscaped(value *string) {
 
 type GetEntitlementsListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetEntitlementsListSchemaDataable
+	GetData() []Entitlementable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetEntitlementsListSchemaDataable)
+	SetData(value []Entitlementable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

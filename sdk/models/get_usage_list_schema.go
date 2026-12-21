@@ -11,7 +11,7 @@ type GetUsageListSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data []GetUsageListSchemaDataable
+	data []UsageRecordable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -42,8 +42,8 @@ func (m *GetUsageListSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetUsageListSchemaDataable when successful
-func (m *GetUsageListSchema) GetData() []GetUsageListSchemaDataable {
+// returns a []UsageRecordable when successful
+func (m *GetUsageListSchema) GetData() []UsageRecordable {
 	return m.data
 }
 
@@ -52,15 +52,15 @@ func (m *GetUsageListSchema) GetData() []GetUsageListSchemaDataable {
 func (m *GetUsageListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetUsageListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateUsageRecordFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetUsageListSchemaDataable, len(val))
+			res := make([]UsageRecordable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetUsageListSchemaDataable)
+					res[i] = v.(UsageRecordable)
 				}
 			}
 			m.SetData(res)
@@ -187,7 +187,7 @@ func (m *GetUsageListSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *GetUsageListSchema) SetData(value []GetUsageListSchemaDataable) {
+func (m *GetUsageListSchema) SetData(value []UsageRecordable) {
 	m.data = value
 }
 
@@ -214,12 +214,12 @@ func (m *GetUsageListSchema) SetTypeEscaped(value *string) {
 type GetUsageListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetUsageListSchemaDataable
+	GetData() []UsageRecordable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetUsageListSchemaDataable)
+	SetData(value []UsageRecordable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

@@ -9,7 +9,7 @@ import (
 
 type GetPaymentIntegrationListSchema struct {
 	// The data property
-	data []GetPaymentIntegrationListSchemaDataable
+	data []PaymentIntegrationable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetPaymentIntegrationListSchemaFromDiscriminatorValue(parseNode i878a
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetPaymentIntegrationListSchemaDataable when successful
-func (m *GetPaymentIntegrationListSchema) GetData() []GetPaymentIntegrationListSchemaDataable {
+// returns a []PaymentIntegrationable when successful
+func (m *GetPaymentIntegrationListSchema) GetData() []PaymentIntegrationable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetPaymentIntegrationListSchema) GetData() []GetPaymentIntegrationListS
 func (m *GetPaymentIntegrationListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetPaymentIntegrationListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreatePaymentIntegrationFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetPaymentIntegrationListSchemaDataable, len(val))
+			res := make([]PaymentIntegrationable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetPaymentIntegrationListSchemaDataable)
+					res[i] = v.(PaymentIntegrationable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetPaymentIntegrationListSchema) Serialize(writer i878a80d2330e89d26896
 }
 
 // SetData sets the data property value. The data property
-func (m *GetPaymentIntegrationListSchema) SetData(value []GetPaymentIntegrationListSchemaDataable) {
+func (m *GetPaymentIntegrationListSchema) SetData(value []PaymentIntegrationable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetPaymentIntegrationListSchema) SetTypeEscaped(value *string) {
 
 type GetPaymentIntegrationListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetPaymentIntegrationListSchemaDataable
+	GetData() []PaymentIntegrationable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetPaymentIntegrationListSchemaDataable)
+	SetData(value []PaymentIntegrationable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

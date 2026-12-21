@@ -11,7 +11,7 @@ type CreateWebhookRequestSchema struct {
 	// The description property
 	description *string
 	// The events property
-	events []CreateWebhookRequestSchema_events
+	events []WebhookEvent
 	// The name property
 	name *string
 	// The url property
@@ -37,8 +37,8 @@ func (m *CreateWebhookRequestSchema) GetDescription() *string {
 }
 
 // GetEvents gets the events property value. The events property
-// returns a []CreateWebhookRequestSchema_events when successful
-func (m *CreateWebhookRequestSchema) GetEvents() []CreateWebhookRequestSchema_events {
+// returns a []WebhookEvent when successful
+func (m *CreateWebhookRequestSchema) GetEvents() []WebhookEvent {
 	return m.events
 }
 
@@ -57,15 +57,15 @@ func (m *CreateWebhookRequestSchema) GetFieldDeserializers() map[string]func(i87
 		return nil
 	}
 	res["events"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfEnumValues(ParseCreateWebhookRequestSchema_events)
+		val, err := n.GetCollectionOfEnumValues(ParseWebhookEvent)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]CreateWebhookRequestSchema_events, len(val))
+			res := make([]WebhookEvent, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = *(v.(*CreateWebhookRequestSchema_events))
+					res[i] = *(v.(*WebhookEvent))
 				}
 			}
 			m.SetEvents(res)
@@ -116,7 +116,7 @@ func (m *CreateWebhookRequestSchema) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	if m.GetEvents() != nil {
-		err := writer.WriteCollectionOfStringValues("events", SerializeCreateWebhookRequestSchema_events(m.GetEvents()))
+		err := writer.WriteCollectionOfStringValues("events", SerializeWebhookEvent(m.GetEvents()))
 		if err != nil {
 			return err
 		}
@@ -142,7 +142,7 @@ func (m *CreateWebhookRequestSchema) SetDescription(value *string) {
 }
 
 // SetEvents sets the events property value. The events property
-func (m *CreateWebhookRequestSchema) SetEvents(value []CreateWebhookRequestSchema_events) {
+func (m *CreateWebhookRequestSchema) SetEvents(value []WebhookEvent) {
 	m.events = value
 }
 
@@ -159,11 +159,11 @@ func (m *CreateWebhookRequestSchema) SetUrl(value *string) {
 type CreateWebhookRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDescription() *string
-	GetEvents() []CreateWebhookRequestSchema_events
+	GetEvents() []WebhookEvent
 	GetName() *string
 	GetUrl() *string
 	SetDescription(value *string)
-	SetEvents(value []CreateWebhookRequestSchema_events)
+	SetEvents(value []WebhookEvent)
 	SetName(value *string)
 	SetUrl(value *string)
 }

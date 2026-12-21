@@ -11,301 +11,19 @@ type Owner struct {
 	// The createdAt property
 	createdAt *string
 	// The emailAddress property
-	emailAddress Owner_Owner_emailAddressable
+	emailAddress *string
 	// The id property
 	id *string
 	// The name property
-	name Owner_Owner_nameable
+	name *string
 	// The organisation property
 	organisation *string
 	// The stripeCustomerId property
-	stripeCustomerId Owner_Owner_stripeCustomerIdable
+	stripeCustomerId *string
 	// The updatedAt property
 	updatedAt *string
 	// The value property
 	value *string
-}
-
-// Owner_Owner_emailAddress composed type wrapper for classes Owner_emailAddressMember1able, string
-type Owner_Owner_emailAddress struct {
-	// Composed type representation for type Owner_emailAddressMember1able
-	owner_emailAddressMember1 Owner_emailAddressMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewOwner_Owner_emailAddress instantiates a new Owner_Owner_emailAddress and sets the default values.
-func NewOwner_Owner_emailAddress() *Owner_Owner_emailAddress {
-	m := &Owner_Owner_emailAddress{}
-	return m
-}
-
-// CreateOwner_Owner_emailAddressFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateOwner_Owner_emailAddressFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewOwner_Owner_emailAddress()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateOwner_emailAddressMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(Owner_emailAddressMember1able); ok {
-				result.SetOwnerEmailAddressMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *Owner_Owner_emailAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *Owner_Owner_emailAddress) GetIsComposedType() bool {
-	return true
-}
-
-// GetOwnerEmailAddressMember1 gets the Owner_emailAddressMember1 property value. Composed type representation for type Owner_emailAddressMember1able
-// returns a Owner_emailAddressMember1able when successful
-func (m *Owner_Owner_emailAddress) GetOwnerEmailAddressMember1() Owner_emailAddressMember1able {
-	return m.owner_emailAddressMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *Owner_Owner_emailAddress) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *Owner_Owner_emailAddress) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetOwnerEmailAddressMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetOwnerEmailAddressMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetOwnerEmailAddressMember1 sets the Owner_emailAddressMember1 property value. Composed type representation for type Owner_emailAddressMember1able
-func (m *Owner_Owner_emailAddress) SetOwnerEmailAddressMember1(value Owner_emailAddressMember1able) {
-	m.owner_emailAddressMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *Owner_Owner_emailAddress) SetString(value *string) {
-	m.string = value
-}
-
-// Owner_Owner_name composed type wrapper for classes Owner_nameMember1able, string
-type Owner_Owner_name struct {
-	// Composed type representation for type Owner_nameMember1able
-	owner_nameMember1 Owner_nameMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewOwner_Owner_name instantiates a new Owner_Owner_name and sets the default values.
-func NewOwner_Owner_name() *Owner_Owner_name {
-	m := &Owner_Owner_name{}
-	return m
-}
-
-// CreateOwner_Owner_nameFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateOwner_Owner_nameFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewOwner_Owner_name()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateOwner_nameMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(Owner_nameMember1able); ok {
-				result.SetOwnerNameMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *Owner_Owner_name) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *Owner_Owner_name) GetIsComposedType() bool {
-	return true
-}
-
-// GetOwnerNameMember1 gets the Owner_nameMember1 property value. Composed type representation for type Owner_nameMember1able
-// returns a Owner_nameMember1able when successful
-func (m *Owner_Owner_name) GetOwnerNameMember1() Owner_nameMember1able {
-	return m.owner_nameMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *Owner_Owner_name) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *Owner_Owner_name) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetOwnerNameMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetOwnerNameMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetOwnerNameMember1 sets the Owner_nameMember1 property value. Composed type representation for type Owner_nameMember1able
-func (m *Owner_Owner_name) SetOwnerNameMember1(value Owner_nameMember1able) {
-	m.owner_nameMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *Owner_Owner_name) SetString(value *string) {
-	m.string = value
-}
-
-// Owner_Owner_stripeCustomerId composed type wrapper for classes Owner_stripeCustomerIdMember1able, string
-type Owner_Owner_stripeCustomerId struct {
-	// Composed type representation for type Owner_stripeCustomerIdMember1able
-	owner_stripeCustomerIdMember1 Owner_stripeCustomerIdMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewOwner_Owner_stripeCustomerId instantiates a new Owner_Owner_stripeCustomerId and sets the default values.
-func NewOwner_Owner_stripeCustomerId() *Owner_Owner_stripeCustomerId {
-	m := &Owner_Owner_stripeCustomerId{}
-	return m
-}
-
-// CreateOwner_Owner_stripeCustomerIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateOwner_Owner_stripeCustomerIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewOwner_Owner_stripeCustomerId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateOwner_stripeCustomerIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(Owner_stripeCustomerIdMember1able); ok {
-				result.SetOwnerStripeCustomerIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *Owner_Owner_stripeCustomerId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *Owner_Owner_stripeCustomerId) GetIsComposedType() bool {
-	return true
-}
-
-// GetOwnerStripeCustomerIdMember1 gets the Owner_stripeCustomerIdMember1 property value. Composed type representation for type Owner_stripeCustomerIdMember1able
-// returns a Owner_stripeCustomerIdMember1able when successful
-func (m *Owner_Owner_stripeCustomerId) GetOwnerStripeCustomerIdMember1() Owner_stripeCustomerIdMember1able {
-	return m.owner_stripeCustomerIdMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *Owner_Owner_stripeCustomerId) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *Owner_Owner_stripeCustomerId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetOwnerStripeCustomerIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetOwnerStripeCustomerIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetOwnerStripeCustomerIdMember1 sets the Owner_stripeCustomerIdMember1 property value. Composed type representation for type Owner_stripeCustomerIdMember1able
-func (m *Owner_Owner_stripeCustomerId) SetOwnerStripeCustomerIdMember1(value Owner_stripeCustomerIdMember1able) {
-	m.owner_stripeCustomerIdMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *Owner_Owner_stripeCustomerId) SetString(value *string) {
-	m.string = value
-}
-
-type Owner_Owner_emailAddressable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetOwnerEmailAddressMember1() Owner_emailAddressMember1able
-	GetString() *string
-	SetOwnerEmailAddressMember1(value Owner_emailAddressMember1able)
-	SetString(value *string)
-}
-
-type Owner_Owner_nameable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetOwnerNameMember1() Owner_nameMember1able
-	GetString() *string
-	SetOwnerNameMember1(value Owner_nameMember1able)
-	SetString(value *string)
-}
-
-type Owner_Owner_stripeCustomerIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetOwnerStripeCustomerIdMember1() Owner_stripeCustomerIdMember1able
-	GetString() *string
-	SetOwnerStripeCustomerIdMember1(value Owner_stripeCustomerIdMember1able)
-	SetString(value *string)
 }
 
 // NewOwner instantiates a new Owner and sets the default values.
@@ -327,8 +45,8 @@ func (m *Owner) GetCreatedAt() *string {
 }
 
 // GetEmailAddress gets the emailAddress property value. The emailAddress property
-// returns a Owner_Owner_emailAddressable when successful
-func (m *Owner) GetEmailAddress() Owner_Owner_emailAddressable {
+// returns a *string when successful
+func (m *Owner) GetEmailAddress() *string {
 	return m.emailAddress
 }
 
@@ -347,12 +65,12 @@ func (m *Owner) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		return nil
 	}
 	res["emailAddress"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateOwner_Owner_emailAddressFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetEmailAddress(val.(Owner_Owner_emailAddressable))
+			m.SetEmailAddress(val)
 		}
 		return nil
 	}
@@ -367,12 +85,12 @@ func (m *Owner) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		return nil
 	}
 	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateOwner_Owner_nameFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetName(val.(Owner_Owner_nameable))
+			m.SetName(val)
 		}
 		return nil
 	}
@@ -387,12 +105,12 @@ func (m *Owner) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388
 		return nil
 	}
 	res["stripeCustomerId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateOwner_Owner_stripeCustomerIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStripeCustomerId(val.(Owner_Owner_stripeCustomerIdable))
+			m.SetStripeCustomerId(val)
 		}
 		return nil
 	}
@@ -426,8 +144,8 @@ func (m *Owner) GetId() *string {
 }
 
 // GetName gets the name property value. The name property
-// returns a Owner_Owner_nameable when successful
-func (m *Owner) GetName() Owner_Owner_nameable {
+// returns a *string when successful
+func (m *Owner) GetName() *string {
 	return m.name
 }
 
@@ -438,8 +156,8 @@ func (m *Owner) GetOrganisation() *string {
 }
 
 // GetStripeCustomerId gets the stripeCustomerId property value. The stripeCustomerId property
-// returns a Owner_Owner_stripeCustomerIdable when successful
-func (m *Owner) GetStripeCustomerId() Owner_Owner_stripeCustomerIdable {
+// returns a *string when successful
+func (m *Owner) GetStripeCustomerId() *string {
 	return m.stripeCustomerId
 }
 
@@ -464,7 +182,7 @@ func (m *Owner) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("emailAddress", m.GetEmailAddress())
+		err := writer.WriteStringValue("emailAddress", m.GetEmailAddress())
 		if err != nil {
 			return err
 		}
@@ -476,7 +194,7 @@ func (m *Owner) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("name", m.GetName())
+		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
 			return err
 		}
@@ -488,7 +206,7 @@ func (m *Owner) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("stripeCustomerId", m.GetStripeCustomerId())
+		err := writer.WriteStringValue("stripeCustomerId", m.GetStripeCustomerId())
 		if err != nil {
 			return err
 		}
@@ -514,7 +232,7 @@ func (m *Owner) SetCreatedAt(value *string) {
 }
 
 // SetEmailAddress sets the emailAddress property value. The emailAddress property
-func (m *Owner) SetEmailAddress(value Owner_Owner_emailAddressable) {
+func (m *Owner) SetEmailAddress(value *string) {
 	m.emailAddress = value
 }
 
@@ -524,7 +242,7 @@ func (m *Owner) SetId(value *string) {
 }
 
 // SetName sets the name property value. The name property
-func (m *Owner) SetName(value Owner_Owner_nameable) {
+func (m *Owner) SetName(value *string) {
 	m.name = value
 }
 
@@ -534,7 +252,7 @@ func (m *Owner) SetOrganisation(value *string) {
 }
 
 // SetStripeCustomerId sets the stripeCustomerId property value. The stripeCustomerId property
-func (m *Owner) SetStripeCustomerId(value Owner_Owner_stripeCustomerIdable) {
+func (m *Owner) SetStripeCustomerId(value *string) {
 	m.stripeCustomerId = value
 }
 
@@ -551,19 +269,19 @@ func (m *Owner) SetValue(value *string) {
 type Ownerable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedAt() *string
-	GetEmailAddress() Owner_Owner_emailAddressable
+	GetEmailAddress() *string
 	GetId() *string
-	GetName() Owner_Owner_nameable
+	GetName() *string
 	GetOrganisation() *string
-	GetStripeCustomerId() Owner_Owner_stripeCustomerIdable
+	GetStripeCustomerId() *string
 	GetUpdatedAt() *string
 	GetValue() *string
 	SetCreatedAt(value *string)
-	SetEmailAddress(value Owner_Owner_emailAddressable)
+	SetEmailAddress(value *string)
 	SetId(value *string)
-	SetName(value Owner_Owner_nameable)
+	SetName(value *string)
 	SetOrganisation(value *string)
-	SetStripeCustomerId(value Owner_Owner_stripeCustomerIdable)
+	SetStripeCustomerId(value *string)
 	SetUpdatedAt(value *string)
 	SetValue(value *string)
 }

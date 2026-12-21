@@ -9,7 +9,7 @@ import (
 
 type CreateApiKeyResponseSchema struct {
 	// The data property
-	data CreateApiKeyResponseSchemaDataable
+	data ApiKeyable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateCreateApiKeyResponseSchemaFromDiscriminatorValue(parseNode i878a80d23
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateApiKeyResponseSchemaDataable when successful
-func (m *CreateApiKeyResponseSchema) GetData() CreateApiKeyResponseSchemaDataable {
+// returns a ApiKeyable when successful
+func (m *CreateApiKeyResponseSchema) GetData() ApiKeyable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *CreateApiKeyResponseSchema) GetData() CreateApiKeyResponseSchemaDataabl
 func (m *CreateApiKeyResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateApiKeyResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateApiKeyFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateApiKeyResponseSchemaDataable))
+			m.SetData(val.(ApiKeyable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateApiKeyResponseSchema) Serialize(writer i878a80d2330e89d26896388a3
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateApiKeyResponseSchema) SetData(value CreateApiKeyResponseSchemaDataable) {
+func (m *CreateApiKeyResponseSchema) SetData(value ApiKeyable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateApiKeyResponseSchema) SetTypeEscaped(value *string) {
 
 type CreateApiKeyResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateApiKeyResponseSchemaDataable
+	GetData() ApiKeyable
 	GetTypeEscaped() *string
-	SetData(value CreateApiKeyResponseSchemaDataable)
+	SetData(value ApiKeyable)
 	SetTypeEscaped(value *string)
 }

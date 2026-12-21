@@ -13,7 +13,7 @@ type UpdateProductRequestSchema struct {
 	// The name of the product.
 	name *string
 	// Product settings to update.
-	settings UpdateProductRequestSchemaSettingsable
+	settings UpdateProductSettingsable
 }
 
 // NewUpdateProductRequestSchema instantiates a new UpdateProductRequestSchema and sets the default values.
@@ -53,12 +53,12 @@ func (m *UpdateProductRequestSchema) GetFieldDeserializers() map[string]func(i87
 		return nil
 	}
 	res["settings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUpdateProductRequestSchemaSettingsFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateUpdateProductSettingsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetSettings(val.(UpdateProductRequestSchemaSettingsable))
+			m.SetSettings(val.(UpdateProductSettingsable))
 		}
 		return nil
 	}
@@ -78,8 +78,8 @@ func (m *UpdateProductRequestSchema) GetName() *string {
 }
 
 // GetSettings gets the settings property value. Product settings to update.
-// returns a UpdateProductRequestSchemaSettingsable when successful
-func (m *UpdateProductRequestSchema) GetSettings() UpdateProductRequestSchemaSettingsable {
+// returns a UpdateProductSettingsable when successful
+func (m *UpdateProductRequestSchema) GetSettings() UpdateProductSettingsable {
 	return m.settings
 }
 
@@ -117,7 +117,7 @@ func (m *UpdateProductRequestSchema) SetName(value *string) {
 }
 
 // SetSettings sets the settings property value. Product settings to update.
-func (m *UpdateProductRequestSchema) SetSettings(value UpdateProductRequestSchemaSettingsable) {
+func (m *UpdateProductRequestSchema) SetSettings(value UpdateProductSettingsable) {
 	m.settings = value
 }
 
@@ -125,8 +125,8 @@ type UpdateProductRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetIsActive() *bool
 	GetName() *string
-	GetSettings() UpdateProductRequestSchemaSettingsable
+	GetSettings() UpdateProductSettingsable
 	SetIsActive(value *bool)
 	SetName(value *string)
-	SetSettings(value UpdateProductRequestSchemaSettingsable)
+	SetSettings(value UpdateProductSettingsable)
 }

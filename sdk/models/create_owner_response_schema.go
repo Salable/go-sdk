@@ -9,7 +9,7 @@ import (
 
 type CreateOwnerResponseSchema struct {
 	// The data property
-	data CreateOwnerResponseSchemaDataable
+	data Ownerable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateCreateOwnerResponseSchemaFromDiscriminatorValue(parseNode i878a80d233
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateOwnerResponseSchemaDataable when successful
-func (m *CreateOwnerResponseSchema) GetData() CreateOwnerResponseSchemaDataable {
+// returns a Ownerable when successful
+func (m *CreateOwnerResponseSchema) GetData() Ownerable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *CreateOwnerResponseSchema) GetData() CreateOwnerResponseSchemaDataable 
 func (m *CreateOwnerResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateOwnerResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateOwnerFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateOwnerResponseSchemaDataable))
+			m.SetData(val.(Ownerable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateOwnerResponseSchema) Serialize(writer i878a80d2330e89d26896388a3f
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateOwnerResponseSchema) SetData(value CreateOwnerResponseSchemaDataable) {
+func (m *CreateOwnerResponseSchema) SetData(value Ownerable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateOwnerResponseSchema) SetTypeEscaped(value *string) {
 
 type CreateOwnerResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateOwnerResponseSchemaDataable
+	GetData() Ownerable
 	GetTypeEscaped() *string
-	SetData(value CreateOwnerResponseSchemaDataable)
+	SetData(value Ownerable)
 	SetTypeEscaped(value *string)
 }

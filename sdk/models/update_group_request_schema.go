@@ -9,7 +9,7 @@ import (
 
 type UpdateGroupRequestSchema struct {
 	// The grantees property
-	grantees []UpdateGroupRequestSchemaGranteesable
+	grantees []UpdateGroupGranteeable
 	// Deprecated: this property is no longer required and will be removed in the next API version.
 	// Deprecated:
 	id *string
@@ -34,15 +34,15 @@ func CreateUpdateGroupRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330
 func (m *UpdateGroupRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["grantees"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateUpdateGroupRequestSchemaGranteesFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateUpdateGroupGranteeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]UpdateGroupRequestSchemaGranteesable, len(val))
+			res := make([]UpdateGroupGranteeable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(UpdateGroupRequestSchemaGranteesable)
+					res[i] = v.(UpdateGroupGranteeable)
 				}
 			}
 			m.SetGrantees(res)
@@ -73,8 +73,8 @@ func (m *UpdateGroupRequestSchema) GetFieldDeserializers() map[string]func(i878a
 }
 
 // GetGrantees gets the grantees property value. The grantees property
-// returns a []UpdateGroupRequestSchemaGranteesable when successful
-func (m *UpdateGroupRequestSchema) GetGrantees() []UpdateGroupRequestSchemaGranteesable {
+// returns a []UpdateGroupGranteeable when successful
+func (m *UpdateGroupRequestSchema) GetGrantees() []UpdateGroupGranteeable {
 	return m.grantees
 }
 
@@ -121,7 +121,7 @@ func (m *UpdateGroupRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f4
 }
 
 // SetGrantees sets the grantees property value. The grantees property
-func (m *UpdateGroupRequestSchema) SetGrantees(value []UpdateGroupRequestSchemaGranteesable) {
+func (m *UpdateGroupRequestSchema) SetGrantees(value []UpdateGroupGranteeable) {
 	m.grantees = value
 }
 
@@ -138,10 +138,10 @@ func (m *UpdateGroupRequestSchema) SetName(value *string) {
 
 type UpdateGroupRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetGrantees() []UpdateGroupRequestSchemaGranteesable
+	GetGrantees() []UpdateGroupGranteeable
 	GetId() *string
 	GetName() *string
-	SetGrantees(value []UpdateGroupRequestSchemaGranteesable)
+	SetGrantees(value []UpdateGroupGranteeable)
 	SetId(value *string)
 	SetName(value *string)
 }

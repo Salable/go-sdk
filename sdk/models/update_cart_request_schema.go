@@ -9,105 +9,11 @@ import (
 
 type UpdateCartRequestSchema struct {
 	// The cartItems property
-	cartItems []CartItemsable
+	cartItems []CartItemUpdateable
 	// The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-	currency UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable
+	currency *Currency
 	// An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
 	owner *string
-}
-
-// UpdateCartRequestSchema_UpdateCartRequestSchema_currency composed type wrapper for classes string, UpdateCartRequestSchema_currencyMember1able
-type UpdateCartRequestSchema_UpdateCartRequestSchema_currency struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type UpdateCartRequestSchema_currencyMember1able
-	updateCartRequestSchema_currencyMember1 UpdateCartRequestSchema_currencyMember1able
-}
-
-// NewUpdateCartRequestSchema_UpdateCartRequestSchema_currency instantiates a new UpdateCartRequestSchema_UpdateCartRequestSchema_currency and sets the default values.
-func NewUpdateCartRequestSchema_UpdateCartRequestSchema_currency() *UpdateCartRequestSchema_UpdateCartRequestSchema_currency {
-	m := &UpdateCartRequestSchema_UpdateCartRequestSchema_currency{}
-	return m
-}
-
-// CreateUpdateCartRequestSchema_UpdateCartRequestSchema_currencyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateUpdateCartRequestSchema_UpdateCartRequestSchema_currencyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewUpdateCartRequestSchema_UpdateCartRequestSchema_currency()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateCartRequestSchema_currencyMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(UpdateCartRequestSchema_currencyMember1able); ok {
-				result.SetUpdateCartRequestSchemaCurrencyMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) GetString() *string {
-	return m.string
-}
-
-// GetUpdateCartRequestSchemaCurrencyMember1 gets the UpdateCartRequestSchema_currencyMember1 property value. Composed type representation for type UpdateCartRequestSchema_currencyMember1able
-// returns a UpdateCartRequestSchema_currencyMember1able when successful
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) GetUpdateCartRequestSchemaCurrencyMember1() UpdateCartRequestSchema_currencyMember1able {
-	return m.updateCartRequestSchema_currencyMember1
-}
-
-// Serialize serializes information the current object
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetUpdateCartRequestSchemaCurrencyMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateCartRequestSchemaCurrencyMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) SetString(value *string) {
-	m.string = value
-}
-
-// SetUpdateCartRequestSchemaCurrencyMember1 sets the UpdateCartRequestSchema_currencyMember1 property value. Composed type representation for type UpdateCartRequestSchema_currencyMember1able
-func (m *UpdateCartRequestSchema_UpdateCartRequestSchema_currency) SetUpdateCartRequestSchemaCurrencyMember1(value UpdateCartRequestSchema_currencyMember1able) {
-	m.updateCartRequestSchema_currencyMember1 = value
-}
-
-type UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetUpdateCartRequestSchemaCurrencyMember1() UpdateCartRequestSchema_currencyMember1able
-	SetString(value *string)
-	SetUpdateCartRequestSchemaCurrencyMember1(value UpdateCartRequestSchema_currencyMember1able)
 }
 
 // NewUpdateCartRequestSchema instantiates a new UpdateCartRequestSchema and sets the default values.
@@ -123,14 +29,14 @@ func CreateUpdateCartRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e
 }
 
 // GetCartItems gets the cartItems property value. The cartItems property
-// returns a []CartItemsable when successful
-func (m *UpdateCartRequestSchema) GetCartItems() []CartItemsable {
+// returns a []CartItemUpdateable when successful
+func (m *UpdateCartRequestSchema) GetCartItems() []CartItemUpdateable {
 	return m.cartItems
 }
 
 // GetCurrency gets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-// returns a UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable when successful
-func (m *UpdateCartRequestSchema) GetCurrency() UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable {
+// returns a *Currency when successful
+func (m *UpdateCartRequestSchema) GetCurrency() *Currency {
 	return m.currency
 }
 
@@ -139,15 +45,15 @@ func (m *UpdateCartRequestSchema) GetCurrency() UpdateCartRequestSchema_UpdateCa
 func (m *UpdateCartRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["cartItems"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateCartItemsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateCartItemUpdateFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]CartItemsable, len(val))
+			res := make([]CartItemUpdateable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(CartItemsable)
+					res[i] = v.(CartItemUpdateable)
 				}
 			}
 			m.SetCartItems(res)
@@ -155,12 +61,12 @@ func (m *UpdateCartRequestSchema) GetFieldDeserializers() map[string]func(i878a8
 		return nil
 	}
 	res["currency"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUpdateCartRequestSchema_UpdateCartRequestSchema_currencyFromDiscriminatorValue)
+		val, err := n.GetEnumValue(ParseCurrency)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCurrency(val.(UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable))
+			m.SetCurrency(val.(*Currency))
 		}
 		return nil
 	}
@@ -197,8 +103,9 @@ func (m *UpdateCartRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f48
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("currency", m.GetCurrency())
+	if m.GetCurrency() != nil {
+		cast := (*m.GetCurrency()).String()
+		err := writer.WriteStringValue("currency", &cast)
 		if err != nil {
 			return err
 		}
@@ -213,12 +120,12 @@ func (m *UpdateCartRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f48
 }
 
 // SetCartItems sets the cartItems property value. The cartItems property
-func (m *UpdateCartRequestSchema) SetCartItems(value []CartItemsable) {
+func (m *UpdateCartRequestSchema) SetCartItems(value []CartItemUpdateable) {
 	m.cartItems = value
 }
 
 // SetCurrency sets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-func (m *UpdateCartRequestSchema) SetCurrency(value UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable) {
+func (m *UpdateCartRequestSchema) SetCurrency(value *Currency) {
 	m.currency = value
 }
 
@@ -229,10 +136,10 @@ func (m *UpdateCartRequestSchema) SetOwner(value *string) {
 
 type UpdateCartRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCartItems() []CartItemsable
-	GetCurrency() UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable
+	GetCartItems() []CartItemUpdateable
+	GetCurrency() *Currency
 	GetOwner() *string
-	SetCartItems(value []CartItemsable)
-	SetCurrency(value UpdateCartRequestSchema_UpdateCartRequestSchema_currencyable)
+	SetCartItems(value []CartItemUpdateable)
+	SetCurrency(value *Currency)
 	SetOwner(value *string)
 }

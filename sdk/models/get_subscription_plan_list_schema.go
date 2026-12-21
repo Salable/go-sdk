@@ -9,7 +9,7 @@ import (
 
 type GetSubscriptionPlanListSchema struct {
 	// The data property
-	data []GetSubscriptionPlanListSchemaDataable
+	data []SubscriptionPlanListItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetSubscriptionPlanListSchemaFromDiscriminatorValue(parseNode i878a80
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetSubscriptionPlanListSchemaDataable when successful
-func (m *GetSubscriptionPlanListSchema) GetData() []GetSubscriptionPlanListSchemaDataable {
+// returns a []SubscriptionPlanListItemable when successful
+func (m *GetSubscriptionPlanListSchema) GetData() []SubscriptionPlanListItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetSubscriptionPlanListSchema) GetData() []GetSubscriptionPlanListSchem
 func (m *GetSubscriptionPlanListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetSubscriptionPlanListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateSubscriptionPlanListItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetSubscriptionPlanListSchemaDataable, len(val))
+			res := make([]SubscriptionPlanListItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetSubscriptionPlanListSchemaDataable)
+					res[i] = v.(SubscriptionPlanListItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetSubscriptionPlanListSchema) Serialize(writer i878a80d2330e89d2689638
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSubscriptionPlanListSchema) SetData(value []GetSubscriptionPlanListSchemaDataable) {
+func (m *GetSubscriptionPlanListSchema) SetData(value []SubscriptionPlanListItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetSubscriptionPlanListSchema) SetTypeEscaped(value *string) {
 
 type GetSubscriptionPlanListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetSubscriptionPlanListSchemaDataable
+	GetData() []SubscriptionPlanListItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetSubscriptionPlanListSchemaDataable)
+	SetData(value []SubscriptionPlanListItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

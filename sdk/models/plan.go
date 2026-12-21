@@ -8,8 +8,6 @@ import (
 )
 
 type Plan struct {
-	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-	additionalData map[string]any
 	// The archivedAt property
 	archivedAt *string
 	// The createdAt property
@@ -20,18 +18,12 @@ type Plan struct {
 	isActive *bool
 	// The isPerpetual property
 	isPerpetual *bool
-	// The lineItems property
-	lineItems PlanLineItemsable
 	// The name property
 	name *string
 	// The organisation property
 	organisation *string
-	// The product property
-	product ProductObjectable
 	// The productId property
 	productId *string
-	// The tierTag property
-	tierTag PlanTierTagable
 	// The tierTagId property
 	tierTagId *string
 	// The trialPeriodDays property
@@ -43,7 +35,6 @@ type Plan struct {
 // NewPlan instantiates a new Plan and sets the default values.
 func NewPlan() *Plan {
 	m := &Plan{}
-	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
@@ -51,12 +42,6 @@ func NewPlan() *Plan {
 // returns a Parsable when successful
 func CreatePlanFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	return NewPlan(), nil
-}
-
-// GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-// returns a map[string]any when successful
-func (m *Plan) GetAdditionalData() map[string]any {
-	return m.additionalData
 }
 
 // GetArchivedAt gets the archivedAt property value. The archivedAt property
@@ -125,16 +110,6 @@ func (m *Plan) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
-	res["lineItems"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanLineItemsFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetLineItems(val.(PlanLineItemsable))
-		}
-		return nil
-	}
 	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -155,16 +130,6 @@ func (m *Plan) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		return nil
 	}
-	res["product"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateProductObjectFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetProduct(val.(ProductObjectable))
-		}
-		return nil
-	}
 	res["productId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -172,16 +137,6 @@ func (m *Plan) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a
 		}
 		if val != nil {
 			m.SetProductId(val)
-		}
-		return nil
-	}
-	res["tierTag"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanTierTagFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTierTag(val.(PlanTierTagable))
 		}
 		return nil
 	}
@@ -236,12 +191,6 @@ func (m *Plan) GetIsPerpetual() *bool {
 	return m.isPerpetual
 }
 
-// GetLineItems gets the lineItems property value. The lineItems property
-// returns a PlanLineItemsable when successful
-func (m *Plan) GetLineItems() PlanLineItemsable {
-	return m.lineItems
-}
-
 // GetName gets the name property value. The name property
 // returns a *string when successful
 func (m *Plan) GetName() *string {
@@ -254,22 +203,10 @@ func (m *Plan) GetOrganisation() *string {
 	return m.organisation
 }
 
-// GetProduct gets the product property value. The product property
-// returns a ProductObjectable when successful
-func (m *Plan) GetProduct() ProductObjectable {
-	return m.product
-}
-
 // GetProductId gets the productId property value. The productId property
 // returns a *string when successful
 func (m *Plan) GetProductId() *string {
 	return m.productId
-}
-
-// GetTierTag gets the tierTag property value. The tierTag property
-// returns a PlanTierTagable when successful
-func (m *Plan) GetTierTag() PlanTierTagable {
-	return m.tierTag
 }
 
 // GetTierTagId gets the tierTagId property value. The tierTagId property
@@ -323,12 +260,6 @@ func (m *Plan) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 		}
 	}
 	{
-		err := writer.WriteObjectValue("lineItems", m.GetLineItems())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
 			return err
@@ -341,19 +272,7 @@ func (m *Plan) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 		}
 	}
 	{
-		err := writer.WriteObjectValue("product", m.GetProduct())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteStringValue("productId", m.GetProductId())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("tierTag", m.GetTierTag())
 		if err != nil {
 			return err
 		}
@@ -376,18 +295,7 @@ func (m *Plan) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c49
 			return err
 		}
 	}
-	{
-		err := writer.WriteAdditionalData(m.GetAdditionalData())
-		if err != nil {
-			return err
-		}
-	}
 	return nil
-}
-
-// SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *Plan) SetAdditionalData(value map[string]any) {
-	m.additionalData = value
 }
 
 // SetArchivedAt sets the archivedAt property value. The archivedAt property
@@ -415,11 +323,6 @@ func (m *Plan) SetIsPerpetual(value *bool) {
 	m.isPerpetual = value
 }
 
-// SetLineItems sets the lineItems property value. The lineItems property
-func (m *Plan) SetLineItems(value PlanLineItemsable) {
-	m.lineItems = value
-}
-
 // SetName sets the name property value. The name property
 func (m *Plan) SetName(value *string) {
 	m.name = value
@@ -430,19 +333,9 @@ func (m *Plan) SetOrganisation(value *string) {
 	m.organisation = value
 }
 
-// SetProduct sets the product property value. The product property
-func (m *Plan) SetProduct(value ProductObjectable) {
-	m.product = value
-}
-
 // SetProductId sets the productId property value. The productId property
 func (m *Plan) SetProductId(value *string) {
 	m.productId = value
-}
-
-// SetTierTag sets the tierTag property value. The tierTag property
-func (m *Plan) SetTierTag(value PlanTierTagable) {
-	m.tierTag = value
 }
 
 // SetTierTagId sets the tierTagId property value. The tierTagId property
@@ -461,19 +354,15 @@ func (m *Plan) SetUpdatedAt(value *string) {
 }
 
 type Planable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetArchivedAt() *string
 	GetCreatedAt() *string
 	GetId() *string
 	GetIsActive() *bool
 	GetIsPerpetual() *bool
-	GetLineItems() PlanLineItemsable
 	GetName() *string
 	GetOrganisation() *string
-	GetProduct() ProductObjectable
 	GetProductId() *string
-	GetTierTag() PlanTierTagable
 	GetTierTagId() *string
 	GetTrialPeriodDays() *int32
 	GetUpdatedAt() *string
@@ -482,12 +371,9 @@ type Planable interface {
 	SetId(value *string)
 	SetIsActive(value *bool)
 	SetIsPerpetual(value *bool)
-	SetLineItems(value PlanLineItemsable)
 	SetName(value *string)
 	SetOrganisation(value *string)
-	SetProduct(value ProductObjectable)
 	SetProductId(value *string)
-	SetTierTag(value PlanTierTagable)
 	SetTierTagId(value *string)
 	SetTrialPeriodDays(value *int32)
 	SetUpdatedAt(value *string)

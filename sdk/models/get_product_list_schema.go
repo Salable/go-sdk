@@ -9,7 +9,7 @@ import (
 
 type GetProductListSchema struct {
 	// The data property
-	data []GetProductListSchemaDataable
+	data []ProductWithPlansable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetProductListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetProductListSchemaDataable when successful
-func (m *GetProductListSchema) GetData() []GetProductListSchemaDataable {
+// returns a []ProductWithPlansable when successful
+func (m *GetProductListSchema) GetData() []ProductWithPlansable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetProductListSchema) GetData() []GetProductListSchemaDataable {
 func (m *GetProductListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetProductListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateProductWithPlansFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetProductListSchemaDataable, len(val))
+			res := make([]ProductWithPlansable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetProductListSchemaDataable)
+					res[i] = v.(ProductWithPlansable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetProductListSchema) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetData sets the data property value. The data property
-func (m *GetProductListSchema) SetData(value []GetProductListSchemaDataable) {
+func (m *GetProductListSchema) SetData(value []ProductWithPlansable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetProductListSchema) SetTypeEscaped(value *string) {
 
 type GetProductListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetProductListSchemaDataable
+	GetData() []ProductWithPlansable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetProductListSchemaDataable)
+	SetData(value []ProductWithPlansable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

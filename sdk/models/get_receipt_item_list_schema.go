@@ -9,7 +9,7 @@ import (
 
 type GetReceiptItemListSchema struct {
 	// The data property
-	data []GetReceiptItemListSchemaDataable
+	data []ReceiptItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetReceiptItemListSchemaFromDiscriminatorValue(parseNode i878a80d2330
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetReceiptItemListSchemaDataable when successful
-func (m *GetReceiptItemListSchema) GetData() []GetReceiptItemListSchemaDataable {
+// returns a []ReceiptItemable when successful
+func (m *GetReceiptItemListSchema) GetData() []ReceiptItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetReceiptItemListSchema) GetData() []GetReceiptItemListSchemaDataable 
 func (m *GetReceiptItemListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetReceiptItemListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateReceiptItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetReceiptItemListSchemaDataable, len(val))
+			res := make([]ReceiptItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetReceiptItemListSchemaDataable)
+					res[i] = v.(ReceiptItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetReceiptItemListSchema) Serialize(writer i878a80d2330e89d26896388a3f4
 }
 
 // SetData sets the data property value. The data property
-func (m *GetReceiptItemListSchema) SetData(value []GetReceiptItemListSchemaDataable) {
+func (m *GetReceiptItemListSchema) SetData(value []ReceiptItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetReceiptItemListSchema) SetTypeEscaped(value *string) {
 
 type GetReceiptItemListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetReceiptItemListSchemaDataable
+	GetData() []ReceiptItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetReceiptItemListSchemaDataable)
+	SetData(value []ReceiptItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

@@ -9,7 +9,7 @@ import (
 
 type GetGroupDetailSchema struct {
 	// The data property
-	data GetGroupDetailSchemaDataable
+	data GroupExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetGroupDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d
 }
 
 // GetData gets the data property value. The data property
-// returns a GetGroupDetailSchemaDataable when successful
-func (m *GetGroupDetailSchema) GetData() GetGroupDetailSchemaDataable {
+// returns a GroupExpandedable when successful
+func (m *GetGroupDetailSchema) GetData() GroupExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetGroupDetailSchema) GetData() GetGroupDetailSchemaDataable {
 func (m *GetGroupDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetGroupDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateGroupExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetGroupDetailSchemaDataable))
+			m.SetData(val.(GroupExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetGroupDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetData sets the data property value. The data property
-func (m *GetGroupDetailSchema) SetData(value GetGroupDetailSchemaDataable) {
+func (m *GetGroupDetailSchema) SetData(value GroupExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetGroupDetailSchema) SetTypeEscaped(value *string) {
 
 type GetGroupDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetGroupDetailSchemaDataable
+	GetData() GroupExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetGroupDetailSchemaDataable)
+	SetData(value GroupExpandedable)
 	SetTypeEscaped(value *string)
 }

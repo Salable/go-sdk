@@ -11,7 +11,7 @@ type CreateCartItemResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data CreateCartItemResponseSchemaDataable
+	data CartItemable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *CreateCartItemResponseSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateCartItemResponseSchemaDataable when successful
-func (m *CreateCartItemResponseSchema) GetData() CreateCartItemResponseSchemaDataable {
+// returns a CartItemable when successful
+func (m *CreateCartItemResponseSchema) GetData() CartItemable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *CreateCartItemResponseSchema) GetData() CreateCartItemResponseSchemaDat
 func (m *CreateCartItemResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateCartItemResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCartItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateCartItemResponseSchemaDataable))
+			m.SetData(val.(CartItemable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *CreateCartItemResponseSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateCartItemResponseSchema) SetData(value CreateCartItemResponseSchemaDataable) {
+func (m *CreateCartItemResponseSchema) SetData(value CartItemable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *CreateCartItemResponseSchema) SetTypeEscaped(value *string) {
 type CreateCartItemResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateCartItemResponseSchemaDataable
+	GetData() CartItemable
 	GetTypeEscaped() *string
-	SetData(value CreateCartItemResponseSchemaDataable)
+	SetData(value CartItemable)
 	SetTypeEscaped(value *string)
 }

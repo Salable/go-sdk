@@ -8,8 +8,6 @@ import (
 )
 
 type Subscription struct {
-	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-	additionalData map[string]any
 	// The cancelAtPeriodEnd property
 	cancelAtPeriodEnd *bool
 	// The cancelledAt property
@@ -32,8 +30,6 @@ type Subscription struct {
 	isSalableOnly *bool
 	// The organisation property
 	organisation *string
-	// The owner property
-	owner Ownerable
 	// The ownerId property
 	ownerId *string
 	// The startDate property
@@ -49,7 +45,6 @@ type Subscription struct {
 // NewSubscription instantiates a new Subscription and sets the default values.
 func NewSubscription() *Subscription {
 	m := &Subscription{}
-	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
@@ -57,12 +52,6 @@ func NewSubscription() *Subscription {
 // returns a Parsable when successful
 func CreateSubscriptionFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	return NewSubscription(), nil
-}
-
-// GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-// returns a map[string]any when successful
-func (m *Subscription) GetAdditionalData() map[string]any {
-	return m.additionalData
 }
 
 // GetCancelAtPeriodEnd gets the cancelAtPeriodEnd property value. The cancelAtPeriodEnd property
@@ -209,16 +198,6 @@ func (m *Subscription) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		}
 		return nil
 	}
-	res["owner"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateOwnerFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetOwner(val.(Ownerable))
-		}
-		return nil
-	}
 	res["ownerId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -306,12 +285,6 @@ func (m *Subscription) GetIsSalableOnly() *bool {
 // returns a *string when successful
 func (m *Subscription) GetOrganisation() *string {
 	return m.organisation
-}
-
-// GetOwner gets the owner property value. The owner property
-// returns a Ownerable when successful
-func (m *Subscription) GetOwner() Ownerable {
-	return m.owner
 }
 
 // GetOwnerId gets the ownerId property value. The ownerId property
@@ -413,12 +386,6 @@ func (m *Subscription) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("owner", m.GetOwner())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteStringValue("ownerId", m.GetOwnerId())
 		if err != nil {
 			return err
@@ -448,18 +415,7 @@ func (m *Subscription) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 			return err
 		}
 	}
-	{
-		err := writer.WriteAdditionalData(m.GetAdditionalData())
-		if err != nil {
-			return err
-		}
-	}
 	return nil
-}
-
-// SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *Subscription) SetAdditionalData(value map[string]any) {
-	m.additionalData = value
 }
 
 // SetCancelAtPeriodEnd sets the cancelAtPeriodEnd property value. The cancelAtPeriodEnd property
@@ -517,11 +473,6 @@ func (m *Subscription) SetOrganisation(value *string) {
 	m.organisation = value
 }
 
-// SetOwner sets the owner property value. The owner property
-func (m *Subscription) SetOwner(value Ownerable) {
-	m.owner = value
-}
-
 // SetOwnerId sets the ownerId property value. The ownerId property
 func (m *Subscription) SetOwnerId(value *string) {
 	m.ownerId = value
@@ -548,7 +499,6 @@ func (m *Subscription) SetUpdatedAt(value *string) {
 }
 
 type Subscriptionable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCancelAtPeriodEnd() *bool
 	GetCancelledAt() *string
@@ -561,7 +511,6 @@ type Subscriptionable interface {
 	GetIsPerpetual() *bool
 	GetIsSalableOnly() *bool
 	GetOrganisation() *string
-	GetOwner() Ownerable
 	GetOwnerId() *string
 	GetStartDate() *string
 	GetStatus() *string
@@ -578,7 +527,6 @@ type Subscriptionable interface {
 	SetIsPerpetual(value *bool)
 	SetIsSalableOnly(value *bool)
 	SetOrganisation(value *string)
-	SetOwner(value Ownerable)
 	SetOwnerId(value *string)
 	SetStartDate(value *string)
 	SetStatus(value *string)

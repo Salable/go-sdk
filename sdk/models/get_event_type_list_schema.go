@@ -9,7 +9,7 @@ import (
 
 type GetEventTypeListSchema struct {
 	// The data property
-	data []GetEventTypeListSchemaDataable
+	data []EventTypeable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetEventTypeListSchemaFromDiscriminatorValue(parseNode i878a80d2330e8
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetEventTypeListSchemaDataable when successful
-func (m *GetEventTypeListSchema) GetData() []GetEventTypeListSchemaDataable {
+// returns a []EventTypeable when successful
+func (m *GetEventTypeListSchema) GetData() []EventTypeable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetEventTypeListSchema) GetData() []GetEventTypeListSchemaDataable {
 func (m *GetEventTypeListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetEventTypeListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateEventTypeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetEventTypeListSchemaDataable, len(val))
+			res := make([]EventTypeable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetEventTypeListSchemaDataable)
+					res[i] = v.(EventTypeable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetEventTypeListSchema) Serialize(writer i878a80d2330e89d26896388a3f487
 }
 
 // SetData sets the data property value. The data property
-func (m *GetEventTypeListSchema) SetData(value []GetEventTypeListSchemaDataable) {
+func (m *GetEventTypeListSchema) SetData(value []EventTypeable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetEventTypeListSchema) SetTypeEscaped(value *string) {
 
 type GetEventTypeListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetEventTypeListSchemaDataable
+	GetData() []EventTypeable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetEventTypeListSchemaDataable)
+	SetData(value []EventTypeable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

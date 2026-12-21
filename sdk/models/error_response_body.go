@@ -15,7 +15,7 @@ type ErrorResponseBody struct {
 	// The detail property
 	detail *string
 	// The shape will be dependant on the error type
-	errors []Errorsable
+	errors []ErrorDetailable
 	// The title property
 	title *string
 }
@@ -54,8 +54,8 @@ func (m *ErrorResponseBody) GetDetail() *string {
 }
 
 // GetErrors gets the errors property value. The shape will be dependant on the error type
-// returns a []Errorsable when successful
-func (m *ErrorResponseBody) GetErrors() []Errorsable {
+// returns a []ErrorDetailable when successful
+func (m *ErrorResponseBody) GetErrors() []ErrorDetailable {
 	return m.errors
 }
 
@@ -74,15 +74,15 @@ func (m *ErrorResponseBody) GetFieldDeserializers() map[string]func(i878a80d2330
 		return nil
 	}
 	res["errors"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateErrorsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateErrorDetailFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]Errorsable, len(val))
+			res := make([]ErrorDetailable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(Errorsable)
+					res[i] = v.(ErrorDetailable)
 				}
 			}
 			m.SetErrors(res)
@@ -154,7 +154,7 @@ func (m *ErrorResponseBody) SetDetail(value *string) {
 }
 
 // SetErrors sets the errors property value. The shape will be dependant on the error type
-func (m *ErrorResponseBody) SetErrors(value []Errorsable) {
+func (m *ErrorResponseBody) SetErrors(value []ErrorDetailable) {
 	m.errors = value
 }
 
@@ -167,9 +167,9 @@ type ErrorResponseBodyable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDetail() *string
-	GetErrors() []Errorsable
+	GetErrors() []ErrorDetailable
 	GetTitle() *string
 	SetDetail(value *string)
-	SetErrors(value []Errorsable)
+	SetErrors(value []ErrorDetailable)
 	SetTitle(value *string)
 }

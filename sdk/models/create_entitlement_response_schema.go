@@ -11,7 +11,7 @@ type CreateEntitlementResponseSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data CreateEntitlementResponseSchemaDataable
+	data Entitlementable
 	// The type property
 	typeEscaped *string
 }
@@ -36,8 +36,8 @@ func (m *CreateEntitlementResponseSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateEntitlementResponseSchemaDataable when successful
-func (m *CreateEntitlementResponseSchema) GetData() CreateEntitlementResponseSchemaDataable {
+// returns a Entitlementable when successful
+func (m *CreateEntitlementResponseSchema) GetData() Entitlementable {
 	return m.data
 }
 
@@ -46,12 +46,12 @@ func (m *CreateEntitlementResponseSchema) GetData() CreateEntitlementResponseSch
 func (m *CreateEntitlementResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateEntitlementResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateEntitlementFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateEntitlementResponseSchemaDataable))
+			m.SetData(val.(Entitlementable))
 		}
 		return nil
 	}
@@ -103,7 +103,7 @@ func (m *CreateEntitlementResponseSchema) SetAdditionalData(value map[string]any
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateEntitlementResponseSchema) SetData(value CreateEntitlementResponseSchemaDataable) {
+func (m *CreateEntitlementResponseSchema) SetData(value Entitlementable) {
 	m.data = value
 }
 
@@ -115,8 +115,8 @@ func (m *CreateEntitlementResponseSchema) SetTypeEscaped(value *string) {
 type CreateEntitlementResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateEntitlementResponseSchemaDataable
+	GetData() Entitlementable
 	GetTypeEscaped() *string
-	SetData(value CreateEntitlementResponseSchemaDataable)
+	SetData(value Entitlementable)
 	SetTypeEscaped(value *string)
 }

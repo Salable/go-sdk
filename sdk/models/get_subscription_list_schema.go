@@ -9,7 +9,7 @@ import (
 
 type GetSubscriptionListSchema struct {
 	// The data property
-	data []GetSubscriptionListSchemaDataable
+	data []SubscriptionListItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetSubscriptionListSchemaFromDiscriminatorValue(parseNode i878a80d233
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetSubscriptionListSchemaDataable when successful
-func (m *GetSubscriptionListSchema) GetData() []GetSubscriptionListSchemaDataable {
+// returns a []SubscriptionListItemable when successful
+func (m *GetSubscriptionListSchema) GetData() []SubscriptionListItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetSubscriptionListSchema) GetData() []GetSubscriptionListSchemaDataabl
 func (m *GetSubscriptionListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetSubscriptionListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateSubscriptionListItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetSubscriptionListSchemaDataable, len(val))
+			res := make([]SubscriptionListItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetSubscriptionListSchemaDataable)
+					res[i] = v.(SubscriptionListItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetSubscriptionListSchema) Serialize(writer i878a80d2330e89d26896388a3f
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSubscriptionListSchema) SetData(value []GetSubscriptionListSchemaDataable) {
+func (m *GetSubscriptionListSchema) SetData(value []SubscriptionListItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetSubscriptionListSchema) SetTypeEscaped(value *string) {
 
 type GetSubscriptionListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetSubscriptionListSchemaDataable
+	GetData() []SubscriptionListItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetSubscriptionListSchemaDataable)
+	SetData(value []SubscriptionListItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

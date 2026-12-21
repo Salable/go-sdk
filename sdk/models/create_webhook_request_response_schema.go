@@ -9,7 +9,7 @@ import (
 
 type CreateWebhookRequestResponseSchema struct {
 	// The data property
-	data CreateWebhookRequestResponseSchemaDataable
+	data Webhookable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateCreateWebhookRequestResponseSchemaFromDiscriminatorValue(parseNode i8
 }
 
 // GetData gets the data property value. The data property
-// returns a CreateWebhookRequestResponseSchemaDataable when successful
-func (m *CreateWebhookRequestResponseSchema) GetData() CreateWebhookRequestResponseSchemaDataable {
+// returns a Webhookable when successful
+func (m *CreateWebhookRequestResponseSchema) GetData() Webhookable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *CreateWebhookRequestResponseSchema) GetData() CreateWebhookRequestRespo
 func (m *CreateWebhookRequestResponseSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateWebhookRequestResponseSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateWebhookFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(CreateWebhookRequestResponseSchemaDataable))
+			m.SetData(val.(Webhookable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateWebhookRequestResponseSchema) Serialize(writer i878a80d2330e89d26
 }
 
 // SetData sets the data property value. The data property
-func (m *CreateWebhookRequestResponseSchema) SetData(value CreateWebhookRequestResponseSchemaDataable) {
+func (m *CreateWebhookRequestResponseSchema) SetData(value Webhookable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateWebhookRequestResponseSchema) SetTypeEscaped(value *string) {
 
 type CreateWebhookRequestResponseSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() CreateWebhookRequestResponseSchemaDataable
+	GetData() Webhookable
 	GetTypeEscaped() *string
-	SetData(value CreateWebhookRequestResponseSchemaDataable)
+	SetData(value Webhookable)
 	SetTypeEscaped(value *string)
 }

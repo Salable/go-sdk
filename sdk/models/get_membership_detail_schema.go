@@ -9,7 +9,7 @@ import (
 
 type GetMembershipDetailSchema struct {
 	// The data property
-	data GetMembershipDetailSchemaDataable
+	data MembershipWithGroupable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetMembershipDetailSchemaFromDiscriminatorValue(parseNode i878a80d233
 }
 
 // GetData gets the data property value. The data property
-// returns a GetMembershipDetailSchemaDataable when successful
-func (m *GetMembershipDetailSchema) GetData() GetMembershipDetailSchemaDataable {
+// returns a MembershipWithGroupable when successful
+func (m *GetMembershipDetailSchema) GetData() MembershipWithGroupable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetMembershipDetailSchema) GetData() GetMembershipDetailSchemaDataable 
 func (m *GetMembershipDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetMembershipDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateMembershipWithGroupFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetMembershipDetailSchemaDataable))
+			m.SetData(val.(MembershipWithGroupable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetMembershipDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f
 }
 
 // SetData sets the data property value. The data property
-func (m *GetMembershipDetailSchema) SetData(value GetMembershipDetailSchemaDataable) {
+func (m *GetMembershipDetailSchema) SetData(value MembershipWithGroupable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetMembershipDetailSchema) SetTypeEscaped(value *string) {
 
 type GetMembershipDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetMembershipDetailSchemaDataable
+	GetData() MembershipWithGroupable
 	GetTypeEscaped() *string
-	SetData(value GetMembershipDetailSchemaDataable)
+	SetData(value MembershipWithGroupable)
 	SetTypeEscaped(value *string)
 }

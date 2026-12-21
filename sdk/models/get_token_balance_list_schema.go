@@ -9,7 +9,7 @@ import (
 
 type GetTokenBalanceListSchema struct {
 	// The data property
-	data []GetTokenBalanceListSchemaDataable
+	data []TokenBalanceable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetTokenBalanceListSchemaFromDiscriminatorValue(parseNode i878a80d233
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetTokenBalanceListSchemaDataable when successful
-func (m *GetTokenBalanceListSchema) GetData() []GetTokenBalanceListSchemaDataable {
+// returns a []TokenBalanceable when successful
+func (m *GetTokenBalanceListSchema) GetData() []TokenBalanceable {
 	return m.data
 }
 
@@ -37,15 +37,15 @@ func (m *GetTokenBalanceListSchema) GetData() []GetTokenBalanceListSchemaDataabl
 func (m *GetTokenBalanceListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetTokenBalanceListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateTokenBalanceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetTokenBalanceListSchemaDataable, len(val))
+			res := make([]TokenBalanceable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetTokenBalanceListSchemaDataable)
+					res[i] = v.(TokenBalanceable)
 				}
 			}
 			m.SetData(res)
@@ -95,7 +95,7 @@ func (m *GetTokenBalanceListSchema) Serialize(writer i878a80d2330e89d26896388a3f
 }
 
 // SetData sets the data property value. The data property
-func (m *GetTokenBalanceListSchema) SetData(value []GetTokenBalanceListSchemaDataable) {
+func (m *GetTokenBalanceListSchema) SetData(value []TokenBalanceable) {
 	m.data = value
 }
 
@@ -106,8 +106,8 @@ func (m *GetTokenBalanceListSchema) SetTypeEscaped(value *string) {
 
 type GetTokenBalanceListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetTokenBalanceListSchemaDataable
+	GetData() []TokenBalanceable
 	GetTypeEscaped() *string
-	SetData(value []GetTokenBalanceListSchemaDataable)
+	SetData(value []TokenBalanceable)
 	SetTypeEscaped(value *string)
 }

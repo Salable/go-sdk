@@ -9,7 +9,7 @@ import (
 
 type CreateGroupRequestSchema struct {
 	// Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-	grantees []CreateGroupRequestSchemaGranteesable
+	grantees []CreateGroupGranteeable
 	// The name property
 	name *string
 	// An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
@@ -33,15 +33,15 @@ func CreateCreateGroupRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330
 func (m *CreateGroupRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["grantees"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateCreateGroupRequestSchemaGranteesFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateCreateGroupGranteeFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]CreateGroupRequestSchemaGranteesable, len(val))
+			res := make([]CreateGroupGranteeable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(CreateGroupRequestSchemaGranteesable)
+					res[i] = v.(CreateGroupGranteeable)
 				}
 			}
 			m.SetGrantees(res)
@@ -72,8 +72,8 @@ func (m *CreateGroupRequestSchema) GetFieldDeserializers() map[string]func(i878a
 }
 
 // GetGrantees gets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-// returns a []CreateGroupRequestSchemaGranteesable when successful
-func (m *CreateGroupRequestSchema) GetGrantees() []CreateGroupRequestSchemaGranteesable {
+// returns a []CreateGroupGranteeable when successful
+func (m *CreateGroupRequestSchema) GetGrantees() []CreateGroupGranteeable {
 	return m.grantees
 }
 
@@ -119,7 +119,7 @@ func (m *CreateGroupRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f4
 }
 
 // SetGrantees sets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-func (m *CreateGroupRequestSchema) SetGrantees(value []CreateGroupRequestSchemaGranteesable) {
+func (m *CreateGroupRequestSchema) SetGrantees(value []CreateGroupGranteeable) {
 	m.grantees = value
 }
 
@@ -135,10 +135,10 @@ func (m *CreateGroupRequestSchema) SetOwner(value *string) {
 
 type CreateGroupRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetGrantees() []CreateGroupRequestSchemaGranteesable
+	GetGrantees() []CreateGroupGranteeable
 	GetName() *string
 	GetOwner() *string
-	SetGrantees(value []CreateGroupRequestSchemaGranteesable)
+	SetGrantees(value []CreateGroupGranteeable)
 	SetName(value *string)
 	SetOwner(value *string)
 }

@@ -7,16 +7,16 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// UpdateLineItemRequestSchema composed type wrapper for classes UpdateLineItemRequestSchemaFlatRateable, UpdateLineItemRequestSchemaMeteredable, UpdateLineItemRequestSchemaPerSeatable, UpdateLineItemRequestSchemaTokenable
+// UpdateLineItemRequestSchema composed type wrapper for classes LineItemUpdateFlatRateable, LineItemUpdateMeteredable, LineItemUpdatePerSeatable, LineItemUpdateTokenable
 type UpdateLineItemRequestSchema struct {
-	// Composed type representation for type UpdateLineItemRequestSchemaFlatRateable
-	updateLineItemRequestSchemaFlatRate UpdateLineItemRequestSchemaFlatRateable
-	// Composed type representation for type UpdateLineItemRequestSchemaMeteredable
-	updateLineItemRequestSchemaMetered UpdateLineItemRequestSchemaMeteredable
-	// Composed type representation for type UpdateLineItemRequestSchemaPerSeatable
-	updateLineItemRequestSchemaPerSeat UpdateLineItemRequestSchemaPerSeatable
-	// Composed type representation for type UpdateLineItemRequestSchemaTokenable
-	updateLineItemRequestSchemaToken UpdateLineItemRequestSchemaTokenable
+	// Composed type representation for type LineItemUpdateFlatRateable
+	lineItemUpdateFlatRate LineItemUpdateFlatRateable
+	// Composed type representation for type LineItemUpdateMeteredable
+	lineItemUpdateMetered LineItemUpdateMeteredable
+	// Composed type representation for type LineItemUpdatePerSeatable
+	lineItemUpdatePerSeat LineItemUpdatePerSeatable
+	// Composed type representation for type LineItemUpdateTokenable
+	lineItemUpdateToken LineItemUpdateTokenable
 }
 
 // NewUpdateLineItemRequestSchema instantiates a new UpdateLineItemRequestSchema and sets the default values.
@@ -30,33 +30,33 @@ func NewUpdateLineItemRequestSchema() *UpdateLineItemRequestSchema {
 func CreateUpdateLineItemRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	result := NewUpdateLineItemRequestSchema()
 	if parseNode != nil {
-		if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaFlatRateFromDiscriminatorValue); val != nil {
+		if val, err := parseNode.GetObjectValue(CreateLineItemUpdateFlatRateFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateLineItemRequestSchemaFlatRateable); ok {
-				result.SetUpdateLineItemRequestSchemaFlatRate(cast)
+			if cast, ok := val.(LineItemUpdateFlatRateable); ok {
+				result.SetLineItemUpdateFlatRate(cast)
 			}
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaMeteredFromDiscriminatorValue); val != nil {
+		} else if val, err := parseNode.GetObjectValue(CreateLineItemUpdateMeteredFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateLineItemRequestSchemaMeteredable); ok {
-				result.SetUpdateLineItemRequestSchemaMetered(cast)
+			if cast, ok := val.(LineItemUpdateMeteredable); ok {
+				result.SetLineItemUpdateMetered(cast)
 			}
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaPerSeatFromDiscriminatorValue); val != nil {
+		} else if val, err := parseNode.GetObjectValue(CreateLineItemUpdatePerSeatFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateLineItemRequestSchemaPerSeatable); ok {
-				result.SetUpdateLineItemRequestSchemaPerSeat(cast)
+			if cast, ok := val.(LineItemUpdatePerSeatable); ok {
+				result.SetLineItemUpdatePerSeat(cast)
 			}
-		} else if val, err := parseNode.GetObjectValue(CreateUpdateLineItemRequestSchemaTokenFromDiscriminatorValue); val != nil {
+		} else if val, err := parseNode.GetObjectValue(CreateLineItemUpdateTokenFromDiscriminatorValue); val != nil {
 			if err != nil {
 				return nil, err
 			}
-			if cast, ok := val.(UpdateLineItemRequestSchemaTokenable); ok {
-				result.SetUpdateLineItemRequestSchemaToken(cast)
+			if cast, ok := val.(LineItemUpdateTokenable); ok {
+				result.SetLineItemUpdateToken(cast)
 			}
 		}
 	}
@@ -75,49 +75,49 @@ func (m *UpdateLineItemRequestSchema) GetIsComposedType() bool {
 	return true
 }
 
-// GetUpdateLineItemRequestSchemaFlatRate gets the UpdateLineItemRequestSchemaFlatRate property value. Composed type representation for type UpdateLineItemRequestSchemaFlatRateable
-// returns a UpdateLineItemRequestSchemaFlatRateable when successful
-func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaFlatRate() UpdateLineItemRequestSchemaFlatRateable {
-	return m.updateLineItemRequestSchemaFlatRate
+// GetLineItemUpdateFlatRate gets the LineItemUpdateFlatRate property value. Composed type representation for type LineItemUpdateFlatRateable
+// returns a LineItemUpdateFlatRateable when successful
+func (m *UpdateLineItemRequestSchema) GetLineItemUpdateFlatRate() LineItemUpdateFlatRateable {
+	return m.lineItemUpdateFlatRate
 }
 
-// GetUpdateLineItemRequestSchemaMetered gets the UpdateLineItemRequestSchemaMetered property value. Composed type representation for type UpdateLineItemRequestSchemaMeteredable
-// returns a UpdateLineItemRequestSchemaMeteredable when successful
-func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaMetered() UpdateLineItemRequestSchemaMeteredable {
-	return m.updateLineItemRequestSchemaMetered
+// GetLineItemUpdateMetered gets the LineItemUpdateMetered property value. Composed type representation for type LineItemUpdateMeteredable
+// returns a LineItemUpdateMeteredable when successful
+func (m *UpdateLineItemRequestSchema) GetLineItemUpdateMetered() LineItemUpdateMeteredable {
+	return m.lineItemUpdateMetered
 }
 
-// GetUpdateLineItemRequestSchemaPerSeat gets the UpdateLineItemRequestSchemaPerSeat property value. Composed type representation for type UpdateLineItemRequestSchemaPerSeatable
-// returns a UpdateLineItemRequestSchemaPerSeatable when successful
-func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaPerSeat() UpdateLineItemRequestSchemaPerSeatable {
-	return m.updateLineItemRequestSchemaPerSeat
+// GetLineItemUpdatePerSeat gets the LineItemUpdatePerSeat property value. Composed type representation for type LineItemUpdatePerSeatable
+// returns a LineItemUpdatePerSeatable when successful
+func (m *UpdateLineItemRequestSchema) GetLineItemUpdatePerSeat() LineItemUpdatePerSeatable {
+	return m.lineItemUpdatePerSeat
 }
 
-// GetUpdateLineItemRequestSchemaToken gets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaTokenable
-// returns a UpdateLineItemRequestSchemaTokenable when successful
-func (m *UpdateLineItemRequestSchema) GetUpdateLineItemRequestSchemaToken() UpdateLineItemRequestSchemaTokenable {
-	return m.updateLineItemRequestSchemaToken
+// GetLineItemUpdateToken gets the LineItemUpdateToken property value. Composed type representation for type LineItemUpdateTokenable
+// returns a LineItemUpdateTokenable when successful
+func (m *UpdateLineItemRequestSchema) GetLineItemUpdateToken() LineItemUpdateTokenable {
+	return m.lineItemUpdateToken
 }
 
 // Serialize serializes information the current object
 func (m *UpdateLineItemRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetUpdateLineItemRequestSchemaFlatRate() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaFlatRate())
+	if m.GetLineItemUpdateFlatRate() != nil {
+		err := writer.WriteObjectValue("", m.GetLineItemUpdateFlatRate())
 		if err != nil {
 			return err
 		}
-	} else if m.GetUpdateLineItemRequestSchemaMetered() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaMetered())
+	} else if m.GetLineItemUpdateMetered() != nil {
+		err := writer.WriteObjectValue("", m.GetLineItemUpdateMetered())
 		if err != nil {
 			return err
 		}
-	} else if m.GetUpdateLineItemRequestSchemaPerSeat() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaPerSeat())
+	} else if m.GetLineItemUpdatePerSeat() != nil {
+		err := writer.WriteObjectValue("", m.GetLineItemUpdatePerSeat())
 		if err != nil {
 			return err
 		}
-	} else if m.GetUpdateLineItemRequestSchemaToken() != nil {
-		err := writer.WriteObjectValue("", m.GetUpdateLineItemRequestSchemaToken())
+	} else if m.GetLineItemUpdateToken() != nil {
+		err := writer.WriteObjectValue("", m.GetLineItemUpdateToken())
 		if err != nil {
 			return err
 		}
@@ -125,34 +125,34 @@ func (m *UpdateLineItemRequestSchema) Serialize(writer i878a80d2330e89d26896388a
 	return nil
 }
 
-// SetUpdateLineItemRequestSchemaFlatRate sets the UpdateLineItemRequestSchemaFlatRate property value. Composed type representation for type UpdateLineItemRequestSchemaFlatRateable
-func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaFlatRate(value UpdateLineItemRequestSchemaFlatRateable) {
-	m.updateLineItemRequestSchemaFlatRate = value
+// SetLineItemUpdateFlatRate sets the LineItemUpdateFlatRate property value. Composed type representation for type LineItemUpdateFlatRateable
+func (m *UpdateLineItemRequestSchema) SetLineItemUpdateFlatRate(value LineItemUpdateFlatRateable) {
+	m.lineItemUpdateFlatRate = value
 }
 
-// SetUpdateLineItemRequestSchemaMetered sets the UpdateLineItemRequestSchemaMetered property value. Composed type representation for type UpdateLineItemRequestSchemaMeteredable
-func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaMetered(value UpdateLineItemRequestSchemaMeteredable) {
-	m.updateLineItemRequestSchemaMetered = value
+// SetLineItemUpdateMetered sets the LineItemUpdateMetered property value. Composed type representation for type LineItemUpdateMeteredable
+func (m *UpdateLineItemRequestSchema) SetLineItemUpdateMetered(value LineItemUpdateMeteredable) {
+	m.lineItemUpdateMetered = value
 }
 
-// SetUpdateLineItemRequestSchemaPerSeat sets the UpdateLineItemRequestSchemaPerSeat property value. Composed type representation for type UpdateLineItemRequestSchemaPerSeatable
-func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaPerSeat(value UpdateLineItemRequestSchemaPerSeatable) {
-	m.updateLineItemRequestSchemaPerSeat = value
+// SetLineItemUpdatePerSeat sets the LineItemUpdatePerSeat property value. Composed type representation for type LineItemUpdatePerSeatable
+func (m *UpdateLineItemRequestSchema) SetLineItemUpdatePerSeat(value LineItemUpdatePerSeatable) {
+	m.lineItemUpdatePerSeat = value
 }
 
-// SetUpdateLineItemRequestSchemaToken sets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaTokenable
-func (m *UpdateLineItemRequestSchema) SetUpdateLineItemRequestSchemaToken(value UpdateLineItemRequestSchemaTokenable) {
-	m.updateLineItemRequestSchemaToken = value
+// SetLineItemUpdateToken sets the LineItemUpdateToken property value. Composed type representation for type LineItemUpdateTokenable
+func (m *UpdateLineItemRequestSchema) SetLineItemUpdateToken(value LineItemUpdateTokenable) {
+	m.lineItemUpdateToken = value
 }
 
 type UpdateLineItemRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetUpdateLineItemRequestSchemaFlatRate() UpdateLineItemRequestSchemaFlatRateable
-	GetUpdateLineItemRequestSchemaMetered() UpdateLineItemRequestSchemaMeteredable
-	GetUpdateLineItemRequestSchemaPerSeat() UpdateLineItemRequestSchemaPerSeatable
-	GetUpdateLineItemRequestSchemaToken() UpdateLineItemRequestSchemaTokenable
-	SetUpdateLineItemRequestSchemaFlatRate(value UpdateLineItemRequestSchemaFlatRateable)
-	SetUpdateLineItemRequestSchemaMetered(value UpdateLineItemRequestSchemaMeteredable)
-	SetUpdateLineItemRequestSchemaPerSeat(value UpdateLineItemRequestSchemaPerSeatable)
-	SetUpdateLineItemRequestSchemaToken(value UpdateLineItemRequestSchemaTokenable)
+	GetLineItemUpdateFlatRate() LineItemUpdateFlatRateable
+	GetLineItemUpdateMetered() LineItemUpdateMeteredable
+	GetLineItemUpdatePerSeat() LineItemUpdatePerSeatable
+	GetLineItemUpdateToken() LineItemUpdateTokenable
+	SetLineItemUpdateFlatRate(value LineItemUpdateFlatRateable)
+	SetLineItemUpdateMetered(value LineItemUpdateMeteredable)
+	SetLineItemUpdatePerSeat(value LineItemUpdatePerSeatable)
+	SetLineItemUpdateToken(value LineItemUpdateTokenable)
 }

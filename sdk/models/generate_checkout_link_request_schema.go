@@ -15,17 +15,17 @@ type GenerateCheckoutLinkRequestSchema struct {
 	// The cancelUrl property
 	cancelUrl *string
 	// The cardPrefillPreference property
-	cardPrefillPreference *GenerateCheckoutLinkRequestSchema_cardPrefillPreference
+	cardPrefillPreference *CardPrefillPreference
 	// The collectBillingAddress property
 	collectBillingAddress *bool
 	// The collectShippingAddress property
 	collectShippingAddress *bool
 	// A single Stripe coupon or promotion code to apply to the checkout session.
-	discounts []GenerateCheckoutLinkRequestSchemaDiscountsable
+	discounts []CheckoutDiscountable
 	// The email property
 	email *string
 	// Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-	paymentMethodCollection *GenerateCheckoutLinkRequestSchema_paymentMethodCollection
+	paymentMethodCollection *PaymentMethodCollection
 	// The successUrl property
 	successUrl *string
 	// The trialPeriodDays property
@@ -63,8 +63,8 @@ func (m *GenerateCheckoutLinkRequestSchema) GetCancelUrl() *string {
 }
 
 // GetCardPrefillPreference gets the cardPrefillPreference property value. The cardPrefillPreference property
-// returns a *GenerateCheckoutLinkRequestSchema_cardPrefillPreference when successful
-func (m *GenerateCheckoutLinkRequestSchema) GetCardPrefillPreference() *GenerateCheckoutLinkRequestSchema_cardPrefillPreference {
+// returns a *CardPrefillPreference when successful
+func (m *GenerateCheckoutLinkRequestSchema) GetCardPrefillPreference() *CardPrefillPreference {
 	return m.cardPrefillPreference
 }
 
@@ -81,8 +81,8 @@ func (m *GenerateCheckoutLinkRequestSchema) GetCollectShippingAddress() *bool {
 }
 
 // GetDiscounts gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-// returns a []GenerateCheckoutLinkRequestSchemaDiscountsable when successful
-func (m *GenerateCheckoutLinkRequestSchema) GetDiscounts() []GenerateCheckoutLinkRequestSchemaDiscountsable {
+// returns a []CheckoutDiscountable when successful
+func (m *GenerateCheckoutLinkRequestSchema) GetDiscounts() []CheckoutDiscountable {
 	return m.discounts
 }
 
@@ -127,12 +127,12 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 		return nil
 	}
 	res["cardPrefillPreference"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseGenerateCheckoutLinkRequestSchema_cardPrefillPreference)
+		val, err := n.GetEnumValue(ParseCardPrefillPreference)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCardPrefillPreference(val.(*GenerateCheckoutLinkRequestSchema_cardPrefillPreference))
+			m.SetCardPrefillPreference(val.(*CardPrefillPreference))
 		}
 		return nil
 	}
@@ -157,15 +157,15 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 		return nil
 	}
 	res["discounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGenerateCheckoutLinkRequestSchemaDiscountsFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateCheckoutDiscountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GenerateCheckoutLinkRequestSchemaDiscountsable, len(val))
+			res := make([]CheckoutDiscountable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GenerateCheckoutLinkRequestSchemaDiscountsable)
+					res[i] = v.(CheckoutDiscountable)
 				}
 			}
 			m.SetDiscounts(res)
@@ -183,12 +183,12 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 		return nil
 	}
 	res["paymentMethodCollection"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetEnumValue(ParseGenerateCheckoutLinkRequestSchema_paymentMethodCollection)
+		val, err := n.GetEnumValue(ParsePaymentMethodCollection)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPaymentMethodCollection(val.(*GenerateCheckoutLinkRequestSchema_paymentMethodCollection))
+			m.SetPaymentMethodCollection(val.(*PaymentMethodCollection))
 		}
 		return nil
 	}
@@ -216,8 +216,8 @@ func (m *GenerateCheckoutLinkRequestSchema) GetFieldDeserializers() map[string]f
 }
 
 // GetPaymentMethodCollection gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-// returns a *GenerateCheckoutLinkRequestSchema_paymentMethodCollection when successful
-func (m *GenerateCheckoutLinkRequestSchema) GetPaymentMethodCollection() *GenerateCheckoutLinkRequestSchema_paymentMethodCollection {
+// returns a *PaymentMethodCollection when successful
+func (m *GenerateCheckoutLinkRequestSchema) GetPaymentMethodCollection() *PaymentMethodCollection {
 	return m.paymentMethodCollection
 }
 
@@ -328,7 +328,7 @@ func (m *GenerateCheckoutLinkRequestSchema) SetCancelUrl(value *string) {
 }
 
 // SetCardPrefillPreference sets the cardPrefillPreference property value. The cardPrefillPreference property
-func (m *GenerateCheckoutLinkRequestSchema) SetCardPrefillPreference(value *GenerateCheckoutLinkRequestSchema_cardPrefillPreference) {
+func (m *GenerateCheckoutLinkRequestSchema) SetCardPrefillPreference(value *CardPrefillPreference) {
 	m.cardPrefillPreference = value
 }
 
@@ -343,7 +343,7 @@ func (m *GenerateCheckoutLinkRequestSchema) SetCollectShippingAddress(value *boo
 }
 
 // SetDiscounts sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-func (m *GenerateCheckoutLinkRequestSchema) SetDiscounts(value []GenerateCheckoutLinkRequestSchemaDiscountsable) {
+func (m *GenerateCheckoutLinkRequestSchema) SetDiscounts(value []CheckoutDiscountable) {
 	m.discounts = value
 }
 
@@ -353,7 +353,7 @@ func (m *GenerateCheckoutLinkRequestSchema) SetEmail(value *string) {
 }
 
 // SetPaymentMethodCollection sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-func (m *GenerateCheckoutLinkRequestSchema) SetPaymentMethodCollection(value *GenerateCheckoutLinkRequestSchema_paymentMethodCollection) {
+func (m *GenerateCheckoutLinkRequestSchema) SetPaymentMethodCollection(value *PaymentMethodCollection) {
 	m.paymentMethodCollection = value
 }
 
@@ -372,23 +372,23 @@ type GenerateCheckoutLinkRequestSchemaable interface {
 	GetAllowPromoCodes() *bool
 	GetAutomaticTax() *bool
 	GetCancelUrl() *string
-	GetCardPrefillPreference() *GenerateCheckoutLinkRequestSchema_cardPrefillPreference
+	GetCardPrefillPreference() *CardPrefillPreference
 	GetCollectBillingAddress() *bool
 	GetCollectShippingAddress() *bool
-	GetDiscounts() []GenerateCheckoutLinkRequestSchemaDiscountsable
+	GetDiscounts() []CheckoutDiscountable
 	GetEmail() *string
-	GetPaymentMethodCollection() *GenerateCheckoutLinkRequestSchema_paymentMethodCollection
+	GetPaymentMethodCollection() *PaymentMethodCollection
 	GetSuccessUrl() *string
 	GetTrialPeriodDays() *float64
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
 	SetCancelUrl(value *string)
-	SetCardPrefillPreference(value *GenerateCheckoutLinkRequestSchema_cardPrefillPreference)
+	SetCardPrefillPreference(value *CardPrefillPreference)
 	SetCollectBillingAddress(value *bool)
 	SetCollectShippingAddress(value *bool)
-	SetDiscounts(value []GenerateCheckoutLinkRequestSchemaDiscountsable)
+	SetDiscounts(value []CheckoutDiscountable)
 	SetEmail(value *string)
-	SetPaymentMethodCollection(value *GenerateCheckoutLinkRequestSchema_paymentMethodCollection)
+	SetPaymentMethodCollection(value *PaymentMethodCollection)
 	SetSuccessUrl(value *string)
 	SetTrialPeriodDays(value *float64)
 }

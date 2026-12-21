@@ -9,7 +9,7 @@ import (
 
 type CreateOwnerPortalRequestSchema struct {
 	// The portal features to enable for this session.
-	features CreateOwnerPortalRequestSchemaFeaturesable
+	features OwnerPortalFeaturesable
 	// The URL to redirect customers to after they have finished managing their subscription in the portal.
 	returnUrl *string
 }
@@ -27,8 +27,8 @@ func CreateCreateOwnerPortalRequestSchemaFromDiscriminatorValue(parseNode i878a8
 }
 
 // GetFeatures gets the features property value. The portal features to enable for this session.
-// returns a CreateOwnerPortalRequestSchemaFeaturesable when successful
-func (m *CreateOwnerPortalRequestSchema) GetFeatures() CreateOwnerPortalRequestSchemaFeaturesable {
+// returns a OwnerPortalFeaturesable when successful
+func (m *CreateOwnerPortalRequestSchema) GetFeatures() OwnerPortalFeaturesable {
 	return m.features
 }
 
@@ -37,12 +37,12 @@ func (m *CreateOwnerPortalRequestSchema) GetFeatures() CreateOwnerPortalRequestS
 func (m *CreateOwnerPortalRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["features"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCreateOwnerPortalRequestSchemaFeaturesFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateOwnerPortalFeaturesFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetFeatures(val.(CreateOwnerPortalRequestSchemaFeaturesable))
+			m.SetFeatures(val.(OwnerPortalFeaturesable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *CreateOwnerPortalRequestSchema) Serialize(writer i878a80d2330e89d268963
 }
 
 // SetFeatures sets the features property value. The portal features to enable for this session.
-func (m *CreateOwnerPortalRequestSchema) SetFeatures(value CreateOwnerPortalRequestSchemaFeaturesable) {
+func (m *CreateOwnerPortalRequestSchema) SetFeatures(value OwnerPortalFeaturesable) {
 	m.features = value
 }
 
@@ -94,8 +94,8 @@ func (m *CreateOwnerPortalRequestSchema) SetReturnUrl(value *string) {
 
 type CreateOwnerPortalRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetFeatures() CreateOwnerPortalRequestSchemaFeaturesable
+	GetFeatures() OwnerPortalFeaturesable
 	GetReturnUrl() *string
-	SetFeatures(value CreateOwnerPortalRequestSchemaFeaturesable)
+	SetFeatures(value OwnerPortalFeaturesable)
 	SetReturnUrl(value *string)
 }

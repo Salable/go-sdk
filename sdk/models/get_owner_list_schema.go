@@ -9,7 +9,7 @@ import (
 
 type GetOwnerListSchema struct {
 	// The data property
-	data []GetOwnerListSchemaDataable
+	data []OwnerListItemable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetOwnerListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetOwnerListSchemaDataable when successful
-func (m *GetOwnerListSchema) GetData() []GetOwnerListSchemaDataable {
+// returns a []OwnerListItemable when successful
+func (m *GetOwnerListSchema) GetData() []OwnerListItemable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetOwnerListSchema) GetData() []GetOwnerListSchemaDataable {
 func (m *GetOwnerListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetOwnerListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateOwnerListItemFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetOwnerListSchemaDataable, len(val))
+			res := make([]OwnerListItemable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetOwnerListSchemaDataable)
+					res[i] = v.(OwnerListItemable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetOwnerListSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 }
 
 // SetData sets the data property value. The data property
-func (m *GetOwnerListSchema) SetData(value []GetOwnerListSchemaDataable) {
+func (m *GetOwnerListSchema) SetData(value []OwnerListItemable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetOwnerListSchema) SetTypeEscaped(value *string) {
 
 type GetOwnerListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetOwnerListSchemaDataable
+	GetData() []OwnerListItemable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetOwnerListSchemaDataable)
+	SetData(value []OwnerListItemable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

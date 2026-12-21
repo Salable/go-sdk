@@ -9,7 +9,7 @@ import (
 
 type GetTierDetailSchema struct {
 	// The data property
-	data GetTierDetailSchemaDataable
+	data Tierable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetTierDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a GetTierDetailSchemaDataable when successful
-func (m *GetTierDetailSchema) GetData() GetTierDetailSchemaDataable {
+// returns a Tierable when successful
+func (m *GetTierDetailSchema) GetData() Tierable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetTierDetailSchema) GetData() GetTierDetailSchemaDataable {
 func (m *GetTierDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetTierDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateTierFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetTierDetailSchemaDataable))
+			m.SetData(val.(Tierable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetTierDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetTierDetailSchema) SetData(value GetTierDetailSchemaDataable) {
+func (m *GetTierDetailSchema) SetData(value Tierable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetTierDetailSchema) SetTypeEscaped(value *string) {
 
 type GetTierDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetTierDetailSchemaDataable
+	GetData() Tierable
 	GetTypeEscaped() *string
-	SetData(value GetTierDetailSchemaDataable)
+	SetData(value Tierable)
 	SetTypeEscaped(value *string)
 }

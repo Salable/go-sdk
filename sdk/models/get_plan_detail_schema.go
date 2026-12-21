@@ -9,7 +9,7 @@ import (
 
 type GetPlanDetailSchema struct {
 	// The data property
-	data GetPlanDetailSchemaDataable
+	data PlanExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetPlanDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a GetPlanDetailSchemaDataable when successful
-func (m *GetPlanDetailSchema) GetData() GetPlanDetailSchemaDataable {
+// returns a PlanExpandedable when successful
+func (m *GetPlanDetailSchema) GetData() PlanExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetPlanDetailSchema) GetData() GetPlanDetailSchemaDataable {
 func (m *GetPlanDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetPlanDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePlanExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetPlanDetailSchemaDataable))
+			m.SetData(val.(PlanExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetPlanDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetPlanDetailSchema) SetData(value GetPlanDetailSchemaDataable) {
+func (m *GetPlanDetailSchema) SetData(value PlanExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetPlanDetailSchema) SetTypeEscaped(value *string) {
 
 type GetPlanDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetPlanDetailSchemaDataable
+	GetData() PlanExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetPlanDetailSchemaDataable)
+	SetData(value PlanExpandedable)
 	SetTypeEscaped(value *string)
 }

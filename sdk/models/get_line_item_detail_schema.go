@@ -9,7 +9,7 @@ import (
 
 type GetLineItemDetailSchema struct {
 	// The data property
-	data GetLineItemDetailSchemaDataable
+	data LineItemExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetLineItemDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e
 }
 
 // GetData gets the data property value. The data property
-// returns a GetLineItemDetailSchemaDataable when successful
-func (m *GetLineItemDetailSchema) GetData() GetLineItemDetailSchemaDataable {
+// returns a LineItemExpandedable when successful
+func (m *GetLineItemDetailSchema) GetData() LineItemExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetLineItemDetailSchema) GetData() GetLineItemDetailSchemaDataable {
 func (m *GetLineItemDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetLineItemDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateLineItemExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetLineItemDetailSchemaDataable))
+			m.SetData(val.(LineItemExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetLineItemDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f48
 }
 
 // SetData sets the data property value. The data property
-func (m *GetLineItemDetailSchema) SetData(value GetLineItemDetailSchemaDataable) {
+func (m *GetLineItemDetailSchema) SetData(value LineItemExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetLineItemDetailSchema) SetTypeEscaped(value *string) {
 
 type GetLineItemDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetLineItemDetailSchemaDataable
+	GetData() LineItemExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetLineItemDetailSchemaDataable)
+	SetData(value LineItemExpandedable)
 	SetTypeEscaped(value *string)
 }

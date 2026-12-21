@@ -11,7 +11,7 @@ type GetCartListSchema struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
-	data []GetCartListSchemaDataable
+	data []CartWithOwnerable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -42,8 +42,8 @@ func (m *GetCartListSchema) GetAdditionalData() map[string]any {
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetCartListSchemaDataable when successful
-func (m *GetCartListSchema) GetData() []GetCartListSchemaDataable {
+// returns a []CartWithOwnerable when successful
+func (m *GetCartListSchema) GetData() []CartWithOwnerable {
 	return m.data
 }
 
@@ -52,15 +52,15 @@ func (m *GetCartListSchema) GetData() []GetCartListSchemaDataable {
 func (m *GetCartListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetCartListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateCartWithOwnerFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetCartListSchemaDataable, len(val))
+			res := make([]CartWithOwnerable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetCartListSchemaDataable)
+					res[i] = v.(CartWithOwnerable)
 				}
 			}
 			m.SetData(res)
@@ -187,7 +187,7 @@ func (m *GetCartListSchema) SetAdditionalData(value map[string]any) {
 }
 
 // SetData sets the data property value. The data property
-func (m *GetCartListSchema) SetData(value []GetCartListSchemaDataable) {
+func (m *GetCartListSchema) SetData(value []CartWithOwnerable) {
 	m.data = value
 }
 
@@ -214,12 +214,12 @@ func (m *GetCartListSchema) SetTypeEscaped(value *string) {
 type GetCartListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetCartListSchemaDataable
+	GetData() []CartWithOwnerable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetCartListSchemaDataable)
+	SetData(value []CartWithOwnerable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

@@ -9,7 +9,7 @@ import (
 
 type GetWebhookListSchema struct {
 	// The data property
-	data []GetWebhookListSchemaDataable
+	data []WebhookWithEventTypesable
 	// The hasMore property
 	hasMore *bool
 	// The nextCursor property
@@ -33,8 +33,8 @@ func CreateGetWebhookListSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetWebhookListSchemaDataable when successful
-func (m *GetWebhookListSchema) GetData() []GetWebhookListSchemaDataable {
+// returns a []WebhookWithEventTypesable when successful
+func (m *GetWebhookListSchema) GetData() []WebhookWithEventTypesable {
 	return m.data
 }
 
@@ -43,15 +43,15 @@ func (m *GetWebhookListSchema) GetData() []GetWebhookListSchemaDataable {
 func (m *GetWebhookListSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetWebhookListSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateWebhookWithEventTypesFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetWebhookListSchemaDataable, len(val))
+			res := make([]WebhookWithEventTypesable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetWebhookListSchemaDataable)
+					res[i] = v.(WebhookWithEventTypesable)
 				}
 			}
 			m.SetData(res)
@@ -167,7 +167,7 @@ func (m *GetWebhookListSchema) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetData sets the data property value. The data property
-func (m *GetWebhookListSchema) SetData(value []GetWebhookListSchemaDataable) {
+func (m *GetWebhookListSchema) SetData(value []WebhookWithEventTypesable) {
 	m.data = value
 }
 
@@ -193,12 +193,12 @@ func (m *GetWebhookListSchema) SetTypeEscaped(value *string) {
 
 type GetWebhookListSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetWebhookListSchemaDataable
+	GetData() []WebhookWithEventTypesable
 	GetHasMore() *bool
 	GetNextCursor() *string
 	GetPreviousCursor() *string
 	GetTypeEscaped() *string
-	SetData(value []GetWebhookListSchemaDataable)
+	SetData(value []WebhookWithEventTypesable)
 	SetHasMore(value *bool)
 	SetNextCursor(value *string)
 	SetPreviousCursor(value *string)

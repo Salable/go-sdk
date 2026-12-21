@@ -9,7 +9,7 @@ import (
 
 type GetCartDetailSchema struct {
 	// The data property
-	data GetCartDetailSchemaDataable
+	data CartExpandedable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetCartDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d2
 }
 
 // GetData gets the data property value. The data property
-// returns a GetCartDetailSchemaDataable when successful
-func (m *GetCartDetailSchema) GetData() GetCartDetailSchemaDataable {
+// returns a CartExpandedable when successful
+func (m *GetCartDetailSchema) GetData() CartExpandedable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetCartDetailSchema) GetData() GetCartDetailSchemaDataable {
 func (m *GetCartDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetCartDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCartExpandedFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetCartDetailSchemaDataable))
+			m.SetData(val.(CartExpandedable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetCartDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef
 }
 
 // SetData sets the data property value. The data property
-func (m *GetCartDetailSchema) SetData(value GetCartDetailSchemaDataable) {
+func (m *GetCartDetailSchema) SetData(value CartExpandedable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetCartDetailSchema) SetTypeEscaped(value *string) {
 
 type GetCartDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetCartDetailSchemaDataable
+	GetData() CartExpandedable
 	GetTypeEscaped() *string
-	SetData(value GetCartDetailSchemaDataable)
+	SetData(value CartExpandedable)
 	SetTypeEscaped(value *string)
 }

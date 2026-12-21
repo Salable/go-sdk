@@ -9,7 +9,7 @@ import (
 
 type GetSubscriptionInvoicesSchema struct {
 	// The data property
-	data []GetSubscriptionInvoicesSchemaDataable
+	data []Invoiceable
 }
 
 // NewGetSubscriptionInvoicesSchema instantiates a new GetSubscriptionInvoicesSchema and sets the default values.
@@ -25,8 +25,8 @@ func CreateGetSubscriptionInvoicesSchemaFromDiscriminatorValue(parseNode i878a80
 }
 
 // GetData gets the data property value. The data property
-// returns a []GetSubscriptionInvoicesSchemaDataable when successful
-func (m *GetSubscriptionInvoicesSchema) GetData() []GetSubscriptionInvoicesSchemaDataable {
+// returns a []Invoiceable when successful
+func (m *GetSubscriptionInvoicesSchema) GetData() []Invoiceable {
 	return m.data
 }
 
@@ -35,15 +35,15 @@ func (m *GetSubscriptionInvoicesSchema) GetData() []GetSubscriptionInvoicesSchem
 func (m *GetSubscriptionInvoicesSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateGetSubscriptionInvoicesSchemaDataFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			res := make([]GetSubscriptionInvoicesSchemaDataable, len(val))
+			res := make([]Invoiceable, len(val))
 			for i, v := range val {
 				if v != nil {
-					res[i] = v.(GetSubscriptionInvoicesSchemaDataable)
+					res[i] = v.(Invoiceable)
 				}
 			}
 			m.SetData(res)
@@ -71,12 +71,12 @@ func (m *GetSubscriptionInvoicesSchema) Serialize(writer i878a80d2330e89d2689638
 }
 
 // SetData sets the data property value. The data property
-func (m *GetSubscriptionInvoicesSchema) SetData(value []GetSubscriptionInvoicesSchemaDataable) {
+func (m *GetSubscriptionInvoicesSchema) SetData(value []Invoiceable) {
 	m.data = value
 }
 
 type GetSubscriptionInvoicesSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() []GetSubscriptionInvoicesSchemaDataable
-	SetData(value []GetSubscriptionInvoicesSchemaDataable)
+	GetData() []Invoiceable
+	SetData(value []Invoiceable)
 }

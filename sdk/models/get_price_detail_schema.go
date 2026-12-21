@@ -9,7 +9,7 @@ import (
 
 type GetPriceDetailSchema struct {
 	// The data property
-	data GetPriceDetailSchemaDataable
+	data Priceable
 	// The type property
 	typeEscaped *string
 }
@@ -27,8 +27,8 @@ func CreateGetPriceDetailSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d
 }
 
 // GetData gets the data property value. The data property
-// returns a GetPriceDetailSchemaDataable when successful
-func (m *GetPriceDetailSchema) GetData() GetPriceDetailSchemaDataable {
+// returns a Priceable when successful
+func (m *GetPriceDetailSchema) GetData() Priceable {
 	return m.data
 }
 
@@ -37,12 +37,12 @@ func (m *GetPriceDetailSchema) GetData() GetPriceDetailSchemaDataable {
 func (m *GetPriceDetailSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateGetPriceDetailSchemaDataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreatePriceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetData(val.(GetPriceDetailSchemaDataable))
+			m.SetData(val.(Priceable))
 		}
 		return nil
 	}
@@ -83,7 +83,7 @@ func (m *GetPriceDetailSchema) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetData sets the data property value. The data property
-func (m *GetPriceDetailSchema) SetData(value GetPriceDetailSchemaDataable) {
+func (m *GetPriceDetailSchema) SetData(value Priceable) {
 	m.data = value
 }
 
@@ -94,8 +94,8 @@ func (m *GetPriceDetailSchema) SetTypeEscaped(value *string) {
 
 type GetPriceDetailSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetData() GetPriceDetailSchemaDataable
+	GetData() Priceable
 	GetTypeEscaped() *string
-	SetData(value GetPriceDetailSchemaDataable)
+	SetData(value Priceable)
 	SetTypeEscaped(value *string)
 }
