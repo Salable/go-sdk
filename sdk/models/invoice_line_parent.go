@@ -11,7 +11,7 @@ type InvoiceLineParent struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The invoice_item_details property
-	invoice_item_details i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	invoice_item_details InvoiceLineInvoiceItemDetailsable
 	// The subscription_item_details property
 	subscription_item_details InvoiceSubscriptionItemDetailsable
 	// The type property
@@ -42,12 +42,12 @@ func (m *InvoiceLineParent) GetAdditionalData() map[string]any {
 func (m *InvoiceLineParent) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["invoice_item_details"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceLineInvoiceItemDetailsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInvoiceItemDetails(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetInvoiceItemDetails(val.(InvoiceLineInvoiceItemDetailsable))
 		}
 		return nil
 	}
@@ -75,8 +75,8 @@ func (m *InvoiceLineParent) GetFieldDeserializers() map[string]func(i878a80d2330
 }
 
 // GetInvoiceItemDetails gets the invoice_item_details property value. The invoice_item_details property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLineParent) GetInvoiceItemDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceLineInvoiceItemDetailsable when successful
+func (m *InvoiceLineParent) GetInvoiceItemDetails() InvoiceLineInvoiceItemDetailsable {
 	return m.invoice_item_details
 }
 
@@ -127,7 +127,7 @@ func (m *InvoiceLineParent) SetAdditionalData(value map[string]any) {
 }
 
 // SetInvoiceItemDetails sets the invoice_item_details property value. The invoice_item_details property
-func (m *InvoiceLineParent) SetInvoiceItemDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceLineParent) SetInvoiceItemDetails(value InvoiceLineInvoiceItemDetailsable) {
 	m.invoice_item_details = value
 }
 
@@ -144,10 +144,10 @@ func (m *InvoiceLineParent) SetTypeEscaped(value *string) {
 type InvoiceLineParentable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetInvoiceItemDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetInvoiceItemDetails() InvoiceLineInvoiceItemDetailsable
 	GetSubscriptionItemDetails() InvoiceSubscriptionItemDetailsable
 	GetTypeEscaped() *string
-	SetInvoiceItemDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetInvoiceItemDetails(value InvoiceLineInvoiceItemDetailsable)
 	SetSubscriptionItemDetails(value InvoiceSubscriptionItemDetailsable)
 	SetTypeEscaped(value *string)
 }

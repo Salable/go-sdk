@@ -12,62 +12,38 @@ type InvoiceLine struct {
 	additionalData map[string]any
 	// The amount property
 	amount *int32
-	// The amount_excluding_tax property
-	amount_excluding_tax *int32
 	// The currency property
 	currency *string
 	// The description property
 	description *string
 	// The discount_amounts property
-	discount_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	discount_amounts []InvoiceDiscountAmountable
 	// The discountable property
 	discountable *bool
 	// The discounts property
-	discounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	discounts []string
 	// The id property
 	id *string
 	// The invoice property
 	invoice *string
-	// The invoice_item property
-	invoice_item *string
 	// The livemode property
 	livemode *bool
-	// The metadata property
-	metadata InvoiceLineMetadataable
 	// The object property
 	object *string
 	// The parent property
 	parent InvoiceLineParentable
 	// The period property
 	period InvoicePeriodable
-	// The plan property
-	plan InvoicePlanable
 	// The pretax_credit_amounts property
-	pretax_credit_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The price property
-	price InvoicePriceable
+	pretax_credit_amounts []InvoicePretaxCreditAmountable
 	// The pricing property
 	pricing InvoicePricingable
-	// The proration property
-	proration *bool
-	// The proration_details property
-	proration_details InvoiceProrationDetailsable
 	// The quantity property
 	quantity *int32
 	// The subscription property
 	subscription *string
-	// The subscription_item property
-	subscription_item *string
-	// The tax_amounts property
-	tax_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The tax_rates property
-	tax_rates i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The taxes property
-	taxes i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The type property
-	typeEscaped *string
-	// The unit_amount_excluding_tax property
-	unit_amount_excluding_tax *string
+	taxes []InvoiceTaxable
 }
 
 // NewInvoiceLine instantiates a new InvoiceLine and sets the default values.
@@ -95,12 +71,6 @@ func (m *InvoiceLine) GetAmount() *int32 {
 	return m.amount
 }
 
-// GetAmountExcludingTax gets the amount_excluding_tax property value. The amount_excluding_tax property
-// returns a *int32 when successful
-func (m *InvoiceLine) GetAmountExcludingTax() *int32 {
-	return m.amount_excluding_tax
-}
-
 // GetCurrency gets the currency property value. The currency property
 // returns a *string when successful
 func (m *InvoiceLine) GetCurrency() *string {
@@ -120,14 +90,14 @@ func (m *InvoiceLine) GetDiscountable() *bool {
 }
 
 // GetDiscountAmounts gets the discount_amounts property value. The discount_amounts property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetDiscountAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceDiscountAmountable when successful
+func (m *InvoiceLine) GetDiscountAmounts() []InvoiceDiscountAmountable {
 	return m.discount_amounts
 }
 
 // GetDiscounts gets the discounts property value. The discounts property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetDiscounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []string when successful
+func (m *InvoiceLine) GetDiscounts() []string {
 	return m.discounts
 }
 
@@ -142,16 +112,6 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetAmount(val)
-		}
-		return nil
-	}
-	res["amount_excluding_tax"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetInt32Value()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetAmountExcludingTax(val)
 		}
 		return nil
 	}
@@ -176,12 +136,18 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		return nil
 	}
 	res["discount_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceDiscountAmountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDiscountAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceDiscountAmountable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceDiscountAmountable)
+				}
+			}
+			m.SetDiscountAmounts(res)
 		}
 		return nil
 	}
@@ -196,12 +162,18 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		return nil
 	}
 	res["discounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDiscounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetDiscounts(res)
 		}
 		return nil
 	}
@@ -225,16 +197,6 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
-	res["invoice_item"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetInvoiceItem(val)
-		}
-		return nil
-	}
 	res["livemode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -242,16 +204,6 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetLivemode(val)
-		}
-		return nil
-	}
-	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoiceLineMetadataFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMetadata(val.(InvoiceLineMetadataable))
 		}
 		return nil
 	}
@@ -285,33 +237,19 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
-	res["plan"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoicePlanFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPlan(val.(InvoicePlanable))
-		}
-		return nil
-	}
 	res["pretax_credit_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoicePretaxCreditAmountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPretaxCreditAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["price"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoicePriceFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPrice(val.(InvoicePriceable))
+			res := make([]InvoicePretaxCreditAmountable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoicePretaxCreditAmountable)
+				}
+			}
+			m.SetPretaxCreditAmounts(res)
 		}
 		return nil
 	}
@@ -322,26 +260,6 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		if val != nil {
 			m.SetPricing(val.(InvoicePricingable))
-		}
-		return nil
-	}
-	res["proration"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetProration(val)
-		}
-		return nil
-	}
-	res["proration_details"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoiceProrationDetailsFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetProrationDetails(val.(InvoiceProrationDetailsable))
 		}
 		return nil
 	}
@@ -365,63 +283,19 @@ func (m *InvoiceLine) GetFieldDeserializers() map[string]func(i878a80d2330e89d26
 		}
 		return nil
 	}
-	res["subscription_item"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetSubscriptionItem(val)
-		}
-		return nil
-	}
-	res["tax_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTaxAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["tax_rates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTaxRates(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["taxes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceTaxFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTaxes(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTypeEscaped(val)
-		}
-		return nil
-	}
-	res["unit_amount_excluding_tax"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetUnitAmountExcludingTax(val)
+			res := make([]InvoiceTaxable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceTaxable)
+				}
+			}
+			m.SetTaxes(res)
 		}
 		return nil
 	}
@@ -440,22 +314,10 @@ func (m *InvoiceLine) GetInvoice() *string {
 	return m.invoice
 }
 
-// GetInvoiceItem gets the invoice_item property value. The invoice_item property
-// returns a *string when successful
-func (m *InvoiceLine) GetInvoiceItem() *string {
-	return m.invoice_item
-}
-
 // GetLivemode gets the livemode property value. The livemode property
 // returns a *bool when successful
 func (m *InvoiceLine) GetLivemode() *bool {
 	return m.livemode
-}
-
-// GetMetadata gets the metadata property value. The metadata property
-// returns a InvoiceLineMetadataable when successful
-func (m *InvoiceLine) GetMetadata() InvoiceLineMetadataable {
-	return m.metadata
 }
 
 // GetObject gets the object property value. The object property
@@ -476,40 +338,16 @@ func (m *InvoiceLine) GetPeriod() InvoicePeriodable {
 	return m.period
 }
 
-// GetPlan gets the plan property value. The plan property
-// returns a InvoicePlanable when successful
-func (m *InvoiceLine) GetPlan() InvoicePlanable {
-	return m.plan
-}
-
 // GetPretaxCreditAmounts gets the pretax_credit_amounts property value. The pretax_credit_amounts property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetPretaxCreditAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoicePretaxCreditAmountable when successful
+func (m *InvoiceLine) GetPretaxCreditAmounts() []InvoicePretaxCreditAmountable {
 	return m.pretax_credit_amounts
-}
-
-// GetPrice gets the price property value. The price property
-// returns a InvoicePriceable when successful
-func (m *InvoiceLine) GetPrice() InvoicePriceable {
-	return m.price
 }
 
 // GetPricing gets the pricing property value. The pricing property
 // returns a InvoicePricingable when successful
 func (m *InvoiceLine) GetPricing() InvoicePricingable {
 	return m.pricing
-}
-
-// GetProration gets the proration property value. The proration property
-// returns a *bool when successful
-func (m *InvoiceLine) GetProration() *bool {
-	return m.proration
-}
-
-// GetProrationDetails gets the proration_details property value. The proration_details property
-// returns a InvoiceProrationDetailsable when successful
-func (m *InvoiceLine) GetProrationDetails() InvoiceProrationDetailsable {
-	return m.proration_details
 }
 
 // GetQuantity gets the quantity property value. The quantity property
@@ -524,52 +362,16 @@ func (m *InvoiceLine) GetSubscription() *string {
 	return m.subscription
 }
 
-// GetSubscriptionItem gets the subscription_item property value. The subscription_item property
-// returns a *string when successful
-func (m *InvoiceLine) GetSubscriptionItem() *string {
-	return m.subscription_item
-}
-
-// GetTaxAmounts gets the tax_amounts property value. The tax_amounts property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetTaxAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.tax_amounts
-}
-
 // GetTaxes gets the taxes property value. The taxes property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetTaxes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceTaxable when successful
+func (m *InvoiceLine) GetTaxes() []InvoiceTaxable {
 	return m.taxes
-}
-
-// GetTaxRates gets the tax_rates property value. The tax_rates property
-// returns a UntypedNodeable when successful
-func (m *InvoiceLine) GetTaxRates() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.tax_rates
-}
-
-// GetTypeEscaped gets the type property value. The type property
-// returns a *string when successful
-func (m *InvoiceLine) GetTypeEscaped() *string {
-	return m.typeEscaped
-}
-
-// GetUnitAmountExcludingTax gets the unit_amount_excluding_tax property value. The unit_amount_excluding_tax property
-// returns a *string when successful
-func (m *InvoiceLine) GetUnitAmountExcludingTax() *string {
-	return m.unit_amount_excluding_tax
 }
 
 // Serialize serializes information the current object
 func (m *InvoiceLine) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteInt32Value("amount", m.GetAmount())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteInt32Value("amount_excluding_tax", m.GetAmountExcludingTax())
 		if err != nil {
 			return err
 		}
@@ -592,14 +394,20 @@ func (m *InvoiceLine) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("discounts", m.GetDiscounts())
+	if m.GetDiscounts() != nil {
+		err := writer.WriteCollectionOfStringValues("discounts", m.GetDiscounts())
 		if err != nil {
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("discount_amounts", m.GetDiscountAmounts())
+	if m.GetDiscountAmounts() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetDiscountAmounts()))
+		for i, v := range m.GetDiscountAmounts() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("discount_amounts", cast)
 		if err != nil {
 			return err
 		}
@@ -617,19 +425,7 @@ func (m *InvoiceLine) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 		}
 	}
 	{
-		err := writer.WriteStringValue("invoice_item", m.GetInvoiceItem())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteBoolValue("livemode", m.GetLivemode())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("metadata", m.GetMetadata())
 		if err != nil {
 			return err
 		}
@@ -652,38 +448,20 @@ func (m *InvoiceLine) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("plan", m.GetPlan())
-		if err != nil {
-			return err
+	if m.GetPretaxCreditAmounts() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetPretaxCreditAmounts()))
+		for i, v := range m.GetPretaxCreditAmounts() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
 		}
-	}
-	{
-		err := writer.WriteObjectValue("pretax_credit_amounts", m.GetPretaxCreditAmounts())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("price", m.GetPrice())
+		err := writer.WriteCollectionOfObjectValues("pretax_credit_amounts", cast)
 		if err != nil {
 			return err
 		}
 	}
 	{
 		err := writer.WriteObjectValue("pricing", m.GetPricing())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteBoolValue("proration", m.GetProration())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("proration_details", m.GetProrationDetails())
 		if err != nil {
 			return err
 		}
@@ -700,38 +478,14 @@ func (m *InvoiceLine) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 			return err
 		}
 	}
-	{
-		err := writer.WriteStringValue("subscription_item", m.GetSubscriptionItem())
-		if err != nil {
-			return err
+	if m.GetTaxes() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTaxes()))
+		for i, v := range m.GetTaxes() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
 		}
-	}
-	{
-		err := writer.WriteObjectValue("taxes", m.GetTaxes())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("tax_amounts", m.GetTaxAmounts())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("tax_rates", m.GetTaxRates())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("type", m.GetTypeEscaped())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("unit_amount_excluding_tax", m.GetUnitAmountExcludingTax())
+		err := writer.WriteCollectionOfObjectValues("taxes", cast)
 		if err != nil {
 			return err
 		}
@@ -755,11 +509,6 @@ func (m *InvoiceLine) SetAmount(value *int32) {
 	m.amount = value
 }
 
-// SetAmountExcludingTax sets the amount_excluding_tax property value. The amount_excluding_tax property
-func (m *InvoiceLine) SetAmountExcludingTax(value *int32) {
-	m.amount_excluding_tax = value
-}
-
 // SetCurrency sets the currency property value. The currency property
 func (m *InvoiceLine) SetCurrency(value *string) {
 	m.currency = value
@@ -776,12 +525,12 @@ func (m *InvoiceLine) SetDiscountable(value *bool) {
 }
 
 // SetDiscountAmounts sets the discount_amounts property value. The discount_amounts property
-func (m *InvoiceLine) SetDiscountAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceLine) SetDiscountAmounts(value []InvoiceDiscountAmountable) {
 	m.discount_amounts = value
 }
 
 // SetDiscounts sets the discounts property value. The discounts property
-func (m *InvoiceLine) SetDiscounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceLine) SetDiscounts(value []string) {
 	m.discounts = value
 }
 
@@ -795,19 +544,9 @@ func (m *InvoiceLine) SetInvoice(value *string) {
 	m.invoice = value
 }
 
-// SetInvoiceItem sets the invoice_item property value. The invoice_item property
-func (m *InvoiceLine) SetInvoiceItem(value *string) {
-	m.invoice_item = value
-}
-
 // SetLivemode sets the livemode property value. The livemode property
 func (m *InvoiceLine) SetLivemode(value *bool) {
 	m.livemode = value
-}
-
-// SetMetadata sets the metadata property value. The metadata property
-func (m *InvoiceLine) SetMetadata(value InvoiceLineMetadataable) {
-	m.metadata = value
 }
 
 // SetObject sets the object property value. The object property
@@ -825,34 +564,14 @@ func (m *InvoiceLine) SetPeriod(value InvoicePeriodable) {
 	m.period = value
 }
 
-// SetPlan sets the plan property value. The plan property
-func (m *InvoiceLine) SetPlan(value InvoicePlanable) {
-	m.plan = value
-}
-
 // SetPretaxCreditAmounts sets the pretax_credit_amounts property value. The pretax_credit_amounts property
-func (m *InvoiceLine) SetPretaxCreditAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceLine) SetPretaxCreditAmounts(value []InvoicePretaxCreditAmountable) {
 	m.pretax_credit_amounts = value
-}
-
-// SetPrice sets the price property value. The price property
-func (m *InvoiceLine) SetPrice(value InvoicePriceable) {
-	m.price = value
 }
 
 // SetPricing sets the pricing property value. The pricing property
 func (m *InvoiceLine) SetPricing(value InvoicePricingable) {
 	m.pricing = value
-}
-
-// SetProration sets the proration property value. The proration property
-func (m *InvoiceLine) SetProration(value *bool) {
-	m.proration = value
-}
-
-// SetProrationDetails sets the proration_details property value. The proration_details property
-func (m *InvoiceLine) SetProrationDetails(value InvoiceProrationDetailsable) {
-	m.proration_details = value
 }
 
 // SetQuantity sets the quantity property value. The quantity property
@@ -865,95 +584,46 @@ func (m *InvoiceLine) SetSubscription(value *string) {
 	m.subscription = value
 }
 
-// SetSubscriptionItem sets the subscription_item property value. The subscription_item property
-func (m *InvoiceLine) SetSubscriptionItem(value *string) {
-	m.subscription_item = value
-}
-
-// SetTaxAmounts sets the tax_amounts property value. The tax_amounts property
-func (m *InvoiceLine) SetTaxAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.tax_amounts = value
-}
-
 // SetTaxes sets the taxes property value. The taxes property
-func (m *InvoiceLine) SetTaxes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceLine) SetTaxes(value []InvoiceTaxable) {
 	m.taxes = value
-}
-
-// SetTaxRates sets the tax_rates property value. The tax_rates property
-func (m *InvoiceLine) SetTaxRates(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.tax_rates = value
-}
-
-// SetTypeEscaped sets the type property value. The type property
-func (m *InvoiceLine) SetTypeEscaped(value *string) {
-	m.typeEscaped = value
-}
-
-// SetUnitAmountExcludingTax sets the unit_amount_excluding_tax property value. The unit_amount_excluding_tax property
-func (m *InvoiceLine) SetUnitAmountExcludingTax(value *string) {
-	m.unit_amount_excluding_tax = value
 }
 
 type InvoiceLineable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAmount() *int32
-	GetAmountExcludingTax() *int32
 	GetCurrency() *string
 	GetDescription() *string
 	GetDiscountable() *bool
-	GetDiscountAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDiscounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetDiscountAmounts() []InvoiceDiscountAmountable
+	GetDiscounts() []string
 	GetId() *string
 	GetInvoice() *string
-	GetInvoiceItem() *string
 	GetLivemode() *bool
-	GetMetadata() InvoiceLineMetadataable
 	GetObject() *string
 	GetParent() InvoiceLineParentable
 	GetPeriod() InvoicePeriodable
-	GetPlan() InvoicePlanable
-	GetPretaxCreditAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetPrice() InvoicePriceable
+	GetPretaxCreditAmounts() []InvoicePretaxCreditAmountable
 	GetPricing() InvoicePricingable
-	GetProration() *bool
-	GetProrationDetails() InvoiceProrationDetailsable
 	GetQuantity() *int32
 	GetSubscription() *string
-	GetSubscriptionItem() *string
-	GetTaxAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTaxes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTaxRates() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTypeEscaped() *string
-	GetUnitAmountExcludingTax() *string
+	GetTaxes() []InvoiceTaxable
 	SetAmount(value *int32)
-	SetAmountExcludingTax(value *int32)
 	SetCurrency(value *string)
 	SetDescription(value *string)
 	SetDiscountable(value *bool)
-	SetDiscountAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDiscounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetDiscountAmounts(value []InvoiceDiscountAmountable)
+	SetDiscounts(value []string)
 	SetId(value *string)
 	SetInvoice(value *string)
-	SetInvoiceItem(value *string)
 	SetLivemode(value *bool)
-	SetMetadata(value InvoiceLineMetadataable)
 	SetObject(value *string)
 	SetParent(value InvoiceLineParentable)
 	SetPeriod(value InvoicePeriodable)
-	SetPlan(value InvoicePlanable)
-	SetPretaxCreditAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetPrice(value InvoicePriceable)
+	SetPretaxCreditAmounts(value []InvoicePretaxCreditAmountable)
 	SetPricing(value InvoicePricingable)
-	SetProration(value *bool)
-	SetProrationDetails(value InvoiceProrationDetailsable)
 	SetQuantity(value *int32)
 	SetSubscription(value *string)
-	SetSubscriptionItem(value *string)
-	SetTaxAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTaxes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTaxRates(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTypeEscaped(value *string)
-	SetUnitAmountExcludingTax(value *string)
+	SetTaxes(value []InvoiceTaxable)
 }

@@ -15,7 +15,7 @@ type InvoicePricing struct {
 	// The type property
 	typeEscaped *string
 	// The unit_amount_decimal property
-	unit_amount_decimal i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	unit_amount_decimal *string
 }
 
 // NewInvoicePricing instantiates a new InvoicePricing and sets the default values.
@@ -62,12 +62,12 @@ func (m *InvoicePricing) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		return nil
 	}
 	res["unit_amount_decimal"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetUnitAmountDecimal(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetUnitAmountDecimal(val)
 		}
 		return nil
 	}
@@ -87,8 +87,8 @@ func (m *InvoicePricing) GetTypeEscaped() *string {
 }
 
 // GetUnitAmountDecimal gets the unit_amount_decimal property value. The unit_amount_decimal property
-// returns a UntypedNodeable when successful
-func (m *InvoicePricing) GetUnitAmountDecimal() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoicePricing) GetUnitAmountDecimal() *string {
 	return m.unit_amount_decimal
 }
 
@@ -107,7 +107,7 @@ func (m *InvoicePricing) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
-		err := writer.WriteObjectValue("unit_amount_decimal", m.GetUnitAmountDecimal())
+		err := writer.WriteStringValue("unit_amount_decimal", m.GetUnitAmountDecimal())
 		if err != nil {
 			return err
 		}
@@ -137,7 +137,7 @@ func (m *InvoicePricing) SetTypeEscaped(value *string) {
 }
 
 // SetUnitAmountDecimal sets the unit_amount_decimal property value. The unit_amount_decimal property
-func (m *InvoicePricing) SetUnitAmountDecimal(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoicePricing) SetUnitAmountDecimal(value *string) {
 	m.unit_amount_decimal = value
 }
 
@@ -146,8 +146,8 @@ type InvoicePricingable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetPriceDetails() InvoicePriceDetailsable
 	GetTypeEscaped() *string
-	GetUnitAmountDecimal() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetUnitAmountDecimal() *string
 	SetPriceDetails(value InvoicePriceDetailsable)
 	SetTypeEscaped(value *string)
-	SetUnitAmountDecimal(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetUnitAmountDecimal(value *string)
 }

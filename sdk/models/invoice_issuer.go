@@ -8,6 +8,8 @@ import (
 )
 
 type InvoiceIssuer struct {
+	// The account property
+	account *string
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The type property
@@ -27,6 +29,12 @@ func CreateInvoiceIssuerFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 	return NewInvoiceIssuer(), nil
 }
 
+// GetAccount gets the account property value. The account property
+// returns a *string when successful
+func (m *InvoiceIssuer) GetAccount() *string {
+	return m.account
+}
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
 func (m *InvoiceIssuer) GetAdditionalData() map[string]any {
@@ -37,6 +45,16 @@ func (m *InvoiceIssuer) GetAdditionalData() map[string]any {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *InvoiceIssuer) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["account"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAccount(val)
+		}
+		return nil
+	}
 	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -59,6 +77,12 @@ func (m *InvoiceIssuer) GetTypeEscaped() *string {
 // Serialize serializes information the current object
 func (m *InvoiceIssuer) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("account", m.GetAccount())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("type", m.GetTypeEscaped())
 		if err != nil {
 			return err
@@ -71,6 +95,11 @@ func (m *InvoiceIssuer) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	return nil
+}
+
+// SetAccount sets the account property value. The account property
+func (m *InvoiceIssuer) SetAccount(value *string) {
+	m.account = value
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -86,6 +115,8 @@ func (m *InvoiceIssuer) SetTypeEscaped(value *string) {
 type InvoiceIssuerable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAccount() *string
 	GetTypeEscaped() *string
+	SetAccount(value *string)
 	SetTypeEscaped(value *string)
 }

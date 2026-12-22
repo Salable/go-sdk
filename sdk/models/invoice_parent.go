@@ -11,7 +11,7 @@ type InvoiceParent struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The quote_details property
-	quote_details i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	quote_details InvoiceQuoteDetailsable
 	// The subscription_details property
 	subscription_details InvoiceParentSubscriptionDetailsable
 	// The type property
@@ -42,12 +42,12 @@ func (m *InvoiceParent) GetAdditionalData() map[string]any {
 func (m *InvoiceParent) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["quote_details"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceQuoteDetailsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetQuoteDetails(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetQuoteDetails(val.(InvoiceQuoteDetailsable))
 		}
 		return nil
 	}
@@ -75,8 +75,8 @@ func (m *InvoiceParent) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 }
 
 // GetQuoteDetails gets the quote_details property value. The quote_details property
-// returns a UntypedNodeable when successful
-func (m *InvoiceParent) GetQuoteDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceQuoteDetailsable when successful
+func (m *InvoiceParent) GetQuoteDetails() InvoiceQuoteDetailsable {
 	return m.quote_details
 }
 
@@ -127,7 +127,7 @@ func (m *InvoiceParent) SetAdditionalData(value map[string]any) {
 }
 
 // SetQuoteDetails sets the quote_details property value. The quote_details property
-func (m *InvoiceParent) SetQuoteDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceParent) SetQuoteDetails(value InvoiceQuoteDetailsable) {
 	m.quote_details = value
 }
 
@@ -144,10 +144,10 @@ func (m *InvoiceParent) SetTypeEscaped(value *string) {
 type InvoiceParentable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetQuoteDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetQuoteDetails() InvoiceQuoteDetailsable
 	GetSubscriptionDetails() InvoiceParentSubscriptionDetailsable
 	GetTypeEscaped() *string
-	SetQuoteDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetQuoteDetails(value InvoiceQuoteDetailsable)
 	SetSubscriptionDetails(value InvoiceParentSubscriptionDetailsable)
 	SetTypeEscaped(value *string)
 }

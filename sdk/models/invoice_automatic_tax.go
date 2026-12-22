@@ -11,15 +11,15 @@ type InvoiceAutomaticTax struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The disabled_reason property
-	disabled_reason i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	disabled_reason *string
 	// The enabled property
 	enabled *bool
 	// The liability property
-	liability i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	liability InvoiceTaxLiabilityable
 	// The provider property
-	provider i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	provider *string
 	// The status property
-	status i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	status *string
 }
 
 // NewInvoiceAutomaticTax instantiates a new InvoiceAutomaticTax and sets the default values.
@@ -42,8 +42,8 @@ func (m *InvoiceAutomaticTax) GetAdditionalData() map[string]any {
 }
 
 // GetDisabledReason gets the disabled_reason property value. The disabled_reason property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAutomaticTax) GetDisabledReason() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAutomaticTax) GetDisabledReason() *string {
 	return m.disabled_reason
 }
 
@@ -58,12 +58,12 @@ func (m *InvoiceAutomaticTax) GetEnabled() *bool {
 func (m *InvoiceAutomaticTax) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["disabled_reason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDisabledReason(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetDisabledReason(val)
 		}
 		return nil
 	}
@@ -78,32 +78,32 @@ func (m *InvoiceAutomaticTax) GetFieldDeserializers() map[string]func(i878a80d23
 		return nil
 	}
 	res["liability"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceTaxLiabilityFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetLiability(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetLiability(val.(InvoiceTaxLiabilityable))
 		}
 		return nil
 	}
 	res["provider"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetProvider(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetProvider(val)
 		}
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -111,27 +111,27 @@ func (m *InvoiceAutomaticTax) GetFieldDeserializers() map[string]func(i878a80d23
 }
 
 // GetLiability gets the liability property value. The liability property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAutomaticTax) GetLiability() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceTaxLiabilityable when successful
+func (m *InvoiceAutomaticTax) GetLiability() InvoiceTaxLiabilityable {
 	return m.liability
 }
 
 // GetProvider gets the provider property value. The provider property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAutomaticTax) GetProvider() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAutomaticTax) GetProvider() *string {
 	return m.provider
 }
 
 // GetStatus gets the status property value. The status property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAutomaticTax) GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAutomaticTax) GetStatus() *string {
 	return m.status
 }
 
 // Serialize serializes information the current object
 func (m *InvoiceAutomaticTax) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("disabled_reason", m.GetDisabledReason())
+		err := writer.WriteStringValue("disabled_reason", m.GetDisabledReason())
 		if err != nil {
 			return err
 		}
@@ -149,13 +149,13 @@ func (m *InvoiceAutomaticTax) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
-		err := writer.WriteObjectValue("provider", m.GetProvider())
+		err := writer.WriteStringValue("provider", m.GetProvider())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -175,7 +175,7 @@ func (m *InvoiceAutomaticTax) SetAdditionalData(value map[string]any) {
 }
 
 // SetDisabledReason sets the disabled_reason property value. The disabled_reason property
-func (m *InvoiceAutomaticTax) SetDisabledReason(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAutomaticTax) SetDisabledReason(value *string) {
 	m.disabled_reason = value
 }
 
@@ -185,31 +185,31 @@ func (m *InvoiceAutomaticTax) SetEnabled(value *bool) {
 }
 
 // SetLiability sets the liability property value. The liability property
-func (m *InvoiceAutomaticTax) SetLiability(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAutomaticTax) SetLiability(value InvoiceTaxLiabilityable) {
 	m.liability = value
 }
 
 // SetProvider sets the provider property value. The provider property
-func (m *InvoiceAutomaticTax) SetProvider(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAutomaticTax) SetProvider(value *string) {
 	m.provider = value
 }
 
 // SetStatus sets the status property value. The status property
-func (m *InvoiceAutomaticTax) SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAutomaticTax) SetStatus(value *string) {
 	m.status = value
 }
 
 type InvoiceAutomaticTaxable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetDisabledReason() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetDisabledReason() *string
 	GetEnabled() *bool
-	GetLiability() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetProvider() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	SetDisabledReason(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	GetLiability() InvoiceTaxLiabilityable
+	GetProvider() *string
+	GetStatus() *string
+	SetDisabledReason(value *string)
 	SetEnabled(value *bool)
-	SetLiability(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetProvider(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetLiability(value InvoiceTaxLiabilityable)
+	SetProvider(value *string)
+	SetStatus(value *string)
 }

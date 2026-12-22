@@ -13,11 +13,11 @@ type InvoiceStatusTransitions struct {
 	// The finalized_at property
 	finalized_at *int32
 	// The marked_uncollectible_at property
-	marked_uncollectible_at i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	marked_uncollectible_at *int32
 	// The paid_at property
 	paid_at *int32
 	// The voided_at property
-	voided_at i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	voided_at *int32
 }
 
 // NewInvoiceStatusTransitions instantiates a new InvoiceStatusTransitions and sets the default values.
@@ -54,12 +54,12 @@ func (m *InvoiceStatusTransitions) GetFieldDeserializers() map[string]func(i878a
 		return nil
 	}
 	res["marked_uncollectible_at"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMarkedUncollectibleAt(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetMarkedUncollectibleAt(val)
 		}
 		return nil
 	}
@@ -74,12 +74,12 @@ func (m *InvoiceStatusTransitions) GetFieldDeserializers() map[string]func(i878a
 		return nil
 	}
 	res["voided_at"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetVoidedAt(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetVoidedAt(val)
 		}
 		return nil
 	}
@@ -93,8 +93,8 @@ func (m *InvoiceStatusTransitions) GetFinalizedAt() *int32 {
 }
 
 // GetMarkedUncollectibleAt gets the marked_uncollectible_at property value. The marked_uncollectible_at property
-// returns a UntypedNodeable when successful
-func (m *InvoiceStatusTransitions) GetMarkedUncollectibleAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *int32 when successful
+func (m *InvoiceStatusTransitions) GetMarkedUncollectibleAt() *int32 {
 	return m.marked_uncollectible_at
 }
 
@@ -105,8 +105,8 @@ func (m *InvoiceStatusTransitions) GetPaidAt() *int32 {
 }
 
 // GetVoidedAt gets the voided_at property value. The voided_at property
-// returns a UntypedNodeable when successful
-func (m *InvoiceStatusTransitions) GetVoidedAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *int32 when successful
+func (m *InvoiceStatusTransitions) GetVoidedAt() *int32 {
 	return m.voided_at
 }
 
@@ -119,7 +119,7 @@ func (m *InvoiceStatusTransitions) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("marked_uncollectible_at", m.GetMarkedUncollectibleAt())
+		err := writer.WriteInt32Value("marked_uncollectible_at", m.GetMarkedUncollectibleAt())
 		if err != nil {
 			return err
 		}
@@ -131,7 +131,7 @@ func (m *InvoiceStatusTransitions) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("voided_at", m.GetVoidedAt())
+		err := writer.WriteInt32Value("voided_at", m.GetVoidedAt())
 		if err != nil {
 			return err
 		}
@@ -156,7 +156,7 @@ func (m *InvoiceStatusTransitions) SetFinalizedAt(value *int32) {
 }
 
 // SetMarkedUncollectibleAt sets the marked_uncollectible_at property value. The marked_uncollectible_at property
-func (m *InvoiceStatusTransitions) SetMarkedUncollectibleAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceStatusTransitions) SetMarkedUncollectibleAt(value *int32) {
 	m.marked_uncollectible_at = value
 }
 
@@ -166,7 +166,7 @@ func (m *InvoiceStatusTransitions) SetPaidAt(value *int32) {
 }
 
 // SetVoidedAt sets the voided_at property value. The voided_at property
-func (m *InvoiceStatusTransitions) SetVoidedAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceStatusTransitions) SetVoidedAt(value *int32) {
 	m.voided_at = value
 }
 
@@ -174,11 +174,11 @@ type InvoiceStatusTransitionsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetFinalizedAt() *int32
-	GetMarkedUncollectibleAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetMarkedUncollectibleAt() *int32
 	GetPaidAt() *int32
-	GetVoidedAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetVoidedAt() *int32
 	SetFinalizedAt(value *int32)
-	SetMarkedUncollectibleAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetMarkedUncollectibleAt(value *int32)
 	SetPaidAt(value *int32)
-	SetVoidedAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetVoidedAt(value *int32)
 }

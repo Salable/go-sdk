@@ -13,7 +13,7 @@ type Invoice struct {
 	// The account_name property
 	account_name *string
 	// The account_tax_ids property
-	account_tax_ids i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	account_tax_ids []string
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The amount_due property
@@ -28,8 +28,6 @@ type Invoice struct {
 	amount_shipping *int32
 	// The application property
 	application *string
-	// The application_fee_amount property
-	application_fee_amount i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The attempt_count property
 	attempt_count *int32
 	// The attempted property
@@ -39,19 +37,19 @@ type Invoice struct {
 	// The automatic_tax property
 	automatic_tax InvoiceAutomaticTaxable
 	// The automatically_finalizes_at property
-	automatically_finalizes_at i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	automatically_finalizes_at *int32
 	// The billing_reason property
 	billing_reason *string
-	// The charge property
-	charge i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The collection_method property
 	collection_method *string
+	// The confirmation_secret property
+	confirmation_secret InvoiceConfirmationSecretable
 	// The created property
 	created *int32
 	// The currency property
 	currency *string
 	// The custom_fields property
-	custom_fields i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	custom_fields []InvoiceCustomFieldable
 	// The customer property
 	customer *string
 	// The customer_address property
@@ -61,35 +59,33 @@ type Invoice struct {
 	// The customer_name property
 	customer_name *string
 	// The customer_phone property
-	customer_phone i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	customer_phone *string
 	// The customer_shipping property
-	customer_shipping i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	customer_shipping InvoiceCustomerShippingable
 	// The customer_tax_exempt property
 	customer_tax_exempt *string
 	// The customer_tax_ids property
-	customer_tax_ids i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	customer_tax_ids []InvoiceCustomerTaxIdable
 	// The default_payment_method property
-	default_payment_method i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	default_payment_method *string
 	// The default_source property
-	default_source i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	default_source *string
 	// The default_tax_rates property
-	default_tax_rates i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	default_tax_rates []InvoiceTaxRateable
 	// The description property
-	description i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The discount property
-	discount i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The discounts property
+	description *string
+	// Discount IDs by default, or discount objects with expand=discounts.
 	discounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The due_date property
-	due_date i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	due_date *int32
 	// The effective_at property
 	effective_at *int32
 	// The ending_balance property
 	ending_balance *int32
 	// The footer property
-	footer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	footer *string
 	// The from_invoice property
-	from_invoice i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	from_invoice InvoiceFromInvoiceable
 	// The hosted_invoice_url property
 	hosted_invoice_url *string
 	// The id property
@@ -98,34 +94,26 @@ type Invoice struct {
 	invoice_pdf *string
 	// The issuer property
 	issuer InvoiceIssuerable
-	// The last_finalization_error property
-	last_finalization_error i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The latest_revision property
-	latest_revision i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	latest_revision *string
 	// The lines property
 	lines InvoiceLineListable
 	// The livemode property
 	livemode *bool
-	// The metadata property
-	metadata InvoiceMetadataable
 	// The next_payment_attempt property
-	next_payment_attempt i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	next_payment_attempt *int32
 	// The number property
 	number *string
 	// The object property
 	object *string
 	// The on_behalf_of property
-	on_behalf_of i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The paid property
-	paid *bool
-	// The paid_out_of_band property
-	paid_out_of_band *bool
+	on_behalf_of *string
 	// The parent property
 	parent InvoiceParentable
-	// The payment_intent property
-	payment_intent i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The payment_settings property
 	payment_settings InvoicePaymentSettingsable
+	// The payments property
+	payments InvoicePaymentListable
 	// The period_end property
 	period_end *int32
 	// The period_start property
@@ -134,119 +122,42 @@ type Invoice struct {
 	post_payment_credit_notes_amount *int32
 	// The pre_payment_credit_notes_amount property
 	pre_payment_credit_notes_amount *int32
-	// The quote property
-	quote i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The receipt_number property
-	receipt_number i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	receipt_number *string
 	// The rendering property
-	rendering i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	rendering InvoiceRenderingable
 	// The shipping_cost property
-	shipping_cost i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	shipping_cost InvoiceShippingCostable
 	// The shipping_details property
-	shipping_details i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	shipping_details InvoiceShippingDetailsable
 	// The starting_balance property
 	starting_balance *int32
 	// The statement_descriptor property
-	statement_descriptor i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	statement_descriptor *string
 	// The status property
-	status Invoice_Invoice_statusable
+	status *string
 	// The status_transitions property
 	status_transitions InvoiceStatusTransitionsable
-	// The subscription property
-	subscription *string
-	// The subscription_details property
-	subscription_details InvoiceSubscriptionDetailsable
 	// The subtotal property
 	subtotal *int32
 	// The subtotal_excluding_tax property
 	subtotal_excluding_tax *int32
-	// The tax property
-	tax i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	// The test_clock property
-	test_clock i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	test_clock *string
+	// The threshold_reason property
+	threshold_reason InvoiceThresholdReasonable
 	// The total property
 	total *int32
 	// The total_discount_amounts property
-	total_discount_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	total_discount_amounts []InvoiceTotalDiscountAmountable
 	// The total_excluding_tax property
 	total_excluding_tax *int32
 	// The total_pretax_credit_amounts property
-	total_pretax_credit_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The total_tax_amounts property
-	total_tax_amounts i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	total_pretax_credit_amounts []InvoiceTotalPretaxCreditAmountable
 	// The total_taxes property
-	total_taxes i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The transfer_data property
-	transfer_data i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	total_taxes []InvoiceTotalTaxable
 	// The webhooks_delivered_at property
 	webhooks_delivered_at *int32
-}
-
-// Invoice_Invoice_status composed type wrapper for classes string
-type Invoice_Invoice_status struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewInvoice_Invoice_status instantiates a new Invoice_Invoice_status and sets the default values.
-func NewInvoice_Invoice_status() *Invoice_Invoice_status {
-	m := &Invoice_Invoice_status{}
-	return m
-}
-
-// CreateInvoice_Invoice_statusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateInvoice_Invoice_statusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewInvoice_Invoice_status()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *Invoice_Invoice_status) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *Invoice_Invoice_status) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *Invoice_Invoice_status) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *Invoice_Invoice_status) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *Invoice_Invoice_status) SetString(value *string) {
-	m.string = value
-}
-
-type Invoice_Invoice_statusable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewInvoice instantiates a new Invoice and sets the default values.
@@ -275,8 +186,8 @@ func (m *Invoice) GetAccountName() *string {
 }
 
 // GetAccountTaxIds gets the account_tax_ids property value. The account_tax_ids property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetAccountTaxIds() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []string when successful
+func (m *Invoice) GetAccountTaxIds() []string {
 	return m.account_tax_ids
 }
 
@@ -322,12 +233,6 @@ func (m *Invoice) GetApplication() *string {
 	return m.application
 }
 
-// GetApplicationFeeAmount gets the application_fee_amount property value. The application_fee_amount property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetApplicationFeeAmount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.application_fee_amount
-}
-
 // GetAttemptCount gets the attempt_count property value. The attempt_count property
 // returns a *int32 when successful
 func (m *Invoice) GetAttemptCount() *int32 {
@@ -347,8 +252,8 @@ func (m *Invoice) GetAutoAdvance() *bool {
 }
 
 // GetAutomaticallyFinalizesAt gets the automatically_finalizes_at property value. The automatically_finalizes_at property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetAutomaticallyFinalizesAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *int32 when successful
+func (m *Invoice) GetAutomaticallyFinalizesAt() *int32 {
 	return m.automatically_finalizes_at
 }
 
@@ -364,16 +269,16 @@ func (m *Invoice) GetBillingReason() *string {
 	return m.billing_reason
 }
 
-// GetCharge gets the charge property value. The charge property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetCharge() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.charge
-}
-
 // GetCollectionMethod gets the collection_method property value. The collection_method property
 // returns a *string when successful
 func (m *Invoice) GetCollectionMethod() *string {
 	return m.collection_method
+}
+
+// GetConfirmationSecret gets the confirmation_secret property value. The confirmation_secret property
+// returns a InvoiceConfirmationSecretable when successful
+func (m *Invoice) GetConfirmationSecret() InvoiceConfirmationSecretable {
+	return m.confirmation_secret
 }
 
 // GetCreated gets the created property value. The created property
@@ -413,14 +318,14 @@ func (m *Invoice) GetCustomerName() *string {
 }
 
 // GetCustomerPhone gets the customer_phone property value. The customer_phone property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetCustomerPhone() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetCustomerPhone() *string {
 	return m.customer_phone
 }
 
 // GetCustomerShipping gets the customer_shipping property value. The customer_shipping property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetCustomerShipping() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceCustomerShippingable when successful
+func (m *Invoice) GetCustomerShipping() InvoiceCustomerShippingable {
 	return m.customer_shipping
 }
 
@@ -431,56 +336,50 @@ func (m *Invoice) GetCustomerTaxExempt() *string {
 }
 
 // GetCustomerTaxIds gets the customer_tax_ids property value. The customer_tax_ids property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetCustomerTaxIds() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceCustomerTaxIdable when successful
+func (m *Invoice) GetCustomerTaxIds() []InvoiceCustomerTaxIdable {
 	return m.customer_tax_ids
 }
 
 // GetCustomFields gets the custom_fields property value. The custom_fields property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetCustomFields() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceCustomFieldable when successful
+func (m *Invoice) GetCustomFields() []InvoiceCustomFieldable {
 	return m.custom_fields
 }
 
 // GetDefaultPaymentMethod gets the default_payment_method property value. The default_payment_method property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDefaultPaymentMethod() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetDefaultPaymentMethod() *string {
 	return m.default_payment_method
 }
 
 // GetDefaultSource gets the default_source property value. The default_source property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDefaultSource() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetDefaultSource() *string {
 	return m.default_source
 }
 
 // GetDefaultTaxRates gets the default_tax_rates property value. The default_tax_rates property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDefaultTaxRates() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceTaxRateable when successful
+func (m *Invoice) GetDefaultTaxRates() []InvoiceTaxRateable {
 	return m.default_tax_rates
 }
 
 // GetDescription gets the description property value. The description property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDescription() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetDescription() *string {
 	return m.description
 }
 
-// GetDiscount gets the discount property value. The discount property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDiscount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.discount
-}
-
-// GetDiscounts gets the discounts property value. The discounts property
+// GetDiscounts gets the discounts property value. Discount IDs by default, or discount objects with expand=discounts.
 // returns a UntypedNodeable when successful
 func (m *Invoice) GetDiscounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
 	return m.discounts
 }
 
 // GetDueDate gets the due_date property value. The due_date property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetDueDate() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *int32 when successful
+func (m *Invoice) GetDueDate() *int32 {
 	return m.due_date
 }
 
@@ -521,12 +420,18 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["account_tax_ids"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetAccountTaxIds(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetAccountTaxIds(res)
 		}
 		return nil
 	}
@@ -590,16 +495,6 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["application_fee_amount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetApplicationFeeAmount(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["attempt_count"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -641,12 +536,12 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["automatically_finalizes_at"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetAutomaticallyFinalizesAt(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetAutomaticallyFinalizesAt(val)
 		}
 		return nil
 	}
@@ -660,16 +555,6 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["charge"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetCharge(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["collection_method"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -677,6 +562,16 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		if val != nil {
 			m.SetCollectionMethod(val)
+		}
+		return nil
+	}
+	res["confirmation_secret"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateInvoiceConfirmationSecretFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetConfirmationSecret(val.(InvoiceConfirmationSecretable))
 		}
 		return nil
 	}
@@ -701,12 +596,18 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["custom_fields"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceCustomFieldFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCustomFields(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceCustomFieldable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceCustomFieldable)
+				}
+			}
+			m.SetCustomFields(res)
 		}
 		return nil
 	}
@@ -751,22 +652,22 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["customer_phone"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCustomerPhone(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCustomerPhone(val)
 		}
 		return nil
 	}
 	res["customer_shipping"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceCustomerShippingFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCustomerShipping(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCustomerShipping(val.(InvoiceCustomerShippingable))
 		}
 		return nil
 	}
@@ -781,62 +682,64 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["customer_tax_ids"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceCustomerTaxIdFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCustomerTaxIds(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceCustomerTaxIdable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceCustomerTaxIdable)
+				}
+			}
+			m.SetCustomerTaxIds(res)
 		}
 		return nil
 	}
 	res["default_payment_method"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDefaultPaymentMethod(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetDefaultPaymentMethod(val)
 		}
 		return nil
 	}
 	res["default_source"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDefaultSource(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetDefaultSource(val)
 		}
 		return nil
 	}
 	res["default_tax_rates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceTaxRateFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDefaultTaxRates(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceTaxRateable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceTaxRateable)
+				}
+			}
+			m.SetDefaultTaxRates(res)
 		}
 		return nil
 	}
 	res["description"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDescription(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["discount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetDiscount(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetDescription(val)
 		}
 		return nil
 	}
@@ -851,12 +754,12 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["due_date"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDueDate(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetDueDate(val)
 		}
 		return nil
 	}
@@ -881,22 +784,22 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["footer"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetFooter(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetFooter(val)
 		}
 		return nil
 	}
 	res["from_invoice"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceFromInvoiceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetFromInvoice(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetFromInvoice(val.(InvoiceFromInvoiceable))
 		}
 		return nil
 	}
@@ -940,23 +843,13 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["last_finalization_error"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetLastFinalizationError(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["latest_revision"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetLatestRevision(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetLatestRevision(val)
 		}
 		return nil
 	}
@@ -980,23 +873,13 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoiceMetadataFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMetadata(val.(InvoiceMetadataable))
-		}
-		return nil
-	}
 	res["next_payment_attempt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetNextPaymentAttempt(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetNextPaymentAttempt(val)
 		}
 		return nil
 	}
@@ -1021,32 +904,12 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["on_behalf_of"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetOnBehalfOf(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["paid"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPaid(val)
-		}
-		return nil
-	}
-	res["paid_out_of_band"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetBoolValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPaidOutOfBand(val)
+			m.SetOnBehalfOf(val)
 		}
 		return nil
 	}
@@ -1060,16 +923,6 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["payment_intent"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPaymentIntent(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["payment_settings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateInvoicePaymentSettingsFromDiscriminatorValue)
 		if err != nil {
@@ -1077,6 +930,16 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		if val != nil {
 			m.SetPaymentSettings(val.(InvoicePaymentSettingsable))
+		}
+		return nil
+	}
+	res["payments"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateInvoicePaymentListFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPayments(val.(InvoicePaymentListable))
 		}
 		return nil
 	}
@@ -1120,53 +983,43 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["quote"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetQuote(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
 	res["receipt_number"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetReceiptNumber(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetReceiptNumber(val)
 		}
 		return nil
 	}
 	res["rendering"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceRenderingFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetRendering(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetRendering(val.(InvoiceRenderingable))
 		}
 		return nil
 	}
 	res["shipping_cost"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceShippingCostFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetShippingCost(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetShippingCost(val.(InvoiceShippingCostable))
 		}
 		return nil
 	}
 	res["shipping_details"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateInvoiceShippingDetailsFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetShippingDetails(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetShippingDetails(val.(InvoiceShippingDetailsable))
 		}
 		return nil
 	}
@@ -1181,22 +1034,22 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["statement_descriptor"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatementDescriptor(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetStatementDescriptor(val)
 		}
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoice_Invoice_statusFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(Invoice_Invoice_statusable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -1207,26 +1060,6 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		if val != nil {
 			m.SetStatusTransitions(val.(InvoiceStatusTransitionsable))
-		}
-		return nil
-	}
-	res["subscription"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetSubscription(val)
-		}
-		return nil
-	}
-	res["subscription_details"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoiceSubscriptionDetailsFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetSubscriptionDetails(val.(InvoiceSubscriptionDetailsable))
 		}
 		return nil
 	}
@@ -1250,23 +1083,23 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		}
 		return nil
 	}
-	res["tax"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+	res["test_clock"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTax(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetTestClock(val)
 		}
 		return nil
 	}
-	res["test_clock"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+	res["threshold_reason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateInvoiceThresholdReasonFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTestClock(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetThresholdReason(val.(InvoiceThresholdReasonable))
 		}
 		return nil
 	}
@@ -1281,12 +1114,18 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["total_discount_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceTotalDiscountAmountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTotalDiscountAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceTotalDiscountAmountable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceTotalDiscountAmountable)
+				}
+			}
+			m.SetTotalDiscountAmounts(res)
 		}
 		return nil
 	}
@@ -1301,42 +1140,34 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 		return nil
 	}
 	res["total_pretax_credit_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceTotalPretaxCreditAmountFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTotalPretaxCreditAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["total_tax_amounts"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTotalTaxAmounts(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceTotalPretaxCreditAmountable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceTotalPretaxCreditAmountable)
+				}
+			}
+			m.SetTotalPretaxCreditAmounts(res)
 		}
 		return nil
 	}
 	res["total_taxes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfObjectValues(CreateInvoiceTotalTaxFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTotalTaxes(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["transfer_data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetTransferData(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]InvoiceTotalTaxable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(InvoiceTotalTaxable)
+				}
+			}
+			m.SetTotalTaxes(res)
 		}
 		return nil
 	}
@@ -1354,14 +1185,14 @@ func (m *Invoice) GetFieldDeserializers() map[string]func(i878a80d2330e89d268963
 }
 
 // GetFooter gets the footer property value. The footer property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetFooter() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetFooter() *string {
 	return m.footer
 }
 
 // GetFromInvoice gets the from_invoice property value. The from_invoice property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetFromInvoice() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceFromInvoiceable when successful
+func (m *Invoice) GetFromInvoice() InvoiceFromInvoiceable {
 	return m.from_invoice
 }
 
@@ -1389,15 +1220,9 @@ func (m *Invoice) GetIssuer() InvoiceIssuerable {
 	return m.issuer
 }
 
-// GetLastFinalizationError gets the last_finalization_error property value. The last_finalization_error property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetLastFinalizationError() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.last_finalization_error
-}
-
 // GetLatestRevision gets the latest_revision property value. The latest_revision property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetLatestRevision() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetLatestRevision() *string {
 	return m.latest_revision
 }
 
@@ -1413,15 +1238,9 @@ func (m *Invoice) GetLivemode() *bool {
 	return m.livemode
 }
 
-// GetMetadata gets the metadata property value. The metadata property
-// returns a InvoiceMetadataable when successful
-func (m *Invoice) GetMetadata() InvoiceMetadataable {
-	return m.metadata
-}
-
 // GetNextPaymentAttempt gets the next_payment_attempt property value. The next_payment_attempt property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetNextPaymentAttempt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *int32 when successful
+func (m *Invoice) GetNextPaymentAttempt() *int32 {
 	return m.next_payment_attempt
 }
 
@@ -1438,21 +1257,9 @@ func (m *Invoice) GetObject() *string {
 }
 
 // GetOnBehalfOf gets the on_behalf_of property value. The on_behalf_of property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetOnBehalfOf() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetOnBehalfOf() *string {
 	return m.on_behalf_of
-}
-
-// GetPaid gets the paid property value. The paid property
-// returns a *bool when successful
-func (m *Invoice) GetPaid() *bool {
-	return m.paid
-}
-
-// GetPaidOutOfBand gets the paid_out_of_band property value. The paid_out_of_band property
-// returns a *bool when successful
-func (m *Invoice) GetPaidOutOfBand() *bool {
-	return m.paid_out_of_band
 }
 
 // GetParent gets the parent property value. The parent property
@@ -1461,10 +1268,10 @@ func (m *Invoice) GetParent() InvoiceParentable {
 	return m.parent
 }
 
-// GetPaymentIntent gets the payment_intent property value. The payment_intent property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetPaymentIntent() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.payment_intent
+// GetPayments gets the payments property value. The payments property
+// returns a InvoicePaymentListable when successful
+func (m *Invoice) GetPayments() InvoicePaymentListable {
+	return m.payments
 }
 
 // GetPaymentSettings gets the payment_settings property value. The payment_settings property
@@ -1497,33 +1304,27 @@ func (m *Invoice) GetPrePaymentCreditNotesAmount() *int32 {
 	return m.pre_payment_credit_notes_amount
 }
 
-// GetQuote gets the quote property value. The quote property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetQuote() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.quote
-}
-
 // GetReceiptNumber gets the receipt_number property value. The receipt_number property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetReceiptNumber() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetReceiptNumber() *string {
 	return m.receipt_number
 }
 
 // GetRendering gets the rendering property value. The rendering property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetRendering() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceRenderingable when successful
+func (m *Invoice) GetRendering() InvoiceRenderingable {
 	return m.rendering
 }
 
 // GetShippingCost gets the shipping_cost property value. The shipping_cost property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetShippingCost() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceShippingCostable when successful
+func (m *Invoice) GetShippingCost() InvoiceShippingCostable {
 	return m.shipping_cost
 }
 
 // GetShippingDetails gets the shipping_details property value. The shipping_details property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetShippingDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a InvoiceShippingDetailsable when successful
+func (m *Invoice) GetShippingDetails() InvoiceShippingDetailsable {
 	return m.shipping_details
 }
 
@@ -1534,14 +1335,14 @@ func (m *Invoice) GetStartingBalance() *int32 {
 }
 
 // GetStatementDescriptor gets the statement_descriptor property value. The statement_descriptor property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetStatementDescriptor() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *Invoice) GetStatementDescriptor() *string {
 	return m.statement_descriptor
 }
 
 // GetStatus gets the status property value. The status property
-// returns a Invoice_Invoice_statusable when successful
-func (m *Invoice) GetStatus() Invoice_Invoice_statusable {
+// returns a *string when successful
+func (m *Invoice) GetStatus() *string {
 	return m.status
 }
 
@@ -1549,18 +1350,6 @@ func (m *Invoice) GetStatus() Invoice_Invoice_statusable {
 // returns a InvoiceStatusTransitionsable when successful
 func (m *Invoice) GetStatusTransitions() InvoiceStatusTransitionsable {
 	return m.status_transitions
-}
-
-// GetSubscription gets the subscription property value. The subscription property
-// returns a *string when successful
-func (m *Invoice) GetSubscription() *string {
-	return m.subscription
-}
-
-// GetSubscriptionDetails gets the subscription_details property value. The subscription_details property
-// returns a InvoiceSubscriptionDetailsable when successful
-func (m *Invoice) GetSubscriptionDetails() InvoiceSubscriptionDetailsable {
-	return m.subscription_details
 }
 
 // GetSubtotal gets the subtotal property value. The subtotal property
@@ -1575,16 +1364,16 @@ func (m *Invoice) GetSubtotalExcludingTax() *int32 {
 	return m.subtotal_excluding_tax
 }
 
-// GetTax gets the tax property value. The tax property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTax() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.tax
+// GetTestClock gets the test_clock property value. The test_clock property
+// returns a *string when successful
+func (m *Invoice) GetTestClock() *string {
+	return m.test_clock
 }
 
-// GetTestClock gets the test_clock property value. The test_clock property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTestClock() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.test_clock
+// GetThresholdReason gets the threshold_reason property value. The threshold_reason property
+// returns a InvoiceThresholdReasonable when successful
+func (m *Invoice) GetThresholdReason() InvoiceThresholdReasonable {
+	return m.threshold_reason
 }
 
 // GetTotal gets the total property value. The total property
@@ -1594,8 +1383,8 @@ func (m *Invoice) GetTotal() *int32 {
 }
 
 // GetTotalDiscountAmounts gets the total_discount_amounts property value. The total_discount_amounts property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTotalDiscountAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceTotalDiscountAmountable when successful
+func (m *Invoice) GetTotalDiscountAmounts() []InvoiceTotalDiscountAmountable {
 	return m.total_discount_amounts
 }
 
@@ -1606,27 +1395,15 @@ func (m *Invoice) GetTotalExcludingTax() *int32 {
 }
 
 // GetTotalPretaxCreditAmounts gets the total_pretax_credit_amounts property value. The total_pretax_credit_amounts property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTotalPretaxCreditAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceTotalPretaxCreditAmountable when successful
+func (m *Invoice) GetTotalPretaxCreditAmounts() []InvoiceTotalPretaxCreditAmountable {
 	return m.total_pretax_credit_amounts
 }
 
-// GetTotalTaxAmounts gets the total_tax_amounts property value. The total_tax_amounts property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTotalTaxAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.total_tax_amounts
-}
-
 // GetTotalTaxes gets the total_taxes property value. The total_taxes property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTotalTaxes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []InvoiceTotalTaxable when successful
+func (m *Invoice) GetTotalTaxes() []InvoiceTotalTaxable {
 	return m.total_taxes
-}
-
-// GetTransferData gets the transfer_data property value. The transfer_data property
-// returns a UntypedNodeable when successful
-func (m *Invoice) GetTransferData() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
-	return m.transfer_data
 }
 
 // GetWebhooksDeliveredAt gets the webhooks_delivered_at property value. The webhooks_delivered_at property
@@ -1649,8 +1426,8 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("account_tax_ids", m.GetAccountTaxIds())
+	if m.GetAccountTaxIds() != nil {
+		err := writer.WriteCollectionOfStringValues("account_tax_ids", m.GetAccountTaxIds())
 		if err != nil {
 			return err
 		}
@@ -1692,12 +1469,6 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("application_fee_amount", m.GetApplicationFeeAmount())
-		if err != nil {
-			return err
-		}
-	}
-	{
 		err := writer.WriteBoolValue("attempted", m.GetAttempted())
 		if err != nil {
 			return err
@@ -1710,7 +1481,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("automatically_finalizes_at", m.GetAutomaticallyFinalizesAt())
+		err := writer.WriteInt32Value("automatically_finalizes_at", m.GetAutomaticallyFinalizesAt())
 		if err != nil {
 			return err
 		}
@@ -1734,13 +1505,13 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("charge", m.GetCharge())
+		err := writer.WriteStringValue("collection_method", m.GetCollectionMethod())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("collection_method", m.GetCollectionMethod())
+		err := writer.WriteObjectValue("confirmation_secret", m.GetConfirmationSecret())
 		if err != nil {
 			return err
 		}
@@ -1782,7 +1553,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("customer_phone", m.GetCustomerPhone())
+		err := writer.WriteStringValue("customer_phone", m.GetCustomerPhone())
 		if err != nil {
 			return err
 		}
@@ -1799,44 +1570,56 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("customer_tax_ids", m.GetCustomerTaxIds())
+	if m.GetCustomerTaxIds() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetCustomerTaxIds()))
+		for i, v := range m.GetCustomerTaxIds() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("customer_tax_ids", cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetCustomFields() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetCustomFields()))
+		for i, v := range m.GetCustomFields() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("custom_fields", cast)
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("custom_fields", m.GetCustomFields())
+		err := writer.WriteStringValue("default_payment_method", m.GetDefaultPaymentMethod())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("default_payment_method", m.GetDefaultPaymentMethod())
+		err := writer.WriteStringValue("default_source", m.GetDefaultSource())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetDefaultTaxRates() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetDefaultTaxRates()))
+		for i, v := range m.GetDefaultTaxRates() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("default_tax_rates", cast)
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("default_source", m.GetDefaultSource())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("default_tax_rates", m.GetDefaultTaxRates())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("description", m.GetDescription())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("discount", m.GetDiscount())
+		err := writer.WriteStringValue("description", m.GetDescription())
 		if err != nil {
 			return err
 		}
@@ -1848,7 +1631,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("due_date", m.GetDueDate())
+		err := writer.WriteInt32Value("due_date", m.GetDueDate())
 		if err != nil {
 			return err
 		}
@@ -1866,7 +1649,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("footer", m.GetFooter())
+		err := writer.WriteStringValue("footer", m.GetFooter())
 		if err != nil {
 			return err
 		}
@@ -1902,13 +1685,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("last_finalization_error", m.GetLastFinalizationError())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("latest_revision", m.GetLatestRevision())
+		err := writer.WriteStringValue("latest_revision", m.GetLatestRevision())
 		if err != nil {
 			return err
 		}
@@ -1926,13 +1703,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("metadata", m.GetMetadata())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("next_payment_attempt", m.GetNextPaymentAttempt())
+		err := writer.WriteInt32Value("next_payment_attempt", m.GetNextPaymentAttempt())
 		if err != nil {
 			return err
 		}
@@ -1950,19 +1721,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("on_behalf_of", m.GetOnBehalfOf())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteBoolValue("paid", m.GetPaid())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteBoolValue("paid_out_of_band", m.GetPaidOutOfBand())
+		err := writer.WriteStringValue("on_behalf_of", m.GetOnBehalfOf())
 		if err != nil {
 			return err
 		}
@@ -1974,7 +1733,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("payment_intent", m.GetPaymentIntent())
+		err := writer.WriteObjectValue("payments", m.GetPayments())
 		if err != nil {
 			return err
 		}
@@ -2010,13 +1769,7 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("quote", m.GetQuote())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("receipt_number", m.GetReceiptNumber())
+		err := writer.WriteStringValue("receipt_number", m.GetReceiptNumber())
 		if err != nil {
 			return err
 		}
@@ -2046,31 +1799,19 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("statement_descriptor", m.GetStatementDescriptor())
+		err := writer.WriteStringValue("statement_descriptor", m.GetStatementDescriptor())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
 	}
 	{
 		err := writer.WriteObjectValue("status_transitions", m.GetStatusTransitions())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteStringValue("subscription", m.GetSubscription())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("subscription_details", m.GetSubscriptionDetails())
 		if err != nil {
 			return err
 		}
@@ -2088,13 +1829,13 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 		}
 	}
 	{
-		err := writer.WriteObjectValue("tax", m.GetTax())
+		err := writer.WriteStringValue("test_clock", m.GetTestClock())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("test_clock", m.GetTestClock())
+		err := writer.WriteObjectValue("threshold_reason", m.GetThresholdReason())
 		if err != nil {
 			return err
 		}
@@ -2105,8 +1846,14 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("total_discount_amounts", m.GetTotalDiscountAmounts())
+	if m.GetTotalDiscountAmounts() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTotalDiscountAmounts()))
+		for i, v := range m.GetTotalDiscountAmounts() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("total_discount_amounts", cast)
 		if err != nil {
 			return err
 		}
@@ -2117,26 +1864,26 @@ func (m *Invoice) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("total_pretax_credit_amounts", m.GetTotalPretaxCreditAmounts())
+	if m.GetTotalPretaxCreditAmounts() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTotalPretaxCreditAmounts()))
+		for i, v := range m.GetTotalPretaxCreditAmounts() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("total_pretax_credit_amounts", cast)
 		if err != nil {
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("total_taxes", m.GetTotalTaxes())
-		if err != nil {
-			return err
+	if m.GetTotalTaxes() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetTotalTaxes()))
+		for i, v := range m.GetTotalTaxes() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
 		}
-	}
-	{
-		err := writer.WriteObjectValue("total_tax_amounts", m.GetTotalTaxAmounts())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("transfer_data", m.GetTransferData())
+		err := writer.WriteCollectionOfObjectValues("total_taxes", cast)
 		if err != nil {
 			return err
 		}
@@ -2167,7 +1914,7 @@ func (m *Invoice) SetAccountName(value *string) {
 }
 
 // SetAccountTaxIds sets the account_tax_ids property value. The account_tax_ids property
-func (m *Invoice) SetAccountTaxIds(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetAccountTaxIds(value []string) {
 	m.account_tax_ids = value
 }
 
@@ -2206,11 +1953,6 @@ func (m *Invoice) SetApplication(value *string) {
 	m.application = value
 }
 
-// SetApplicationFeeAmount sets the application_fee_amount property value. The application_fee_amount property
-func (m *Invoice) SetApplicationFeeAmount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.application_fee_amount = value
-}
-
 // SetAttemptCount sets the attempt_count property value. The attempt_count property
 func (m *Invoice) SetAttemptCount(value *int32) {
 	m.attempt_count = value
@@ -2227,7 +1969,7 @@ func (m *Invoice) SetAutoAdvance(value *bool) {
 }
 
 // SetAutomaticallyFinalizesAt sets the automatically_finalizes_at property value. The automatically_finalizes_at property
-func (m *Invoice) SetAutomaticallyFinalizesAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetAutomaticallyFinalizesAt(value *int32) {
 	m.automatically_finalizes_at = value
 }
 
@@ -2241,14 +1983,14 @@ func (m *Invoice) SetBillingReason(value *string) {
 	m.billing_reason = value
 }
 
-// SetCharge sets the charge property value. The charge property
-func (m *Invoice) SetCharge(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.charge = value
-}
-
 // SetCollectionMethod sets the collection_method property value. The collection_method property
 func (m *Invoice) SetCollectionMethod(value *string) {
 	m.collection_method = value
+}
+
+// SetConfirmationSecret sets the confirmation_secret property value. The confirmation_secret property
+func (m *Invoice) SetConfirmationSecret(value InvoiceConfirmationSecretable) {
+	m.confirmation_secret = value
 }
 
 // SetCreated sets the created property value. The created property
@@ -2282,12 +2024,12 @@ func (m *Invoice) SetCustomerName(value *string) {
 }
 
 // SetCustomerPhone sets the customer_phone property value. The customer_phone property
-func (m *Invoice) SetCustomerPhone(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetCustomerPhone(value *string) {
 	m.customer_phone = value
 }
 
 // SetCustomerShipping sets the customer_shipping property value. The customer_shipping property
-func (m *Invoice) SetCustomerShipping(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetCustomerShipping(value InvoiceCustomerShippingable) {
 	m.customer_shipping = value
 }
 
@@ -2297,47 +2039,42 @@ func (m *Invoice) SetCustomerTaxExempt(value *string) {
 }
 
 // SetCustomerTaxIds sets the customer_tax_ids property value. The customer_tax_ids property
-func (m *Invoice) SetCustomerTaxIds(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetCustomerTaxIds(value []InvoiceCustomerTaxIdable) {
 	m.customer_tax_ids = value
 }
 
 // SetCustomFields sets the custom_fields property value. The custom_fields property
-func (m *Invoice) SetCustomFields(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetCustomFields(value []InvoiceCustomFieldable) {
 	m.custom_fields = value
 }
 
 // SetDefaultPaymentMethod sets the default_payment_method property value. The default_payment_method property
-func (m *Invoice) SetDefaultPaymentMethod(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetDefaultPaymentMethod(value *string) {
 	m.default_payment_method = value
 }
 
 // SetDefaultSource sets the default_source property value. The default_source property
-func (m *Invoice) SetDefaultSource(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetDefaultSource(value *string) {
 	m.default_source = value
 }
 
 // SetDefaultTaxRates sets the default_tax_rates property value. The default_tax_rates property
-func (m *Invoice) SetDefaultTaxRates(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetDefaultTaxRates(value []InvoiceTaxRateable) {
 	m.default_tax_rates = value
 }
 
 // SetDescription sets the description property value. The description property
-func (m *Invoice) SetDescription(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetDescription(value *string) {
 	m.description = value
 }
 
-// SetDiscount sets the discount property value. The discount property
-func (m *Invoice) SetDiscount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.discount = value
-}
-
-// SetDiscounts sets the discounts property value. The discounts property
+// SetDiscounts sets the discounts property value. Discount IDs by default, or discount objects with expand=discounts.
 func (m *Invoice) SetDiscounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
 	m.discounts = value
 }
 
 // SetDueDate sets the due_date property value. The due_date property
-func (m *Invoice) SetDueDate(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetDueDate(value *int32) {
 	m.due_date = value
 }
 
@@ -2352,12 +2089,12 @@ func (m *Invoice) SetEndingBalance(value *int32) {
 }
 
 // SetFooter sets the footer property value. The footer property
-func (m *Invoice) SetFooter(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetFooter(value *string) {
 	m.footer = value
 }
 
 // SetFromInvoice sets the from_invoice property value. The from_invoice property
-func (m *Invoice) SetFromInvoice(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetFromInvoice(value InvoiceFromInvoiceable) {
 	m.from_invoice = value
 }
 
@@ -2381,13 +2118,8 @@ func (m *Invoice) SetIssuer(value InvoiceIssuerable) {
 	m.issuer = value
 }
 
-// SetLastFinalizationError sets the last_finalization_error property value. The last_finalization_error property
-func (m *Invoice) SetLastFinalizationError(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.last_finalization_error = value
-}
-
 // SetLatestRevision sets the latest_revision property value. The latest_revision property
-func (m *Invoice) SetLatestRevision(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetLatestRevision(value *string) {
 	m.latest_revision = value
 }
 
@@ -2401,13 +2133,8 @@ func (m *Invoice) SetLivemode(value *bool) {
 	m.livemode = value
 }
 
-// SetMetadata sets the metadata property value. The metadata property
-func (m *Invoice) SetMetadata(value InvoiceMetadataable) {
-	m.metadata = value
-}
-
 // SetNextPaymentAttempt sets the next_payment_attempt property value. The next_payment_attempt property
-func (m *Invoice) SetNextPaymentAttempt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetNextPaymentAttempt(value *int32) {
 	m.next_payment_attempt = value
 }
 
@@ -2422,18 +2149,8 @@ func (m *Invoice) SetObject(value *string) {
 }
 
 // SetOnBehalfOf sets the on_behalf_of property value. The on_behalf_of property
-func (m *Invoice) SetOnBehalfOf(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetOnBehalfOf(value *string) {
 	m.on_behalf_of = value
-}
-
-// SetPaid sets the paid property value. The paid property
-func (m *Invoice) SetPaid(value *bool) {
-	m.paid = value
-}
-
-// SetPaidOutOfBand sets the paid_out_of_band property value. The paid_out_of_band property
-func (m *Invoice) SetPaidOutOfBand(value *bool) {
-	m.paid_out_of_band = value
 }
 
 // SetParent sets the parent property value. The parent property
@@ -2441,9 +2158,9 @@ func (m *Invoice) SetParent(value InvoiceParentable) {
 	m.parent = value
 }
 
-// SetPaymentIntent sets the payment_intent property value. The payment_intent property
-func (m *Invoice) SetPaymentIntent(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.payment_intent = value
+// SetPayments sets the payments property value. The payments property
+func (m *Invoice) SetPayments(value InvoicePaymentListable) {
+	m.payments = value
 }
 
 // SetPaymentSettings sets the payment_settings property value. The payment_settings property
@@ -2471,28 +2188,23 @@ func (m *Invoice) SetPrePaymentCreditNotesAmount(value *int32) {
 	m.pre_payment_credit_notes_amount = value
 }
 
-// SetQuote sets the quote property value. The quote property
-func (m *Invoice) SetQuote(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.quote = value
-}
-
 // SetReceiptNumber sets the receipt_number property value. The receipt_number property
-func (m *Invoice) SetReceiptNumber(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetReceiptNumber(value *string) {
 	m.receipt_number = value
 }
 
 // SetRendering sets the rendering property value. The rendering property
-func (m *Invoice) SetRendering(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetRendering(value InvoiceRenderingable) {
 	m.rendering = value
 }
 
 // SetShippingCost sets the shipping_cost property value. The shipping_cost property
-func (m *Invoice) SetShippingCost(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetShippingCost(value InvoiceShippingCostable) {
 	m.shipping_cost = value
 }
 
 // SetShippingDetails sets the shipping_details property value. The shipping_details property
-func (m *Invoice) SetShippingDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetShippingDetails(value InvoiceShippingDetailsable) {
 	m.shipping_details = value
 }
 
@@ -2502,28 +2214,18 @@ func (m *Invoice) SetStartingBalance(value *int32) {
 }
 
 // SetStatementDescriptor sets the statement_descriptor property value. The statement_descriptor property
-func (m *Invoice) SetStatementDescriptor(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetStatementDescriptor(value *string) {
 	m.statement_descriptor = value
 }
 
 // SetStatus sets the status property value. The status property
-func (m *Invoice) SetStatus(value Invoice_Invoice_statusable) {
+func (m *Invoice) SetStatus(value *string) {
 	m.status = value
 }
 
 // SetStatusTransitions sets the status_transitions property value. The status_transitions property
 func (m *Invoice) SetStatusTransitions(value InvoiceStatusTransitionsable) {
 	m.status_transitions = value
-}
-
-// SetSubscription sets the subscription property value. The subscription property
-func (m *Invoice) SetSubscription(value *string) {
-	m.subscription = value
-}
-
-// SetSubscriptionDetails sets the subscription_details property value. The subscription_details property
-func (m *Invoice) SetSubscriptionDetails(value InvoiceSubscriptionDetailsable) {
-	m.subscription_details = value
 }
 
 // SetSubtotal sets the subtotal property value. The subtotal property
@@ -2536,14 +2238,14 @@ func (m *Invoice) SetSubtotalExcludingTax(value *int32) {
 	m.subtotal_excluding_tax = value
 }
 
-// SetTax sets the tax property value. The tax property
-func (m *Invoice) SetTax(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.tax = value
+// SetTestClock sets the test_clock property value. The test_clock property
+func (m *Invoice) SetTestClock(value *string) {
+	m.test_clock = value
 }
 
-// SetTestClock sets the test_clock property value. The test_clock property
-func (m *Invoice) SetTestClock(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.test_clock = value
+// SetThresholdReason sets the threshold_reason property value. The threshold_reason property
+func (m *Invoice) SetThresholdReason(value InvoiceThresholdReasonable) {
+	m.threshold_reason = value
 }
 
 // SetTotal sets the total property value. The total property
@@ -2552,7 +2254,7 @@ func (m *Invoice) SetTotal(value *int32) {
 }
 
 // SetTotalDiscountAmounts sets the total_discount_amounts property value. The total_discount_amounts property
-func (m *Invoice) SetTotalDiscountAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetTotalDiscountAmounts(value []InvoiceTotalDiscountAmountable) {
 	m.total_discount_amounts = value
 }
 
@@ -2562,23 +2264,13 @@ func (m *Invoice) SetTotalExcludingTax(value *int32) {
 }
 
 // SetTotalPretaxCreditAmounts sets the total_pretax_credit_amounts property value. The total_pretax_credit_amounts property
-func (m *Invoice) SetTotalPretaxCreditAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetTotalPretaxCreditAmounts(value []InvoiceTotalPretaxCreditAmountable) {
 	m.total_pretax_credit_amounts = value
 }
 
-// SetTotalTaxAmounts sets the total_tax_amounts property value. The total_tax_amounts property
-func (m *Invoice) SetTotalTaxAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.total_tax_amounts = value
-}
-
 // SetTotalTaxes sets the total_taxes property value. The total_taxes property
-func (m *Invoice) SetTotalTaxes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *Invoice) SetTotalTaxes(value []InvoiceTotalTaxable) {
 	m.total_taxes = value
-}
-
-// SetTransferData sets the transfer_data property value. The transfer_data property
-func (m *Invoice) SetTransferData(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-	m.transfer_data = value
 }
 
 // SetWebhooksDeliveredAt sets the webhooks_delivered_at property value. The webhooks_delivered_at property
@@ -2591,172 +2283,150 @@ type Invoiceable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAccountCountry() *string
 	GetAccountName() *string
-	GetAccountTaxIds() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetAccountTaxIds() []string
 	GetAmountDue() *int32
 	GetAmountOverpaid() *int32
 	GetAmountPaid() *int32
 	GetAmountRemaining() *int32
 	GetAmountShipping() *int32
 	GetApplication() *string
-	GetApplicationFeeAmount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetAttemptCount() *int32
 	GetAttempted() *bool
 	GetAutoAdvance() *bool
-	GetAutomaticallyFinalizesAt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetAutomaticallyFinalizesAt() *int32
 	GetAutomaticTax() InvoiceAutomaticTaxable
 	GetBillingReason() *string
-	GetCharge() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
 	GetCollectionMethod() *string
+	GetConfirmationSecret() InvoiceConfirmationSecretable
 	GetCreated() *int32
 	GetCurrency() *string
 	GetCustomer() *string
 	GetCustomerAddress() InvoiceAddressable
 	GetCustomerEmail() *string
 	GetCustomerName() *string
-	GetCustomerPhone() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetCustomerShipping() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetCustomerPhone() *string
+	GetCustomerShipping() InvoiceCustomerShippingable
 	GetCustomerTaxExempt() *string
-	GetCustomerTaxIds() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetCustomFields() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDefaultPaymentMethod() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDefaultSource() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDefaultTaxRates() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDescription() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDiscount() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetCustomerTaxIds() []InvoiceCustomerTaxIdable
+	GetCustomFields() []InvoiceCustomFieldable
+	GetDefaultPaymentMethod() *string
+	GetDefaultSource() *string
+	GetDefaultTaxRates() []InvoiceTaxRateable
+	GetDescription() *string
 	GetDiscounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetDueDate() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetDueDate() *int32
 	GetEffectiveAt() *int32
 	GetEndingBalance() *int32
-	GetFooter() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetFromInvoice() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetFooter() *string
+	GetFromInvoice() InvoiceFromInvoiceable
 	GetHostedInvoiceUrl() *string
 	GetId() *string
 	GetInvoicePdf() *string
 	GetIssuer() InvoiceIssuerable
-	GetLastFinalizationError() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetLatestRevision() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetLatestRevision() *string
 	GetLines() InvoiceLineListable
 	GetLivemode() *bool
-	GetMetadata() InvoiceMetadataable
-	GetNextPaymentAttempt() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetNextPaymentAttempt() *int32
 	GetNumber() *string
 	GetObject() *string
-	GetOnBehalfOf() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetPaid() *bool
-	GetPaidOutOfBand() *bool
+	GetOnBehalfOf() *string
 	GetParent() InvoiceParentable
-	GetPaymentIntent() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetPayments() InvoicePaymentListable
 	GetPaymentSettings() InvoicePaymentSettingsable
 	GetPeriodEnd() *int32
 	GetPeriodStart() *int32
 	GetPostPaymentCreditNotesAmount() *int32
 	GetPrePaymentCreditNotesAmount() *int32
-	GetQuote() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetReceiptNumber() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetRendering() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetShippingCost() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetShippingDetails() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetReceiptNumber() *string
+	GetRendering() InvoiceRenderingable
+	GetShippingCost() InvoiceShippingCostable
+	GetShippingDetails() InvoiceShippingDetailsable
 	GetStartingBalance() *int32
-	GetStatementDescriptor() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetStatus() Invoice_Invoice_statusable
+	GetStatementDescriptor() *string
+	GetStatus() *string
 	GetStatusTransitions() InvoiceStatusTransitionsable
-	GetSubscription() *string
-	GetSubscriptionDetails() InvoiceSubscriptionDetailsable
 	GetSubtotal() *int32
 	GetSubtotalExcludingTax() *int32
-	GetTax() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTestClock() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTestClock() *string
+	GetThresholdReason() InvoiceThresholdReasonable
 	GetTotal() *int32
-	GetTotalDiscountAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTotalDiscountAmounts() []InvoiceTotalDiscountAmountable
 	GetTotalExcludingTax() *int32
-	GetTotalPretaxCreditAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTotalTaxAmounts() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTotalTaxes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetTransferData() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTotalPretaxCreditAmounts() []InvoiceTotalPretaxCreditAmountable
+	GetTotalTaxes() []InvoiceTotalTaxable
 	GetWebhooksDeliveredAt() *int32
 	SetAccountCountry(value *string)
 	SetAccountName(value *string)
-	SetAccountTaxIds(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetAccountTaxIds(value []string)
 	SetAmountDue(value *int32)
 	SetAmountOverpaid(value *int32)
 	SetAmountPaid(value *int32)
 	SetAmountRemaining(value *int32)
 	SetAmountShipping(value *int32)
 	SetApplication(value *string)
-	SetApplicationFeeAmount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetAttemptCount(value *int32)
 	SetAttempted(value *bool)
 	SetAutoAdvance(value *bool)
-	SetAutomaticallyFinalizesAt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetAutomaticallyFinalizesAt(value *int32)
 	SetAutomaticTax(value InvoiceAutomaticTaxable)
 	SetBillingReason(value *string)
-	SetCharge(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
 	SetCollectionMethod(value *string)
+	SetConfirmationSecret(value InvoiceConfirmationSecretable)
 	SetCreated(value *int32)
 	SetCurrency(value *string)
 	SetCustomer(value *string)
 	SetCustomerAddress(value InvoiceAddressable)
 	SetCustomerEmail(value *string)
 	SetCustomerName(value *string)
-	SetCustomerPhone(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetCustomerShipping(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetCustomerPhone(value *string)
+	SetCustomerShipping(value InvoiceCustomerShippingable)
 	SetCustomerTaxExempt(value *string)
-	SetCustomerTaxIds(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetCustomFields(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDefaultPaymentMethod(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDefaultSource(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDefaultTaxRates(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDescription(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDiscount(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetCustomerTaxIds(value []InvoiceCustomerTaxIdable)
+	SetCustomFields(value []InvoiceCustomFieldable)
+	SetDefaultPaymentMethod(value *string)
+	SetDefaultSource(value *string)
+	SetDefaultTaxRates(value []InvoiceTaxRateable)
+	SetDescription(value *string)
 	SetDiscounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetDueDate(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetDueDate(value *int32)
 	SetEffectiveAt(value *int32)
 	SetEndingBalance(value *int32)
-	SetFooter(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetFromInvoice(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetFooter(value *string)
+	SetFromInvoice(value InvoiceFromInvoiceable)
 	SetHostedInvoiceUrl(value *string)
 	SetId(value *string)
 	SetInvoicePdf(value *string)
 	SetIssuer(value InvoiceIssuerable)
-	SetLastFinalizationError(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetLatestRevision(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetLatestRevision(value *string)
 	SetLines(value InvoiceLineListable)
 	SetLivemode(value *bool)
-	SetMetadata(value InvoiceMetadataable)
-	SetNextPaymentAttempt(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetNextPaymentAttempt(value *int32)
 	SetNumber(value *string)
 	SetObject(value *string)
-	SetOnBehalfOf(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetPaid(value *bool)
-	SetPaidOutOfBand(value *bool)
+	SetOnBehalfOf(value *string)
 	SetParent(value InvoiceParentable)
-	SetPaymentIntent(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetPayments(value InvoicePaymentListable)
 	SetPaymentSettings(value InvoicePaymentSettingsable)
 	SetPeriodEnd(value *int32)
 	SetPeriodStart(value *int32)
 	SetPostPaymentCreditNotesAmount(value *int32)
 	SetPrePaymentCreditNotesAmount(value *int32)
-	SetQuote(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetReceiptNumber(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetRendering(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetShippingCost(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetShippingDetails(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetReceiptNumber(value *string)
+	SetRendering(value InvoiceRenderingable)
+	SetShippingCost(value InvoiceShippingCostable)
+	SetShippingDetails(value InvoiceShippingDetailsable)
 	SetStartingBalance(value *int32)
-	SetStatementDescriptor(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetStatus(value Invoice_Invoice_statusable)
+	SetStatementDescriptor(value *string)
+	SetStatus(value *string)
 	SetStatusTransitions(value InvoiceStatusTransitionsable)
-	SetSubscription(value *string)
-	SetSubscriptionDetails(value InvoiceSubscriptionDetailsable)
 	SetSubtotal(value *int32)
 	SetSubtotalExcludingTax(value *int32)
-	SetTax(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTestClock(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTestClock(value *string)
+	SetThresholdReason(value InvoiceThresholdReasonable)
 	SetTotal(value *int32)
-	SetTotalDiscountAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTotalDiscountAmounts(value []InvoiceTotalDiscountAmountable)
 	SetTotalExcludingTax(value *int32)
-	SetTotalPretaxCreditAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTotalTaxAmounts(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTotalTaxes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetTransferData(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTotalPretaxCreditAmounts(value []InvoiceTotalPretaxCreditAmountable)
+	SetTotalTaxes(value []InvoiceTotalTaxable)
 	SetWebhooksDeliveredAt(value *int32)
 }

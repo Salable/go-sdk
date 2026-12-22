@@ -7,59 +7,59 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type InvoiceCardOptions struct {
+type InvoiceTotalTaxRateDetails struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The request_three_d_secure property
-	request_three_d_secure *string
+	// The tax_rate property
+	tax_rate *string
 }
 
-// NewInvoiceCardOptions instantiates a new InvoiceCardOptions and sets the default values.
-func NewInvoiceCardOptions() *InvoiceCardOptions {
-	m := &InvoiceCardOptions{}
+// NewInvoiceTotalTaxRateDetails instantiates a new InvoiceTotalTaxRateDetails and sets the default values.
+func NewInvoiceTotalTaxRateDetails() *InvoiceTotalTaxRateDetails {
+	m := &InvoiceTotalTaxRateDetails{}
 	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
-// CreateInvoiceCardOptionsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateInvoiceTotalTaxRateDetailsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateInvoiceCardOptionsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewInvoiceCardOptions(), nil
+func CreateInvoiceTotalTaxRateDetailsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewInvoiceTotalTaxRateDetails(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *InvoiceCardOptions) GetAdditionalData() map[string]any {
+func (m *InvoiceTotalTaxRateDetails) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *InvoiceCardOptions) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *InvoiceTotalTaxRateDetails) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-	res["request_three_d_secure"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res["tax_rate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetRequestThreeDSecure(val)
+			m.SetTaxRate(val)
 		}
 		return nil
 	}
 	return res
 }
 
-// GetRequestThreeDSecure gets the request_three_d_secure property value. The request_three_d_secure property
+// GetTaxRate gets the tax_rate property value. The tax_rate property
 // returns a *string when successful
-func (m *InvoiceCardOptions) GetRequestThreeDSecure() *string {
-	return m.request_three_d_secure
+func (m *InvoiceTotalTaxRateDetails) GetTaxRate() *string {
+	return m.tax_rate
 }
 
 // Serialize serializes information the current object
-func (m *InvoiceCardOptions) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *InvoiceTotalTaxRateDetails) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteStringValue("request_three_d_secure", m.GetRequestThreeDSecure())
+		err := writer.WriteStringValue("tax_rate", m.GetTaxRate())
 		if err != nil {
 			return err
 		}
@@ -74,18 +74,18 @@ func (m *InvoiceCardOptions) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *InvoiceCardOptions) SetAdditionalData(value map[string]any) {
+func (m *InvoiceTotalTaxRateDetails) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
-// SetRequestThreeDSecure sets the request_three_d_secure property value. The request_three_d_secure property
-func (m *InvoiceCardOptions) SetRequestThreeDSecure(value *string) {
-	m.request_three_d_secure = value
+// SetTaxRate sets the tax_rate property value. The tax_rate property
+func (m *InvoiceTotalTaxRateDetails) SetTaxRate(value *string) {
+	m.tax_rate = value
 }
 
-type InvoiceCardOptionsable interface {
+type InvoiceTotalTaxRateDetailsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetRequestThreeDSecure() *string
-	SetRequestThreeDSecure(value *string)
+	GetTaxRate() *string
+	SetTaxRate(value *string)
 }

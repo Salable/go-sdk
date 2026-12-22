@@ -10,10 +10,10 @@ import (
 type InvoiceParentSubscriptionDetails struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
-	// The metadata property
-	metadata InvoiceParentSubscriptionMetadataable
 	// The subscription property
 	subscription *string
+	// The subscription_proration_date property
+	subscription_proration_date *int32
 }
 
 // NewInvoiceParentSubscriptionDetails instantiates a new InvoiceParentSubscriptionDetails and sets the default values.
@@ -39,16 +39,6 @@ func (m *InvoiceParentSubscriptionDetails) GetAdditionalData() map[string]any {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *InvoiceParentSubscriptionDetails) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoiceParentSubscriptionMetadataFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMetadata(val.(InvoiceParentSubscriptionMetadataable))
-		}
-		return nil
-	}
 	res["subscription"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -59,13 +49,17 @@ func (m *InvoiceParentSubscriptionDetails) GetFieldDeserializers() map[string]fu
 		}
 		return nil
 	}
+	res["subscription_proration_date"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSubscriptionProrationDate(val)
+		}
+		return nil
+	}
 	return res
-}
-
-// GetMetadata gets the metadata property value. The metadata property
-// returns a InvoiceParentSubscriptionMetadataable when successful
-func (m *InvoiceParentSubscriptionDetails) GetMetadata() InvoiceParentSubscriptionMetadataable {
-	return m.metadata
 }
 
 // GetSubscription gets the subscription property value. The subscription property
@@ -74,16 +68,22 @@ func (m *InvoiceParentSubscriptionDetails) GetSubscription() *string {
 	return m.subscription
 }
 
+// GetSubscriptionProrationDate gets the subscription_proration_date property value. The subscription_proration_date property
+// returns a *int32 when successful
+func (m *InvoiceParentSubscriptionDetails) GetSubscriptionProrationDate() *int32 {
+	return m.subscription_proration_date
+}
+
 // Serialize serializes information the current object
 func (m *InvoiceParentSubscriptionDetails) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("metadata", m.GetMetadata())
+		err := writer.WriteStringValue("subscription", m.GetSubscription())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteStringValue("subscription", m.GetSubscription())
+		err := writer.WriteInt32Value("subscription_proration_date", m.GetSubscriptionProrationDate())
 		if err != nil {
 			return err
 		}
@@ -102,21 +102,21 @@ func (m *InvoiceParentSubscriptionDetails) SetAdditionalData(value map[string]an
 	m.additionalData = value
 }
 
-// SetMetadata sets the metadata property value. The metadata property
-func (m *InvoiceParentSubscriptionDetails) SetMetadata(value InvoiceParentSubscriptionMetadataable) {
-	m.metadata = value
-}
-
 // SetSubscription sets the subscription property value. The subscription property
 func (m *InvoiceParentSubscriptionDetails) SetSubscription(value *string) {
 	m.subscription = value
 }
 
+// SetSubscriptionProrationDate sets the subscription_proration_date property value. The subscription_proration_date property
+func (m *InvoiceParentSubscriptionDetails) SetSubscriptionProrationDate(value *int32) {
+	m.subscription_proration_date = value
+}
+
 type InvoiceParentSubscriptionDetailsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetMetadata() InvoiceParentSubscriptionMetadataable
 	GetSubscription() *string
-	SetMetadata(value InvoiceParentSubscriptionMetadataable)
+	GetSubscriptionProrationDate() *int32
 	SetSubscription(value *string)
+	SetSubscriptionProrationDate(value *int32)
 }

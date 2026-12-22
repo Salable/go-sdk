@@ -11,11 +11,9 @@ type InvoicePaymentSettings struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The default_mandate property
-	default_mandate i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	// The payment_method_options property
-	payment_method_options InvoicePaymentMethodOptionsable
+	default_mandate *string
 	// The payment_method_types property
-	payment_method_types i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	payment_method_types []string
 }
 
 // NewInvoicePaymentSettings instantiates a new InvoicePaymentSettings and sets the default values.
@@ -38,8 +36,8 @@ func (m *InvoicePaymentSettings) GetAdditionalData() map[string]any {
 }
 
 // GetDefaultMandate gets the default_mandate property value. The default_mandate property
-// returns a UntypedNodeable when successful
-func (m *InvoicePaymentSettings) GetDefaultMandate() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoicePaymentSettings) GetDefaultMandate() *string {
 	return m.default_mandate
 }
 
@@ -48,66 +46,50 @@ func (m *InvoicePaymentSettings) GetDefaultMandate() i878a80d2330e89d26896388a3f
 func (m *InvoicePaymentSettings) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["default_mandate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetDefaultMandate(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-		}
-		return nil
-	}
-	res["payment_method_options"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateInvoicePaymentMethodOptionsFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetPaymentMethodOptions(val.(InvoicePaymentMethodOptionsable))
+			m.SetDefaultMandate(val)
 		}
 		return nil
 	}
 	res["payment_method_types"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetCollectionOfPrimitiveValues("string")
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPaymentMethodTypes(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			res := make([]string, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*string))
+				}
+			}
+			m.SetPaymentMethodTypes(res)
 		}
 		return nil
 	}
 	return res
 }
 
-// GetPaymentMethodOptions gets the payment_method_options property value. The payment_method_options property
-// returns a InvoicePaymentMethodOptionsable when successful
-func (m *InvoicePaymentSettings) GetPaymentMethodOptions() InvoicePaymentMethodOptionsable {
-	return m.payment_method_options
-}
-
 // GetPaymentMethodTypes gets the payment_method_types property value. The payment_method_types property
-// returns a UntypedNodeable when successful
-func (m *InvoicePaymentSettings) GetPaymentMethodTypes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a []string when successful
+func (m *InvoicePaymentSettings) GetPaymentMethodTypes() []string {
 	return m.payment_method_types
 }
 
 // Serialize serializes information the current object
 func (m *InvoicePaymentSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("default_mandate", m.GetDefaultMandate())
+		err := writer.WriteStringValue("default_mandate", m.GetDefaultMandate())
 		if err != nil {
 			return err
 		}
 	}
-	{
-		err := writer.WriteObjectValue("payment_method_options", m.GetPaymentMethodOptions())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err := writer.WriteObjectValue("payment_method_types", m.GetPaymentMethodTypes())
+	if m.GetPaymentMethodTypes() != nil {
+		err := writer.WriteCollectionOfStringValues("payment_method_types", m.GetPaymentMethodTypes())
 		if err != nil {
 			return err
 		}
@@ -127,27 +109,20 @@ func (m *InvoicePaymentSettings) SetAdditionalData(value map[string]any) {
 }
 
 // SetDefaultMandate sets the default_mandate property value. The default_mandate property
-func (m *InvoicePaymentSettings) SetDefaultMandate(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoicePaymentSettings) SetDefaultMandate(value *string) {
 	m.default_mandate = value
 }
 
-// SetPaymentMethodOptions sets the payment_method_options property value. The payment_method_options property
-func (m *InvoicePaymentSettings) SetPaymentMethodOptions(value InvoicePaymentMethodOptionsable) {
-	m.payment_method_options = value
-}
-
 // SetPaymentMethodTypes sets the payment_method_types property value. The payment_method_types property
-func (m *InvoicePaymentSettings) SetPaymentMethodTypes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoicePaymentSettings) SetPaymentMethodTypes(value []string) {
 	m.payment_method_types = value
 }
 
 type InvoicePaymentSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetDefaultMandate() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetPaymentMethodOptions() InvoicePaymentMethodOptionsable
-	GetPaymentMethodTypes() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	SetDefaultMandate(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetPaymentMethodOptions(value InvoicePaymentMethodOptionsable)
-	SetPaymentMethodTypes(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	GetDefaultMandate() *string
+	GetPaymentMethodTypes() []string
+	SetDefaultMandate(value *string)
+	SetPaymentMethodTypes(value []string)
 }

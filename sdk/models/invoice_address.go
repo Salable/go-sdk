@@ -11,17 +11,17 @@ type InvoiceAddress struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The city property
-	city i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	city *string
 	// The country property
 	country *string
 	// The line1 property
-	line1 i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	line1 *string
 	// The line2 property
-	line2 i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	line2 *string
 	// The postal_code property
 	postal_code *string
 	// The state property
-	state i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	state *string
 }
 
 // NewInvoiceAddress instantiates a new InvoiceAddress and sets the default values.
@@ -44,8 +44,8 @@ func (m *InvoiceAddress) GetAdditionalData() map[string]any {
 }
 
 // GetCity gets the city property value. The city property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAddress) GetCity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAddress) GetCity() *string {
 	return m.city
 }
 
@@ -60,12 +60,12 @@ func (m *InvoiceAddress) GetCountry() *string {
 func (m *InvoiceAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["city"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCity(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCity(val)
 		}
 		return nil
 	}
@@ -80,22 +80,22 @@ func (m *InvoiceAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		return nil
 	}
 	res["line1"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetLine1(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetLine1(val)
 		}
 		return nil
 	}
 	res["line2"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetLine2(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetLine2(val)
 		}
 		return nil
 	}
@@ -110,12 +110,12 @@ func (m *InvoiceAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		return nil
 	}
 	res["state"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetState(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetState(val)
 		}
 		return nil
 	}
@@ -123,14 +123,14 @@ func (m *InvoiceAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89
 }
 
 // GetLine1 gets the line1 property value. The line1 property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAddress) GetLine1() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAddress) GetLine1() *string {
 	return m.line1
 }
 
 // GetLine2 gets the line2 property value. The line2 property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAddress) GetLine2() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAddress) GetLine2() *string {
 	return m.line2
 }
 
@@ -141,15 +141,15 @@ func (m *InvoiceAddress) GetPostalCode() *string {
 }
 
 // GetState gets the state property value. The state property
-// returns a UntypedNodeable when successful
-func (m *InvoiceAddress) GetState() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// returns a *string when successful
+func (m *InvoiceAddress) GetState() *string {
 	return m.state
 }
 
 // Serialize serializes information the current object
 func (m *InvoiceAddress) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("city", m.GetCity())
+		err := writer.WriteStringValue("city", m.GetCity())
 		if err != nil {
 			return err
 		}
@@ -161,13 +161,13 @@ func (m *InvoiceAddress) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
-		err := writer.WriteObjectValue("line1", m.GetLine1())
+		err := writer.WriteStringValue("line1", m.GetLine1())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("line2", m.GetLine2())
+		err := writer.WriteStringValue("line2", m.GetLine2())
 		if err != nil {
 			return err
 		}
@@ -179,7 +179,7 @@ func (m *InvoiceAddress) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
-		err := writer.WriteObjectValue("state", m.GetState())
+		err := writer.WriteStringValue("state", m.GetState())
 		if err != nil {
 			return err
 		}
@@ -199,7 +199,7 @@ func (m *InvoiceAddress) SetAdditionalData(value map[string]any) {
 }
 
 // SetCity sets the city property value. The city property
-func (m *InvoiceAddress) SetCity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAddress) SetCity(value *string) {
 	m.city = value
 }
 
@@ -209,12 +209,12 @@ func (m *InvoiceAddress) SetCountry(value *string) {
 }
 
 // SetLine1 sets the line1 property value. The line1 property
-func (m *InvoiceAddress) SetLine1(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAddress) SetLine1(value *string) {
 	m.line1 = value
 }
 
 // SetLine2 sets the line2 property value. The line2 property
-func (m *InvoiceAddress) SetLine2(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAddress) SetLine2(value *string) {
 	m.line2 = value
 }
 
@@ -224,23 +224,23 @@ func (m *InvoiceAddress) SetPostalCode(value *string) {
 }
 
 // SetState sets the state property value. The state property
-func (m *InvoiceAddress) SetState(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+func (m *InvoiceAddress) SetState(value *string) {
 	m.state = value
 }
 
 type InvoiceAddressable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCity() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetCity() *string
 	GetCountry() *string
-	GetLine1() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	GetLine2() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetLine1() *string
+	GetLine2() *string
 	GetPostalCode() *string
-	GetState() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-	SetCity(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	GetState() *string
+	SetCity(value *string)
 	SetCountry(value *string)
-	SetLine1(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-	SetLine2(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetLine1(value *string)
+	SetLine2(value *string)
 	SetPostalCode(value *string)
-	SetState(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetState(value *string)
 }
