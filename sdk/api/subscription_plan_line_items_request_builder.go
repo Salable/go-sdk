@@ -21,7 +21,7 @@ type SubscriptionPlanLineItemsRequestBuilderGetQueryParameters struct {
 	// Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
 	Before *string "uriparametername:\"before\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit *int32 "uriparametername:\"limit\""
+	Limit *string "uriparametername:\"limit\""
 	// Accepts a comma-separated list of up to 100 subscription plan IDs. Returns line items linked to any of the specified subscription plans.
 	SubscriptionPlans []string "uriparametername:\"subscriptionPlans\""
 }
@@ -59,7 +59,6 @@ func NewSubscriptionPlanLineItemsRequestBuilder(rawUrl string, requestAdapter i2
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
-// returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
@@ -72,7 +71,6 @@ func (m *SubscriptionPlanLineItemsRequestBuilder) Get(ctx context.Context, reque
 		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
-		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,

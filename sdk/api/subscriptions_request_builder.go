@@ -26,7 +26,7 @@ type SubscriptionsRequestBuilderGetQueryParameters struct {
 	// Returns only the subscription with this exact ID.
 	Id *string "uriparametername:\"id\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit *int32 "uriparametername:\"limit\""
+	Limit *string "uriparametername:\"limit\""
 	// Returns only subscriptions belonging to this owner ID or value.
 	Owner *string "uriparametername:\"owner\""
 	// Accepts a comma-separated list of plan IDs. Returns subscriptions that include any of the specified plan IDs.
@@ -90,7 +90,6 @@ func NewSubscriptionsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
-// returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
@@ -103,7 +102,6 @@ func (m *SubscriptionsRequestBuilder) Get(ctx context.Context, requestConfigurat
 		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
-		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
@@ -123,7 +121,6 @@ func (m *SubscriptionsRequestBuilder) Get(ctx context.Context, requestConfigurat
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
-// returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 409 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
@@ -137,7 +134,6 @@ func (m *SubscriptionsRequestBuilder) Post(ctx context.Context, body ia38c1b703f
 		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
-		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"409": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,

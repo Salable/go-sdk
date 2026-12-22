@@ -1,158 +1,56 @@
 name: Release SDK
 
+# The same shape in every Salable SDK: generate from the published specs, test, then
+# let semantic-release cut the version. Only the toolchain and the registry differ.
+# Go modules install from the git tag, so this SDK also commits the generated client.
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
   workflow_dispatch:
 
-# The follow-up run triggered by the generated-client commit waits until this
-# run finishes, so it checks the prepared spec rather than racing it.
+permissions:
+  contents: read
+
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  sync:
-    name: Prepare spec and commit generated client
+  # One download per run. The test matrix and the release job both generate from
+  # these files, so the client that is published is the client that was tested.
+  specs:
+    name: Fetch specs
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
-    outputs:
-      pushed: ${{ steps.commit.outputs.pushed }}
     steps:
-      - name: Generate token
-        id: generate_token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.CLIENT_ID }}
-          private-key: ${{ secrets.PRIVATE_KEY }}
-
       - uses: actions/checkout@v6
+
+      - name: Fetch the published specs
+        run: ./scripts/fetch-specs.sh pinned-specs
+
+      - uses: actions/upload-artifact@v4
         with:
-          token: ${{ steps.generate_token.outputs.token }}
+          name: specs
+          path: pinned-specs/
+          if-no-files-found: error
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.26"
-          check-latest: true
-
-      - uses: microsoft/setup-kiota@v0.6.1
-        with:
-          version: 'v1.35.0'
-
-      - name: Fetch the published OpenAPI document
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          # v1 is https://salable.app/openapi.yaml. Do not fetch openapi.v2.yaml.
-          # That URL 404s, and a listed URL that 404s fails the refresh.
-          curl -fsSL --fail \
-            https://salable.app/openapi.yaml \
-            -o specs/v1.yaml
-
-      - name: Prepare the spec and regenerate the client
-        run: |
-          ruby scripts/prepare-openapi.rb
-          ./scripts/generate.sh
-
-      - name: Commit prepared spec and generated client
-        id: commit
-        run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "pushed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add specs/v1.yaml sdk go.mod go.sum
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            git commit -m "fix: openapi spec updated"
-          else
-            git commit -m "chore: regenerate the Go client from the prepared OpenAPI description"
-          fi
-          git push
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-
+  # Every supported language version, exactly as on a pull request. Most releases are
+  # triggered by the API pipeline and never pass through a pull request.
   test:
-    name: Test Go ${{ matrix.go-version }}
-    needs: sync
-    if: needs.sync.outputs.pushed != 'true'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        go-version: ["1.26", "1.27"]
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: ${{ matrix.go-version }}
-          check-latest: true
-
-      - name: Check formatting
-        run: test -z "$(gofmt -l .)"
-
-      - name: Test
-        run: go test ./...
-
-      - name: Vet
-        run: go vet ./...
-
-      - name: Vulnerability check
-        if: matrix.go-version == '1.26'
-        run: |
-          go install golang.org/x/vuln/cmd/govulncheck@latest
-          govulncheck ./...
-
-  drift:
-    name: Generated client matches pinned spec
-    needs: sync
-    if: needs.sync.outputs.pushed != 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.26"
-          check-latest: true
-
-      - uses: microsoft/setup-kiota@v0.6.1
-        with:
-          version: 'v1.35.0'
-
-      - name: Prepare, regenerate, and fail on drift
-        run: |
-          ruby scripts/prepare-openapi.rb
-          ./scripts/generate.sh
-          if [ -n "$(git status --porcelain)" ]; then
-            git status --porcelain
-            git diff
-            exit 1
-          fi
+    name: Test
+    needs: specs
+    uses: ./.github/workflows/pr.yml
+    with:
+      specs-artifact: specs
 
   release:
     name: Release
-    needs: [sync, test, drift]
-    if: |
-      always() &&
-      needs.sync.outputs.pushed != 'true' &&
-      needs.test.result == 'success' &&
-      needs.drift.result == 'success'
+    needs: [specs, test]
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: write
+      id-token: write
       issues: write
+      pull-requests: write
     steps:
       - name: Generate token
         id: generate_token
@@ -166,14 +64,63 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
 
+      - uses: microsoft/setup-kiota@v0.6.1
+        with:
+          version: "v1.40.0"
+
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
 
-      - name: Install semantic-release
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          check-latest: true
+
+      - name: Install dependencies
         run: npm install -g semantic-release @semantic-release/changelog @semantic-release/git @semantic-release/github
 
+      - name: Download the specs fetched for this release
+        uses: actions/download-artifact@v4
+        with:
+          name: specs
+          path: pinned-specs
+
+      - name: Pin the specs
+        run: |
+          for spec in pinned-specs/*.yaml; do
+            version="$(basename "$spec" .yaml)"
+            echo "SALABLE_SPEC_V${version#v}=$PWD/$spec" >> "$GITHUB_ENV"
+            echo "$version: $(shasum -a 256 "$spec" | cut -d' ' -f1)"
+          done
+
+      - name: Generate SDK with Kiota
+        run: ./scripts/generate.sh
+
+      - name: Lint
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      # The tag must contain the client that was just generated and tested. A
+      # dispatched run always commits, so semantic-release cuts a patch version.
+      # A push only commits when the published spec has moved since the last one.
+      - name: Commit for semantic release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A sdk versions_gen.go go.mod go.sum
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git commit --allow-empty -m "fix: openapi spec updated"
+          elif ! git diff --cached --quiet; then
+            git commit -m "fix: openapi spec updated"
+          fi
+
       - name: Release
+        id: release
         run: semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}

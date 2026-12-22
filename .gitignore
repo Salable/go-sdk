@@ -14,3 +14,7 @@
 # IDE
 .idea/
 .vscode/
+
+# Specs are downloaded by scripts/generate.sh
+specs/
+pinned-specs/

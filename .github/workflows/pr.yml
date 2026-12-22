@@ -1,0 +1,70 @@
+name: PR
+
+on:
+  pull_request:
+    branches: [main, beta]
+  # The release workflow runs these same checks before it publishes.
+  workflow_call:
+    inputs:
+      specs-artifact:
+        description: Artifact holding one <version>.yaml per API version. Empty downloads the published specs.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Go ${{ matrix.go-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go-version: ["1.26", "1.27"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: microsoft/setup-kiota@v0.6.1
+        with:
+          version: "v1.40.0"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+          check-latest: true
+
+      # Set only when the release workflow calls this one: generate from the specs it
+      # fetched, not a fresh download.
+      - name: Download the specs fetched for this release
+        if: inputs.specs-artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.specs-artifact }}
+          path: pinned-specs
+
+      - name: Pin the specs
+        if: inputs.specs-artifact != ''
+        run: |
+          for spec in pinned-specs/*.yaml; do
+            version="$(basename "$spec" .yaml)"
+            echo "SALABLE_SPEC_V${version#v}=$PWD/$spec" >> "$GITHUB_ENV"
+            echo "$version: $(shasum -a 256 "$spec" | cut -d' ' -f1)"
+          done
+
+      - name: Generate SDK with Kiota
+        run: ./scripts/generate.sh
+
+      - name: Lint
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Vulnerability check
+        if: matrix.go-version == '1.26'
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
