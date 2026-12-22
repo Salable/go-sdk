@@ -29,7 +29,7 @@ jobs:
         with:
           version: "v1.40.0"
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
           check-latest: true
@@ -38,7 +38,7 @@ jobs:
       # fetched, not a fresh download.
       - name: Download the specs fetched for this release
         if: inputs.specs-artifact != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.specs-artifact }}
           path: pinned-specs
