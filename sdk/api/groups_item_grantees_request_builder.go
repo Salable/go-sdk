@@ -15,8 +15,8 @@ type GroupsItemGranteesRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ManageGranteesRequestSchema composed type wrapper for classes ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable
-type ManageGranteesRequestSchema struct {
+// GroupsItemManageGranteesRequestSchema composed type wrapper for classes ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable, ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable
+type GroupsItemManageGranteesRequestSchema struct {
 	// Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable
 	granteeAdd ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable
 	// Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable
@@ -25,16 +25,16 @@ type ManageGranteesRequestSchema struct {
 	granteeReplace ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable
 }
 
-// NewManageGranteesRequestSchema instantiates a new ManageGranteesRequestSchema and sets the default values.
-func NewManageGranteesRequestSchema() *ManageGranteesRequestSchema {
-	m := &ManageGranteesRequestSchema{}
+// NewGroupsItemManageGranteesRequestSchema instantiates a new GroupsItemManageGranteesRequestSchema and sets the default values.
+func NewGroupsItemManageGranteesRequestSchema() *GroupsItemManageGranteesRequestSchema {
+	m := &GroupsItemManageGranteesRequestSchema{}
 	return m
 }
 
-// CreateManageGranteesRequestSchemaFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateGroupsItemManageGranteesRequestSchemaFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateManageGranteesRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewManageGranteesRequestSchema()
+func CreateGroupsItemManageGranteesRequestSchemaFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewGroupsItemManageGranteesRequestSchema()
 	if parseNode != nil {
 		if val, err := parseNode.GetObjectValue(ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateGranteeAddFromDiscriminatorValue); val != nil {
 			if err != nil {
@@ -64,36 +64,36 @@ func CreateManageGranteesRequestSchemaFromDiscriminatorValue(parseNode i878a80d2
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *ManageGranteesRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *GroupsItemManageGranteesRequestSchema) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
 
 // GetGranteeAdd gets the GranteeAdd property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable
 // returns a GranteeAddable when successful
-func (m *ManageGranteesRequestSchema) GetGranteeAdd() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable {
+func (m *GroupsItemManageGranteesRequestSchema) GetGranteeAdd() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable {
 	return m.granteeAdd
 }
 
 // GetGranteeRemove gets the GranteeRemove property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable
 // returns a GranteeRemoveable when successful
-func (m *ManageGranteesRequestSchema) GetGranteeRemove() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable {
+func (m *GroupsItemManageGranteesRequestSchema) GetGranteeRemove() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable {
 	return m.granteeRemove
 }
 
 // GetGranteeReplace gets the GranteeReplace property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable
 // returns a GranteeReplaceable when successful
-func (m *ManageGranteesRequestSchema) GetGranteeReplace() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable {
+func (m *GroupsItemManageGranteesRequestSchema) GetGranteeReplace() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable {
 	return m.granteeReplace
 }
 
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ManageGranteesRequestSchema) GetIsComposedType() bool {
+func (m *GroupsItemManageGranteesRequestSchema) GetIsComposedType() bool {
 	return true
 }
 
 // Serialize serializes information the current object
-func (m *ManageGranteesRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *GroupsItemManageGranteesRequestSchema) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetGranteeAdd() != nil {
 		err := writer.WriteObjectValue("", m.GetGranteeAdd())
 		if err != nil {
@@ -114,21 +114,21 @@ func (m *ManageGranteesRequestSchema) Serialize(writer i878a80d2330e89d26896388a
 }
 
 // SetGranteeAdd sets the GranteeAdd property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable
-func (m *ManageGranteesRequestSchema) SetGranteeAdd(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable) {
+func (m *GroupsItemManageGranteesRequestSchema) SetGranteeAdd(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable) {
 	m.granteeAdd = value
 }
 
 // SetGranteeRemove sets the GranteeRemove property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable
-func (m *ManageGranteesRequestSchema) SetGranteeRemove(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable) {
+func (m *GroupsItemManageGranteesRequestSchema) SetGranteeRemove(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable) {
 	m.granteeRemove = value
 }
 
 // SetGranteeReplace sets the GranteeReplace property value. Composed type representation for type ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable
-func (m *ManageGranteesRequestSchema) SetGranteeReplace(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable) {
+func (m *GroupsItemManageGranteesRequestSchema) SetGranteeReplace(value ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeReplaceable) {
 	m.granteeReplace = value
 }
 
-type ManageGranteesRequestSchemaable interface {
+type GroupsItemManageGranteesRequestSchemaable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGranteeAdd() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeAddable
 	GetGranteeRemove() ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.GranteeRemoveable
@@ -160,7 +160,7 @@ func NewGroupsItemGranteesRequestBuilder(rawUrl string, requestAdapter i2ae4187f
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
-func (m *GroupsItemGranteesRequestBuilder) Post(ctx context.Context, body []ManageGranteesRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
+func (m *GroupsItemGranteesRequestBuilder) Post(ctx context.Context, body []GroupsItemManageGranteesRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
 	if err != nil {
 		return err
@@ -182,7 +182,7 @@ func (m *GroupsItemGranteesRequestBuilder) Post(ctx context.Context, body []Mana
 
 // ToPostRequestInformation add, remove, or replace grantees in a grantee group.
 // returns a *RequestInformation when successful
-func (m *GroupsItemGranteesRequestBuilder) ToPostRequestInformation(ctx context.Context, body []ManageGranteesRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+func (m *GroupsItemGranteesRequestBuilder) ToPostRequestInformation(ctx context.Context, body []GroupsItemManageGranteesRequestSchemaable, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters]) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ConfigureRequestInformation(requestInfo, requestConfiguration)
 	requestInfo.Headers.TryAdd("Accept", "application/json")

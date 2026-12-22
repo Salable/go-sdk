@@ -16,13 +16,17 @@ import (
 	"github.com/salable/go-sdk/sdk/models"
 )
 
-func TestNewSalableUsesPinnedVersion(t *testing.T) {
+// testAPIVersion is the API version the hand-written tests below are bound to
+// through NewSalable. TestEveryBuiltVersionSendsItsOwnHeader covers the rest.
+const testAPIVersion = "v1"
+
+func TestNewSalableReportsItsVersion(t *testing.T) {
 	client, err := NewSalable("key")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if client.APIVersion != PinnedAPIVersion {
-		t.Fatalf("APIVersion = %q, want %q", client.APIVersion, PinnedAPIVersion)
+	if client.APIVersion != testAPIVersion {
+		t.Fatalf("APIVersion = %q, want %q", client.APIVersion, testAPIVersion)
 	}
 }
 
@@ -41,9 +45,6 @@ func TestNewSalableRejectsInvalidOptions(t *testing.T) {
 	}
 	if _, err := NewSalable("key", WithHTTPClient(nil)); err == nil {
 		t.Fatal("WithHTTPClient accepted a nil client")
-	}
-	if _, err := NewSalable("key", WithAPIVersion("  ")); err == nil {
-		t.Fatal("WithAPIVersion accepted an empty version")
 	}
 }
 
@@ -87,32 +88,61 @@ func TestCustomHTTPClientStillSendsVersionHeader(t *testing.T) {
 	if _, err = client.Api.Products().Get(context.Background(), nil); err != nil {
 		t.Fatal(err)
 	}
-	if versionHeader != PinnedAPIVersion {
-		t.Fatalf("version header = %q, want %q", versionHeader, PinnedAPIVersion)
+	if versionHeader != testAPIVersion {
+		t.Fatalf("version header = %q, want %q", versionHeader, testAPIVersion)
 	}
 }
 
-func TestWithAPIVersionSendsChosenVersion(t *testing.T) {
-	var versionHeader string
-	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		versionHeader = r.Header.Get("version")
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"data":[],"hasMore":false}`)
-	}))
-	t.Cleanup(server.Close)
+// Covers every version in versions.json without naming one, so adding or
+// removing a version needs no change here.
+func TestEveryBuiltVersionSendsItsOwnHeader(t *testing.T) {
+	versions := APIVersions()
+	if len(versions) == 0 {
+		t.Fatal("APIVersions is empty")
+	}
+	if len(builtClients) != len(versions) {
+		t.Fatalf("builtClients has %d entries, APIVersions has %d", len(builtClients), len(versions))
+	}
 
-	client, err := NewSalable("secret-key", WithBaseURL(server.URL), withRoundTripper(server.Client().Transport), WithAPIVersion("v2"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if client.APIVersion != "v2" {
-		t.Fatalf("APIVersion = %q, want %q", client.APIVersion, "v2")
-	}
-	if _, err = client.Api.Products().Get(context.Background(), nil); err != nil {
-		t.Fatal(err)
-	}
-	if versionHeader != "v2" {
-		t.Fatalf("version header = %q, want %q", versionHeader, "v2")
+	for i, built := range builtClients {
+		if built.version != versions[i] {
+			t.Fatalf("builtClients[%d] = %q, APIVersions[%d] = %q", i, built.version, i, versions[i])
+		}
+		// v1 is the plain constructor. Every later version has its own.
+		want := "NewSalable"
+		if built.version != "v1" {
+			want = "NewSalableV" + strings.TrimPrefix(built.version, "v")
+		}
+		if built.constructor != want {
+			t.Fatalf("constructor for %s = %q, want %q", built.version, built.constructor, want)
+		}
+
+		var versionHeader string
+		server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			versionHeader = r.Header.Get("version")
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = io.WriteString(w, `{}`)
+		}))
+
+		client, err := built.build("secret-key", WithBaseURL(server.URL), withRoundTripper(server.Client().Transport))
+		if err != nil {
+			server.Close()
+			t.Fatal(err)
+		}
+		response, err := client.transport().Get(server.URL + "/api/products")
+		if err != nil {
+			server.Close()
+			t.Fatal(err)
+		}
+		_ = response.Body.Close()
+		server.Close()
+
+		if client.apiVersion() != built.version {
+			t.Fatalf("apiVersion() = %q, want %q", client.apiVersion(), built.version)
+		}
+		if versionHeader != built.version {
+			t.Fatalf("version header = %q, want %q", versionHeader, built.version)
+		}
 	}
 }
 
@@ -140,7 +170,7 @@ func TestProductsListAgainstTestServer(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	limit := int32(20)
+	limit := "20"
 	after := "cursor-from-previous-page"
 	products, err := client.Api.Products().Get(context.Background(), &abstractions.RequestConfiguration[api.ProductsRequestBuilderGetQueryParameters]{
 		QueryParameters: &api.ProductsRequestBuilderGetQueryParameters{
@@ -157,8 +187,8 @@ func TestProductsListAgainstTestServer(t *testing.T) {
 	if authHeader != "Bearer secret-key" {
 		t.Fatalf("Authorization = %q", authHeader)
 	}
-	if versionHeader != PinnedAPIVersion {
-		t.Fatalf("version header = %q, want %q", versionHeader, PinnedAPIVersion)
+	if versionHeader != testAPIVersion {
+		t.Fatalf("version header = %q, want %q", versionHeader, testAPIVersion)
 	}
 	if !strings.Contains(userAgent, "salable-go/") {
 		t.Fatalf("User-Agent = %q", userAgent)

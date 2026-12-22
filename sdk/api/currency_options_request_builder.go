@@ -21,7 +21,7 @@ type CurrencyOptionsRequestBuilderGetQueryParameters struct {
 	Before *string                                                                                         "uriparametername:\"before\""
 	Expand []i01c4b3e5c879ae06d3ace50051e4774d2788f26bb357a75d3c97054d77b90665.GetExpandQueryParameterType "uriparametername:\"expand\""
 	// The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-	Limit *int32 "uriparametername:\"limit\""
+	Limit *string "uriparametername:\"limit\""
 	// Returns only currency options linked to this price ID.
 	Price *string "uriparametername:\"price\""
 	// Deprecated: use `price` instead.
@@ -62,7 +62,6 @@ func NewCurrencyOptionsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7da
 // returns a ErrorResponseBody error when the service returns a 400 status code
 // returns a ErrorResponseBody error when the service returns a 401 status code
 // returns a ErrorResponseBody error when the service returns a 403 status code
-// returns a ErrorResponseBody error when the service returns a 404 status code
 // returns a ErrorResponseBody error when the service returns a 405 status code
 // returns a ErrorResponseBody error when the service returns a 429 status code
 // returns a ErrorResponseBody error when the service returns a 500 status code
@@ -75,7 +74,6 @@ func (m *CurrencyOptionsRequestBuilder) Get(ctx context.Context, requestConfigur
 		"400": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"401": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"403": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
-		"404": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"405": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"429": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,
 		"500": ia38c1b703f696242c8b2d4a9f054cab055401ca726cbb82a608b0a8990ab8b0e.CreateErrorResponseBodyFromDiscriminatorValue,

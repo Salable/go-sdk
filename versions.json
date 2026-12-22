@@ -1,0 +1,12 @@
+{
+  "about": "The API versions this SDK builds and publishes. The PR and release workflows build exactly the entries under \"versions\", one client per entry. To add, deprecate or remove an API version, edit this file and let the workflows run. See CONTRIBUTING.md.",
+  "fields": {
+    "version": "The API version: \"v\" followed by a number, such as v1 or v2. It is the value the client sends on the version header, and it names the entry point (v1 is the plain client; v2 and later are separate v2, v3 clients). Add a new entry when the API publishes a new version. Never rename or reuse a version that has been released.",
+    "spec": "Where that version's OpenAPI description is published: a URL, or a path relative to the repository root. The client is generated from it unmodified. Change it only if the API moves where that version's spec is served.",
+    "status": "\"active\" or \"deprecated\". Change it to \"deprecated\" when the API announces that the version will be retired. A deprecated version is still built and published, but its entry point warns callers and points them to the newest active version. At least one entry must be active.",
+    "sunset": "Optional. The date, as YYYY-MM-DD, on which the API stops serving a deprecated version. It is quoted in the deprecation warning. Add it when the date is announced. Once that date has passed, delete the whole entry to stop publishing the version."
+  },
+  "versions": [
+    { "version": "v1", "spec": "https://salable.app/openapi.yaml", "status": "active" }
+  ]
+}

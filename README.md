@@ -4,19 +4,20 @@ The official Go SDK for the [Salable](https://salable.app) API. It wraps the RES
 
 Module path: `github.com/salable/go-sdk`.
 
-Supported Go versions: **1.26** and **1.27**. `v1.0.0` is released. Later versions on `main` stay on that stable line.
+Requires **Go 1.26+**. The supported versions are **1.26** and **1.27**.
 
 ## Table of Contents
 
 - [Getting Started](#getting-started)
   - [Installation](#installation)
   - [Initialisation](#initialisation)
+  - [API versions](#api-versions)
+  - [Options](#options)
 - [CRUD Pattern](#crud-pattern)
 - [Error Handling](#error-handling)
 - [Query Parameters](#query-parameters)
 - [Pagination](#pagination)
-
----
+- [Contributing](#contributing)
 
 ## Getting Started
 
@@ -50,21 +51,30 @@ func main() {
 
 Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
 
-`NewSalable` is the only client. The default version is `v1`, the release pin, generated from the checked-in copy of `https://salable.app/openapi.yaml`. Every request sends that value on the `version` header, and the client reports it on `APIVersion`. Moving the pin is a new release.
+### API versions
 
-Pass `WithAPIVersion` with the version string you want. The client sends that string on the `version` header of every request. The server answers with that version's routes, or falls back to v1 when the version is unknown or not yet live. The same call works for any later version identifier. No SDK change is required when a new version ships.
+`salable.NewSalable(...)` is the client for API `v1`, and it always will be. It never moves to a newer version, so upgrading the module does not change which API version your code calls.
+
+Each later API version is a separate constructor and client type. When `v2` is published it will be `salable.NewSalableV2(...)`:
 
 ```go
-client, err := salable.NewSalable(
-	"your-api-key",
-	salable.WithAPIVersion("version number"),
-)
-// e.g. v1, v2, v3, or any version the server supports
+v1, err := salable.NewSalable("your-api-key")
+v2, err := salable.NewSalableV2("your-api-key")
 ```
 
-Before you switch, read the OpenAPI description for the version you are passing. v1 is published at `https://salable.app/openapi.yaml`. Later versions use the same host with a versioned filename, starting at `https://salable.app/openapi.v2.yaml`. Use the spec for the version you are on, or the one you are switching to, and confirm the routes and behaviour match what you need.
+A client has its own version's request builders and models on `Api`, and sends that version on the `version` header of every request. The header always matches the types, so you cannot call one version of the API with another version's methods. Both clients can run side by side, so you can migrate call by call.
 
-Use options when you need another origin or your own HTTP client. A client passed to `WithHTTPClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them.
+`v1` packages are `github.com/salable/go-sdk/sdk/api` and `github.com/salable/go-sdk/sdk/models`. Later versions get their own directory, for example `github.com/salable/go-sdk/sdk/v2/models`.
+
+`salable.APIVersions()` lists the versions in the module you have installed. A client reports its own on `APIVersion`.
+
+When an API version is deprecated, its constructor and client type carry a `// Deprecated:` comment naming the replacement and the date the version stops working. Editors and linters such as `staticcheck` flag it. A later major release removes it.
+
+> **Two different version numbers.** Go puts a module's own major version in its import path, so a future major release of this SDK is `github.com/salable/go-sdk/v2`. That is the SDK's version and has nothing to do with the API version. The API version is the directory under `sdk/`. An import such as `github.com/salable/go-sdk/v2/sdk/v2/models` means SDK major 2, API v2, and `github.com/salable/go-sdk/v2/sdk/models` means SDK major 2, API v1.
+
+### Options
+
+Use options when you need another origin or your own HTTP client. A client passed to `WithHTTPClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them. It still sends the version header. The SDK does not change the client you pass.
 
 ```go
 client, err := salable.NewSalable(
@@ -73,8 +83,6 @@ client, err := salable.NewSalable(
 	salable.WithHTTPClient(&http.Client{Timeout: 10 * time.Second}),
 )
 ```
-
----
 
 ## CRUD Pattern
 
@@ -89,8 +97,6 @@ Every resource uses the same request-builder pattern. Pass `nil` when you do not
 | Delete    | `.ById(id).Delete(ctx, nil)` | `client.Api.Products().ById(id).Delete(ctx, nil)` |
 
 Product import is `client.Api.Products().Import()`. The HTTP path remains `/api/products/import`.
-
----
 
 ## Error Handling
 
@@ -131,11 +137,9 @@ func loadProduct(client *salable.Salable) error {
 | `429` | Rate limit exceeded. The default client retries this status. |
 | `500` | Internal server error |
 
----
-
 ## Query Parameters
 
-Query parameters use Kiota's `RequestConfiguration`. `Limit` is an `*int32`. `IncludeArchived` is a `*bool`.
+Query parameters use Kiota's `RequestConfiguration`. Types match the API: `Limit` is a `*string`, and `IncludeArchived` is a `*models.BooleanString` (`TRUE_BOOLEANSTRING` or `FALSE_BOOLEANSTRING`).
 
 ```go
 package main
@@ -150,7 +154,7 @@ import (
 )
 
 func listProducts(client *salable.Salable) error {
-	limit := int32(20)
+	limit := "20"
 	after := "cursor-from-previous-page"
 	products, err := client.Api.Products().Get(context.Background(), &abstractions.RequestConfiguration[api.ProductsRequestBuilderGetQueryParameters]{
 		QueryParameters: &api.ProductsRequestBuilderGetQueryParameters{
@@ -165,8 +169,6 @@ func listProducts(client *salable.Salable) error {
 	return nil
 }
 ```
-
----
 
 ## Pagination
 
@@ -190,3 +192,7 @@ if page.GetNextCursor() != nil {
 	_ = next
 }
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how the client is generated and how API versions are added, deprecated, and removed.
