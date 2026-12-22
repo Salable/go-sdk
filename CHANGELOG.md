@@ -1,3 +1,10 @@
+## [1.1.6](https://github.com/Salable/go-sdk/compare/v1.1.5...v1.1.6) (2026-12-22)
+
+
+### Bug Fixes
+
+* openapi spec updated ([bd354be](https://github.com/Salable/go-sdk/commit/bd354bebe7d120d8ba4bd4e81078665f13022e71))
+
 ## [1.1.5](https://github.com/Salable/go-sdk/compare/v1.1.4...v1.1.5) (2026-12-22)
 
 
