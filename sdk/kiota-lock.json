@@ -1,6 +1,6 @@
 {
   "descriptionHash": "9C1C9A6D10CD4CF8EDC61590827882D8E97B841F92AFF0BE69549E61356CC847307CF143B1D2260A4D036139CAD3472AF5B1812B7A5794EE0B05379C585F9C01",
-  "descriptionLocation": "../specs/v1.yaml",
+  "descriptionLocation": "../pinned-specs/v1.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.40.0",
   "clientClassName": "Salable",
