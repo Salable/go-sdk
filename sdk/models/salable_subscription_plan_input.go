@@ -11,7 +11,7 @@ type SalableSubscriptionPlanInput struct {
 	// A grantee is any entity that receives access to features or entitlements through a Subscription. These can represent users, teams, projects, boards, workspaces, or any other entity in your application that needs feature access.
 	grantee *string
 	// Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
-	metadata Metadataable
+	metadata SubscriptionCreateMetadataable
 	// The ID of the plan to subscribe to.
 	planId *string
 }
@@ -43,12 +43,12 @@ func (m *SalableSubscriptionPlanInput) GetFieldDeserializers() map[string]func(i
 		return nil
 	}
 	res["metadata"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateMetadataFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateSubscriptionCreateMetadataFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetMetadata(val.(Metadataable))
+			m.SetMetadata(val.(SubscriptionCreateMetadataable))
 		}
 		return nil
 	}
@@ -72,8 +72,8 @@ func (m *SalableSubscriptionPlanInput) GetGrantee() *string {
 }
 
 // GetMetadata gets the metadata property value. Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
-// returns a Metadataable when successful
-func (m *SalableSubscriptionPlanInput) GetMetadata() Metadataable {
+// returns a SubscriptionCreateMetadataable when successful
+func (m *SalableSubscriptionPlanInput) GetMetadata() SubscriptionCreateMetadataable {
 	return m.metadata
 }
 
@@ -112,7 +112,7 @@ func (m *SalableSubscriptionPlanInput) SetGrantee(value *string) {
 }
 
 // SetMetadata sets the metadata property value. Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
-func (m *SalableSubscriptionPlanInput) SetMetadata(value Metadataable) {
+func (m *SalableSubscriptionPlanInput) SetMetadata(value SubscriptionCreateMetadataable) {
 	m.metadata = value
 }
 
@@ -124,9 +124,9 @@ func (m *SalableSubscriptionPlanInput) SetPlanId(value *string) {
 type SalableSubscriptionPlanInputable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGrantee() *string
-	GetMetadata() Metadataable
+	GetMetadata() SubscriptionCreateMetadataable
 	GetPlanId() *string
 	SetGrantee(value *string)
-	SetMetadata(value Metadataable)
+	SetMetadata(value SubscriptionCreateMetadataable)
 	SetPlanId(value *string)
 }

@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type PlanChildList struct {
+type ProductExpandedPlanChildList struct {
 	// The data property
 	data []Planable
 	// The hasMore property
@@ -18,27 +18,27 @@ type PlanChildList struct {
 	typeEscaped *string
 }
 
-// NewPlanChildList instantiates a new PlanChildList and sets the default values.
-func NewPlanChildList() *PlanChildList {
-	m := &PlanChildList{}
+// NewProductExpandedPlanChildList instantiates a new ProductExpandedPlanChildList and sets the default values.
+func NewProductExpandedPlanChildList() *ProductExpandedPlanChildList {
+	m := &ProductExpandedPlanChildList{}
 	return m
 }
 
-// CreatePlanChildListFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateProductExpandedPlanChildListFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreatePlanChildListFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewPlanChildList(), nil
+func CreateProductExpandedPlanChildListFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewProductExpandedPlanChildList(), nil
 }
 
 // GetData gets the data property value. The data property
 // returns a []Planable when successful
-func (m *PlanChildList) GetData() []Planable {
+func (m *ProductExpandedPlanChildList) GetData() []Planable {
 	return m.data
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PlanChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *ProductExpandedPlanChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreatePlanFromDiscriminatorValue)
@@ -91,24 +91,24 @@ func (m *PlanChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 
 // GetHasMore gets the hasMore property value. The hasMore property
 // returns a *bool when successful
-func (m *PlanChildList) GetHasMore() *bool {
+func (m *ProductExpandedPlanChildList) GetHasMore() *bool {
 	return m.hasMore
 }
 
 // GetPath gets the path property value. The path property
 // returns a *string when successful
-func (m *PlanChildList) GetPath() *string {
+func (m *ProductExpandedPlanChildList) GetPath() *string {
 	return m.path
 }
 
 // GetTypeEscaped gets the type property value. The type property
 // returns a *string when successful
-func (m *PlanChildList) GetTypeEscaped() *string {
+func (m *ProductExpandedPlanChildList) GetTypeEscaped() *string {
 	return m.typeEscaped
 }
 
 // Serialize serializes information the current object
-func (m *PlanChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *ProductExpandedPlanChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetData() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetData()))
 		for i, v := range m.GetData() {
@@ -143,26 +143,26 @@ func (m *PlanChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 }
 
 // SetData sets the data property value. The data property
-func (m *PlanChildList) SetData(value []Planable) {
+func (m *ProductExpandedPlanChildList) SetData(value []Planable) {
 	m.data = value
 }
 
 // SetHasMore sets the hasMore property value. The hasMore property
-func (m *PlanChildList) SetHasMore(value *bool) {
+func (m *ProductExpandedPlanChildList) SetHasMore(value *bool) {
 	m.hasMore = value
 }
 
 // SetPath sets the path property value. The path property
-func (m *PlanChildList) SetPath(value *string) {
+func (m *ProductExpandedPlanChildList) SetPath(value *string) {
 	m.path = value
 }
 
 // SetTypeEscaped sets the type property value. The type property
-func (m *PlanChildList) SetTypeEscaped(value *string) {
+func (m *ProductExpandedPlanChildList) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }
 
-type PlanChildListable interface {
+type ProductExpandedPlanChildListable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetData() []Planable
 	GetHasMore() *bool

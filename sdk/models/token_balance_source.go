@@ -12,75 +12,8 @@ type TokenBalanceSource struct {
 	id *string
 	// The itemId property
 	itemId *string
-	// The type property
-	typeEscaped TokenBalanceSource_TokenBalanceSource_typeable
-}
-
-// TokenBalanceSource_TokenBalanceSource_type composed type wrapper for classes string
-type TokenBalanceSource_TokenBalanceSource_type struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewTokenBalanceSource_TokenBalanceSource_type instantiates a new TokenBalanceSource_TokenBalanceSource_type and sets the default values.
-func NewTokenBalanceSource_TokenBalanceSource_type() *TokenBalanceSource_TokenBalanceSource_type {
-	m := &TokenBalanceSource_TokenBalanceSource_type{}
-	return m
-}
-
-// CreateTokenBalanceSource_TokenBalanceSource_typeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateTokenBalanceSource_TokenBalanceSource_typeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewTokenBalanceSource_TokenBalanceSource_type()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *TokenBalanceSource_TokenBalanceSource_type) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *TokenBalanceSource_TokenBalanceSource_type) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *TokenBalanceSource_TokenBalanceSource_type) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *TokenBalanceSource_TokenBalanceSource_type) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *TokenBalanceSource_TokenBalanceSource_type) SetString(value *string) {
-	m.string = value
-}
-
-type TokenBalanceSource_TokenBalanceSource_typeable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
+	// One of: receipt, subscription_plan.
+	typeEscaped *string
 }
 
 // NewTokenBalanceSource instantiates a new TokenBalanceSource and sets the default values.
@@ -120,12 +53,12 @@ func (m *TokenBalanceSource) GetFieldDeserializers() map[string]func(i878a80d233
 		return nil
 	}
 	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateTokenBalanceSource_TokenBalanceSource_typeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTypeEscaped(val.(TokenBalanceSource_TokenBalanceSource_typeable))
+			m.SetTypeEscaped(val)
 		}
 		return nil
 	}
@@ -144,9 +77,9 @@ func (m *TokenBalanceSource) GetItemId() *string {
 	return m.itemId
 }
 
-// GetTypeEscaped gets the type property value. The type property
-// returns a TokenBalanceSource_TokenBalanceSource_typeable when successful
-func (m *TokenBalanceSource) GetTypeEscaped() TokenBalanceSource_TokenBalanceSource_typeable {
+// GetTypeEscaped gets the type property value. One of: receipt, subscription_plan.
+// returns a *string when successful
+func (m *TokenBalanceSource) GetTypeEscaped() *string {
 	return m.typeEscaped
 }
 
@@ -165,7 +98,7 @@ func (m *TokenBalanceSource) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
-		err := writer.WriteObjectValue("type", m.GetTypeEscaped())
+		err := writer.WriteStringValue("type", m.GetTypeEscaped())
 		if err != nil {
 			return err
 		}
@@ -183,8 +116,8 @@ func (m *TokenBalanceSource) SetItemId(value *string) {
 	m.itemId = value
 }
 
-// SetTypeEscaped sets the type property value. The type property
-func (m *TokenBalanceSource) SetTypeEscaped(value TokenBalanceSource_TokenBalanceSource_typeable) {
+// SetTypeEscaped sets the type property value. One of: receipt, subscription_plan.
+func (m *TokenBalanceSource) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }
 
@@ -192,8 +125,8 @@ type TokenBalanceSourceable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetId() *string
 	GetItemId() *string
-	GetTypeEscaped() TokenBalanceSource_TokenBalanceSource_typeable
+	GetTypeEscaped() *string
 	SetId(value *string)
 	SetItemId(value *string)
-	SetTypeEscaped(value TokenBalanceSource_TokenBalanceSource_typeable)
+	SetTypeEscaped(value *string)
 }

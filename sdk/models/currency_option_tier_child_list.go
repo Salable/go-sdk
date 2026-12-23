@@ -7,7 +7,7 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type TierChildList struct {
+type CurrencyOptionTierChildList struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The data property
@@ -20,34 +20,34 @@ type TierChildList struct {
 	typeEscaped *string
 }
 
-// NewTierChildList instantiates a new TierChildList and sets the default values.
-func NewTierChildList() *TierChildList {
-	m := &TierChildList{}
+// NewCurrencyOptionTierChildList instantiates a new CurrencyOptionTierChildList and sets the default values.
+func NewCurrencyOptionTierChildList() *CurrencyOptionTierChildList {
+	m := &CurrencyOptionTierChildList{}
 	m.SetAdditionalData(make(map[string]any))
 	return m
 }
 
-// CreateTierChildListFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateCurrencyOptionTierChildListFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateTierChildListFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewTierChildList(), nil
+func CreateCurrencyOptionTierChildListFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewCurrencyOptionTierChildList(), nil
 }
 
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *TierChildList) GetAdditionalData() map[string]any {
+func (m *CurrencyOptionTierChildList) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
 // GetData gets the data property value. The data property
 // returns a []Tierable when successful
-func (m *TierChildList) GetData() []Tierable {
+func (m *CurrencyOptionTierChildList) GetData() []Tierable {
 	return m.data
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *TierChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *CurrencyOptionTierChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["data"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateTierFromDiscriminatorValue)
@@ -100,24 +100,24 @@ func (m *TierChildList) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 
 // GetHasMore gets the hasMore property value. The hasMore property
 // returns a *bool when successful
-func (m *TierChildList) GetHasMore() *bool {
+func (m *CurrencyOptionTierChildList) GetHasMore() *bool {
 	return m.hasMore
 }
 
 // GetPath gets the path property value. The path property
 // returns a *string when successful
-func (m *TierChildList) GetPath() *string {
+func (m *CurrencyOptionTierChildList) GetPath() *string {
 	return m.path
 }
 
 // GetTypeEscaped gets the type property value. The type property
 // returns a *string when successful
-func (m *TierChildList) GetTypeEscaped() *string {
+func (m *CurrencyOptionTierChildList) GetTypeEscaped() *string {
 	return m.typeEscaped
 }
 
 // Serialize serializes information the current object
-func (m *TierChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *CurrencyOptionTierChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetData() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetData()))
 		for i, v := range m.GetData() {
@@ -158,31 +158,31 @@ func (m *TierChildList) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 }
 
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *TierChildList) SetAdditionalData(value map[string]any) {
+func (m *CurrencyOptionTierChildList) SetAdditionalData(value map[string]any) {
 	m.additionalData = value
 }
 
 // SetData sets the data property value. The data property
-func (m *TierChildList) SetData(value []Tierable) {
+func (m *CurrencyOptionTierChildList) SetData(value []Tierable) {
 	m.data = value
 }
 
 // SetHasMore sets the hasMore property value. The hasMore property
-func (m *TierChildList) SetHasMore(value *bool) {
+func (m *CurrencyOptionTierChildList) SetHasMore(value *bool) {
 	m.hasMore = value
 }
 
 // SetPath sets the path property value. The path property
-func (m *TierChildList) SetPath(value *string) {
+func (m *CurrencyOptionTierChildList) SetPath(value *string) {
 	m.path = value
 }
 
 // SetTypeEscaped sets the type property value. The type property
-func (m *TierChildList) SetTypeEscaped(value *string) {
+func (m *CurrencyOptionTierChildList) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }
 
-type TierChildListable interface {
+type CurrencyOptionTierChildListable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetData() []Tierable

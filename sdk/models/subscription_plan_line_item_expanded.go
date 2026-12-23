@@ -32,8 +32,8 @@ type SubscriptionPlanLineItemExpanded struct {
 	subscriptionPlan LineItemSubscriptionPlanable
 	// The subscriptionPlanId property
 	subscriptionPlanId *string
-	// The type property
-	typeEscaped i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: metered, unit.
+	typeEscaped *string
 	// The updatedAt property
 	updatedAt *string
 	// The usageId property
@@ -186,12 +186,12 @@ func (m *SubscriptionPlanLineItemExpanded) GetFieldDeserializers() map[string]fu
 		return nil
 	}
 	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTypeEscaped(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetTypeEscaped(val)
 		}
 		return nil
 	}
@@ -272,9 +272,9 @@ func (m *SubscriptionPlanLineItemExpanded) GetSubscriptionPlanId() *string {
 	return m.subscriptionPlanId
 }
 
-// GetTypeEscaped gets the type property value. The type property
-// returns a UntypedNodeable when successful
-func (m *SubscriptionPlanLineItemExpanded) GetTypeEscaped() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetTypeEscaped gets the type property value. One of: metered, unit.
+// returns a *string when successful
+func (m *SubscriptionPlanLineItemExpanded) GetTypeEscaped() *string {
 	return m.typeEscaped
 }
 
@@ -359,7 +359,7 @@ func (m *SubscriptionPlanLineItemExpanded) Serialize(writer i878a80d2330e89d2689
 		}
 	}
 	{
-		err := writer.WriteObjectValue("type", m.GetTypeEscaped())
+		err := writer.WriteStringValue("type", m.GetTypeEscaped())
 		if err != nil {
 			return err
 		}
@@ -445,8 +445,8 @@ func (m *SubscriptionPlanLineItemExpanded) SetSubscriptionPlanId(value *string) 
 	m.subscriptionPlanId = value
 }
 
-// SetTypeEscaped sets the type property value. The type property
-func (m *SubscriptionPlanLineItemExpanded) SetTypeEscaped(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetTypeEscaped sets the type property value. One of: metered, unit.
+func (m *SubscriptionPlanLineItemExpanded) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }
 
@@ -474,7 +474,7 @@ type SubscriptionPlanLineItemExpandedable interface {
 	GetStripeSubscriptionItemId() *string
 	GetSubscriptionPlan() LineItemSubscriptionPlanable
 	GetSubscriptionPlanId() *string
-	GetTypeEscaped() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTypeEscaped() *string
 	GetUpdatedAt() *string
 	GetUsageId() *string
 	SetCreatedAt(value *string)
@@ -488,7 +488,7 @@ type SubscriptionPlanLineItemExpandedable interface {
 	SetStripeSubscriptionItemId(value *string)
 	SetSubscriptionPlan(value LineItemSubscriptionPlanable)
 	SetSubscriptionPlanId(value *string)
-	SetTypeEscaped(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTypeEscaped(value *string)
 	SetUpdatedAt(value *string)
 	SetUsageId(value *string)
 }

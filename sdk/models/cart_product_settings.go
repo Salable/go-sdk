@@ -13,9 +13,9 @@ type CartProductSettings struct {
 	// The automaticTax property
 	automaticTax *bool
 	// The cancelUrl property
-	cancelUrl CartProductSettings_CartProductSettings_cancelUrlable
-	// The cardPrefillPreference property
-	cardPrefillPreference i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	cancelUrl *string
+	// One of: always, choice, none.
+	cardPrefillPreference *string
 	// The collectBillingAddress property
 	collectBillingAddress *bool
 	// The collectShippingAddress property
@@ -31,266 +31,11 @@ type CartProductSettings struct {
 	// The productId property
 	productId *string
 	// The successUrl property
-	successUrl CartProductSettings_CartProductSettings_successUrlable
-	// The trialCardBehaviour property
-	trialCardBehaviour CartProductSettings_CartProductSettings_trialCardBehaviourable
+	successUrl *string
+	// One of: always, if_required.
+	trialCardBehaviour *string
 	// The updatedAt property
 	updatedAt *string
-}
-
-// CartProductSettings_CartProductSettings_cancelUrl composed type wrapper for classes CartProductSettings_cancelUrlMember1able, string
-type CartProductSettings_CartProductSettings_cancelUrl struct {
-	// Composed type representation for type CartProductSettings_cancelUrlMember1able
-	cartProductSettings_cancelUrlMember1 CartProductSettings_cancelUrlMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCartProductSettings_CartProductSettings_cancelUrl instantiates a new CartProductSettings_CartProductSettings_cancelUrl and sets the default values.
-func NewCartProductSettings_CartProductSettings_cancelUrl() *CartProductSettings_CartProductSettings_cancelUrl {
-	m := &CartProductSettings_CartProductSettings_cancelUrl{}
-	return m
-}
-
-// CreateCartProductSettings_CartProductSettings_cancelUrlFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCartProductSettings_CartProductSettings_cancelUrlFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCartProductSettings_CartProductSettings_cancelUrl()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateCartProductSettings_cancelUrlMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(CartProductSettings_cancelUrlMember1able); ok {
-				result.SetCartProductSettingsCancelUrlMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetCartProductSettingsCancelUrlMember1 gets the CartProductSettings_cancelUrlMember1 property value. Composed type representation for type CartProductSettings_cancelUrlMember1able
-// returns a CartProductSettings_cancelUrlMember1able when successful
-func (m *CartProductSettings_CartProductSettings_cancelUrl) GetCartProductSettingsCancelUrlMember1() CartProductSettings_cancelUrlMember1able {
-	return m.cartProductSettings_cancelUrlMember1
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CartProductSettings_CartProductSettings_cancelUrl) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CartProductSettings_CartProductSettings_cancelUrl) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CartProductSettings_CartProductSettings_cancelUrl) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CartProductSettings_CartProductSettings_cancelUrl) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetCartProductSettingsCancelUrlMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetCartProductSettingsCancelUrlMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetCartProductSettingsCancelUrlMember1 sets the CartProductSettings_cancelUrlMember1 property value. Composed type representation for type CartProductSettings_cancelUrlMember1able
-func (m *CartProductSettings_CartProductSettings_cancelUrl) SetCartProductSettingsCancelUrlMember1(value CartProductSettings_cancelUrlMember1able) {
-	m.cartProductSettings_cancelUrlMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CartProductSettings_CartProductSettings_cancelUrl) SetString(value *string) {
-	m.string = value
-}
-
-// CartProductSettings_CartProductSettings_successUrl composed type wrapper for classes CartProductSettings_successUrlMember1able, string
-type CartProductSettings_CartProductSettings_successUrl struct {
-	// Composed type representation for type CartProductSettings_successUrlMember1able
-	cartProductSettings_successUrlMember1 CartProductSettings_successUrlMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCartProductSettings_CartProductSettings_successUrl instantiates a new CartProductSettings_CartProductSettings_successUrl and sets the default values.
-func NewCartProductSettings_CartProductSettings_successUrl() *CartProductSettings_CartProductSettings_successUrl {
-	m := &CartProductSettings_CartProductSettings_successUrl{}
-	return m
-}
-
-// CreateCartProductSettings_CartProductSettings_successUrlFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCartProductSettings_CartProductSettings_successUrlFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCartProductSettings_CartProductSettings_successUrl()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateCartProductSettings_successUrlMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(CartProductSettings_successUrlMember1able); ok {
-				result.SetCartProductSettingsSuccessUrlMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetCartProductSettingsSuccessUrlMember1 gets the CartProductSettings_successUrlMember1 property value. Composed type representation for type CartProductSettings_successUrlMember1able
-// returns a CartProductSettings_successUrlMember1able when successful
-func (m *CartProductSettings_CartProductSettings_successUrl) GetCartProductSettingsSuccessUrlMember1() CartProductSettings_successUrlMember1able {
-	return m.cartProductSettings_successUrlMember1
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CartProductSettings_CartProductSettings_successUrl) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CartProductSettings_CartProductSettings_successUrl) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CartProductSettings_CartProductSettings_successUrl) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CartProductSettings_CartProductSettings_successUrl) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetCartProductSettingsSuccessUrlMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetCartProductSettingsSuccessUrlMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetCartProductSettingsSuccessUrlMember1 sets the CartProductSettings_successUrlMember1 property value. Composed type representation for type CartProductSettings_successUrlMember1able
-func (m *CartProductSettings_CartProductSettings_successUrl) SetCartProductSettingsSuccessUrlMember1(value CartProductSettings_successUrlMember1able) {
-	m.cartProductSettings_successUrlMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CartProductSettings_CartProductSettings_successUrl) SetString(value *string) {
-	m.string = value
-}
-
-// CartProductSettings_CartProductSettings_trialCardBehaviour composed type wrapper for classes string
-type CartProductSettings_CartProductSettings_trialCardBehaviour struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCartProductSettings_CartProductSettings_trialCardBehaviour instantiates a new CartProductSettings_CartProductSettings_trialCardBehaviour and sets the default values.
-func NewCartProductSettings_CartProductSettings_trialCardBehaviour() *CartProductSettings_CartProductSettings_trialCardBehaviour {
-	m := &CartProductSettings_CartProductSettings_trialCardBehaviour{}
-	return m
-}
-
-// CreateCartProductSettings_CartProductSettings_trialCardBehaviourFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCartProductSettings_CartProductSettings_trialCardBehaviourFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCartProductSettings_CartProductSettings_trialCardBehaviour()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CartProductSettings_CartProductSettings_trialCardBehaviour) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CartProductSettings_CartProductSettings_trialCardBehaviour) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CartProductSettings_CartProductSettings_trialCardBehaviour) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CartProductSettings_CartProductSettings_trialCardBehaviour) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CartProductSettings_CartProductSettings_trialCardBehaviour) SetString(value *string) {
-	m.string = value
-}
-
-type CartProductSettings_CartProductSettings_cancelUrlable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCartProductSettingsCancelUrlMember1() CartProductSettings_cancelUrlMember1able
-	GetString() *string
-	SetCartProductSettingsCancelUrlMember1(value CartProductSettings_cancelUrlMember1able)
-	SetString(value *string)
-}
-
-type CartProductSettings_CartProductSettings_successUrlable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetCartProductSettingsSuccessUrlMember1() CartProductSettings_successUrlMember1able
-	GetString() *string
-	SetCartProductSettingsSuccessUrlMember1(value CartProductSettings_successUrlMember1able)
-	SetString(value *string)
-}
-
-type CartProductSettings_CartProductSettings_trialCardBehaviourable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewCartProductSettings instantiates a new CartProductSettings and sets the default values.
@@ -318,14 +63,14 @@ func (m *CartProductSettings) GetAutomaticTax() *bool {
 }
 
 // GetCancelUrl gets the cancelUrl property value. The cancelUrl property
-// returns a CartProductSettings_CartProductSettings_cancelUrlable when successful
-func (m *CartProductSettings) GetCancelUrl() CartProductSettings_CartProductSettings_cancelUrlable {
+// returns a *string when successful
+func (m *CartProductSettings) GetCancelUrl() *string {
 	return m.cancelUrl
 }
 
-// GetCardPrefillPreference gets the cardPrefillPreference property value. The cardPrefillPreference property
-// returns a UntypedNodeable when successful
-func (m *CartProductSettings) GetCardPrefillPreference() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetCardPrefillPreference gets the cardPrefillPreference property value. One of: always, choice, none.
+// returns a *string when successful
+func (m *CartProductSettings) GetCardPrefillPreference() *string {
 	return m.cardPrefillPreference
 }
 
@@ -372,22 +117,22 @@ func (m *CartProductSettings) GetFieldDeserializers() map[string]func(i878a80d23
 		return nil
 	}
 	res["cancelUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCartProductSettings_CartProductSettings_cancelUrlFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCancelUrl(val.(CartProductSettings_CartProductSettings_cancelUrlable))
+			m.SetCancelUrl(val)
 		}
 		return nil
 	}
 	res["cardPrefillPreference"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCardPrefillPreference(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCardPrefillPreference(val)
 		}
 		return nil
 	}
@@ -462,22 +207,22 @@ func (m *CartProductSettings) GetFieldDeserializers() map[string]func(i878a80d23
 		return nil
 	}
 	res["successUrl"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCartProductSettings_CartProductSettings_successUrlFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetSuccessUrl(val.(CartProductSettings_CartProductSettings_successUrlable))
+			m.SetSuccessUrl(val)
 		}
 		return nil
 	}
 	res["trialCardBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCartProductSettings_CartProductSettings_trialCardBehaviourFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTrialCardBehaviour(val.(CartProductSettings_CartProductSettings_trialCardBehaviourable))
+			m.SetTrialCardBehaviour(val)
 		}
 		return nil
 	}
@@ -519,14 +264,14 @@ func (m *CartProductSettings) GetProductId() *string {
 }
 
 // GetSuccessUrl gets the successUrl property value. The successUrl property
-// returns a CartProductSettings_CartProductSettings_successUrlable when successful
-func (m *CartProductSettings) GetSuccessUrl() CartProductSettings_CartProductSettings_successUrlable {
+// returns a *string when successful
+func (m *CartProductSettings) GetSuccessUrl() *string {
 	return m.successUrl
 }
 
-// GetTrialCardBehaviour gets the trialCardBehaviour property value. The trialCardBehaviour property
-// returns a CartProductSettings_CartProductSettings_trialCardBehaviourable when successful
-func (m *CartProductSettings) GetTrialCardBehaviour() CartProductSettings_CartProductSettings_trialCardBehaviourable {
+// GetTrialCardBehaviour gets the trialCardBehaviour property value. One of: always, if_required.
+// returns a *string when successful
+func (m *CartProductSettings) GetTrialCardBehaviour() *string {
 	return m.trialCardBehaviour
 }
 
@@ -551,13 +296,13 @@ func (m *CartProductSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
-		err := writer.WriteObjectValue("cancelUrl", m.GetCancelUrl())
+		err := writer.WriteStringValue("cancelUrl", m.GetCancelUrl())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("cardPrefillPreference", m.GetCardPrefillPreference())
+		err := writer.WriteStringValue("cardPrefillPreference", m.GetCardPrefillPreference())
 		if err != nil {
 			return err
 		}
@@ -605,13 +350,13 @@ func (m *CartProductSettings) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
-		err := writer.WriteObjectValue("successUrl", m.GetSuccessUrl())
+		err := writer.WriteStringValue("successUrl", m.GetSuccessUrl())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("trialCardBehaviour", m.GetTrialCardBehaviour())
+		err := writer.WriteStringValue("trialCardBehaviour", m.GetTrialCardBehaviour())
 		if err != nil {
 			return err
 		}
@@ -636,12 +381,12 @@ func (m *CartProductSettings) SetAutomaticTax(value *bool) {
 }
 
 // SetCancelUrl sets the cancelUrl property value. The cancelUrl property
-func (m *CartProductSettings) SetCancelUrl(value CartProductSettings_CartProductSettings_cancelUrlable) {
+func (m *CartProductSettings) SetCancelUrl(value *string) {
 	m.cancelUrl = value
 }
 
-// SetCardPrefillPreference sets the cardPrefillPreference property value. The cardPrefillPreference property
-func (m *CartProductSettings) SetCardPrefillPreference(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetCardPrefillPreference sets the cardPrefillPreference property value. One of: always, choice, none.
+func (m *CartProductSettings) SetCardPrefillPreference(value *string) {
 	m.cardPrefillPreference = value
 }
 
@@ -681,12 +426,12 @@ func (m *CartProductSettings) SetProductId(value *string) {
 }
 
 // SetSuccessUrl sets the successUrl property value. The successUrl property
-func (m *CartProductSettings) SetSuccessUrl(value CartProductSettings_CartProductSettings_successUrlable) {
+func (m *CartProductSettings) SetSuccessUrl(value *string) {
 	m.successUrl = value
 }
 
-// SetTrialCardBehaviour sets the trialCardBehaviour property value. The trialCardBehaviour property
-func (m *CartProductSettings) SetTrialCardBehaviour(value CartProductSettings_CartProductSettings_trialCardBehaviourable) {
+// SetTrialCardBehaviour sets the trialCardBehaviour property value. One of: always, if_required.
+func (m *CartProductSettings) SetTrialCardBehaviour(value *string) {
 	m.trialCardBehaviour = value
 }
 
@@ -699,8 +444,8 @@ type CartProductSettingsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowPromoCodes() *bool
 	GetAutomaticTax() *bool
-	GetCancelUrl() CartProductSettings_CartProductSettings_cancelUrlable
-	GetCardPrefillPreference() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetCancelUrl() *string
+	GetCardPrefillPreference() *string
 	GetCollectBillingAddress() *bool
 	GetCollectShippingAddress() *bool
 	GetCreatedAt() *string
@@ -708,13 +453,13 @@ type CartProductSettingsable interface {
 	GetOrganisation() *string
 	GetPastDueEntitlements() *bool
 	GetProductId() *string
-	GetSuccessUrl() CartProductSettings_CartProductSettings_successUrlable
-	GetTrialCardBehaviour() CartProductSettings_CartProductSettings_trialCardBehaviourable
+	GetSuccessUrl() *string
+	GetTrialCardBehaviour() *string
 	GetUpdatedAt() *string
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
-	SetCancelUrl(value CartProductSettings_CartProductSettings_cancelUrlable)
-	SetCardPrefillPreference(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetCancelUrl(value *string)
+	SetCardPrefillPreference(value *string)
 	SetCollectBillingAddress(value *bool)
 	SetCollectShippingAddress(value *bool)
 	SetCreatedAt(value *string)
@@ -722,7 +467,7 @@ type CartProductSettingsable interface {
 	SetOrganisation(value *string)
 	SetPastDueEntitlements(value *bool)
 	SetProductId(value *string)
-	SetSuccessUrl(value CartProductSettings_CartProductSettings_successUrlable)
-	SetTrialCardBehaviour(value CartProductSettings_CartProductSettings_trialCardBehaviourable)
+	SetSuccessUrl(value *string)
+	SetTrialCardBehaviour(value *string)
 	SetUpdatedAt(value *string)
 }

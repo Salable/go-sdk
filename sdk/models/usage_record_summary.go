@@ -19,107 +19,13 @@ type UsageRecordSummary struct {
 	// The ownerId property
 	ownerId *string
 	// The recordedAt property
-	recordedAt UsageRecordSummary_UsageRecordSummary_recordedAtable
-	// The status property
-	status i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	recordedAt *string
+	// One of: current, final, overage, recorded.
+	status *string
 	// The updatedAt property
 	updatedAt *string
 	// The usageId property
 	usageId *string
-}
-
-// UsageRecordSummary_UsageRecordSummary_recordedAt composed type wrapper for classes string, UsageRecordSummary_recordedAtMember1able
-type UsageRecordSummary_UsageRecordSummary_recordedAt struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type UsageRecordSummary_recordedAtMember1able
-	usageRecordSummary_recordedAtMember1 UsageRecordSummary_recordedAtMember1able
-}
-
-// NewUsageRecordSummary_UsageRecordSummary_recordedAt instantiates a new UsageRecordSummary_UsageRecordSummary_recordedAt and sets the default values.
-func NewUsageRecordSummary_UsageRecordSummary_recordedAt() *UsageRecordSummary_UsageRecordSummary_recordedAt {
-	m := &UsageRecordSummary_UsageRecordSummary_recordedAt{}
-	return m
-}
-
-// CreateUsageRecordSummary_UsageRecordSummary_recordedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateUsageRecordSummary_UsageRecordSummary_recordedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewUsageRecordSummary_UsageRecordSummary_recordedAt()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateUsageRecordSummary_recordedAtMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(UsageRecordSummary_recordedAtMember1able); ok {
-				result.SetUsageRecordSummaryRecordedAtMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) GetString() *string {
-	return m.string
-}
-
-// GetUsageRecordSummaryRecordedAtMember1 gets the UsageRecordSummary_recordedAtMember1 property value. Composed type representation for type UsageRecordSummary_recordedAtMember1able
-// returns a UsageRecordSummary_recordedAtMember1able when successful
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) GetUsageRecordSummaryRecordedAtMember1() UsageRecordSummary_recordedAtMember1able {
-	return m.usageRecordSummary_recordedAtMember1
-}
-
-// Serialize serializes information the current object
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetUsageRecordSummaryRecordedAtMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetUsageRecordSummaryRecordedAtMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) SetString(value *string) {
-	m.string = value
-}
-
-// SetUsageRecordSummaryRecordedAtMember1 sets the UsageRecordSummary_recordedAtMember1 property value. Composed type representation for type UsageRecordSummary_recordedAtMember1able
-func (m *UsageRecordSummary_UsageRecordSummary_recordedAt) SetUsageRecordSummaryRecordedAtMember1(value UsageRecordSummary_recordedAtMember1able) {
-	m.usageRecordSummary_recordedAtMember1 = value
-}
-
-type UsageRecordSummary_UsageRecordSummary_recordedAtable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetUsageRecordSummaryRecordedAtMember1() UsageRecordSummary_recordedAtMember1able
-	SetString(value *string)
-	SetUsageRecordSummaryRecordedAtMember1(value UsageRecordSummary_recordedAtMember1able)
 }
 
 // NewUsageRecordSummary instantiates a new UsageRecordSummary and sets the default values.
@@ -201,22 +107,22 @@ func (m *UsageRecordSummary) GetFieldDeserializers() map[string]func(i878a80d233
 		return nil
 	}
 	res["recordedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUsageRecordSummary_UsageRecordSummary_recordedAtFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetRecordedAt(val.(UsageRecordSummary_UsageRecordSummary_recordedAtable))
+			m.SetRecordedAt(val)
 		}
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -262,14 +168,14 @@ func (m *UsageRecordSummary) GetOwnerId() *string {
 }
 
 // GetRecordedAt gets the recordedAt property value. The recordedAt property
-// returns a UsageRecordSummary_UsageRecordSummary_recordedAtable when successful
-func (m *UsageRecordSummary) GetRecordedAt() UsageRecordSummary_UsageRecordSummary_recordedAtable {
+// returns a *string when successful
+func (m *UsageRecordSummary) GetRecordedAt() *string {
 	return m.recordedAt
 }
 
-// GetStatus gets the status property value. The status property
-// returns a UntypedNodeable when successful
-func (m *UsageRecordSummary) GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetStatus gets the status property value. One of: current, final, overage, recorded.
+// returns a *string when successful
+func (m *UsageRecordSummary) GetStatus() *string {
 	return m.status
 }
 
@@ -318,13 +224,13 @@ func (m *UsageRecordSummary) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
-		err := writer.WriteObjectValue("recordedAt", m.GetRecordedAt())
+		err := writer.WriteStringValue("recordedAt", m.GetRecordedAt())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -370,12 +276,12 @@ func (m *UsageRecordSummary) SetOwnerId(value *string) {
 }
 
 // SetRecordedAt sets the recordedAt property value. The recordedAt property
-func (m *UsageRecordSummary) SetRecordedAt(value UsageRecordSummary_UsageRecordSummary_recordedAtable) {
+func (m *UsageRecordSummary) SetRecordedAt(value *string) {
 	m.recordedAt = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *UsageRecordSummary) SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetStatus sets the status property value. One of: current, final, overage, recorded.
+func (m *UsageRecordSummary) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -396,8 +302,8 @@ type UsageRecordSummaryable interface {
 	GetId() *string
 	GetOrganisation() *string
 	GetOwnerId() *string
-	GetRecordedAt() UsageRecordSummary_UsageRecordSummary_recordedAtable
-	GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetRecordedAt() *string
+	GetStatus() *string
 	GetUpdatedAt() *string
 	GetUsageId() *string
 	SetCount(value *int32)
@@ -405,8 +311,8 @@ type UsageRecordSummaryable interface {
 	SetId(value *string)
 	SetOrganisation(value *string)
 	SetOwnerId(value *string)
-	SetRecordedAt(value UsageRecordSummary_UsageRecordSummary_recordedAtable)
-	SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetRecordedAt(value *string)
+	SetStatus(value *string)
 	SetUpdatedAt(value *string)
 	SetUsageId(value *string)
 }

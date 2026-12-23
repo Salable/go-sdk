@@ -7,34 +7,34 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type PortalSubscriptionCancel struct {
+type SubscriptionPortalSubscriptionCancel struct {
 	// Whether to enable this feature in the portal.
 	enabled *bool
 	// `now` cancels the subscription immediately. `end` schedules cancellation at the end of the current billing period.
 	when *CancellationTiming
 }
 
-// NewPortalSubscriptionCancel instantiates a new PortalSubscriptionCancel and sets the default values.
-func NewPortalSubscriptionCancel() *PortalSubscriptionCancel {
-	m := &PortalSubscriptionCancel{}
+// NewSubscriptionPortalSubscriptionCancel instantiates a new SubscriptionPortalSubscriptionCancel and sets the default values.
+func NewSubscriptionPortalSubscriptionCancel() *SubscriptionPortalSubscriptionCancel {
+	m := &SubscriptionPortalSubscriptionCancel{}
 	return m
 }
 
-// CreatePortalSubscriptionCancelFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateSubscriptionPortalSubscriptionCancelFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreatePortalSubscriptionCancelFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewPortalSubscriptionCancel(), nil
+func CreateSubscriptionPortalSubscriptionCancelFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewSubscriptionPortalSubscriptionCancel(), nil
 }
 
 // GetEnabled gets the enabled property value. Whether to enable this feature in the portal.
 // returns a *bool when successful
-func (m *PortalSubscriptionCancel) GetEnabled() *bool {
+func (m *SubscriptionPortalSubscriptionCancel) GetEnabled() *bool {
 	return m.enabled
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PortalSubscriptionCancel) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *SubscriptionPortalSubscriptionCancel) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["enabled"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
@@ -61,12 +61,12 @@ func (m *PortalSubscriptionCancel) GetFieldDeserializers() map[string]func(i878a
 
 // GetWhen gets the when property value. `now` cancels the subscription immediately. `end` schedules cancellation at the end of the current billing period.
 // returns a *CancellationTiming when successful
-func (m *PortalSubscriptionCancel) GetWhen() *CancellationTiming {
+func (m *SubscriptionPortalSubscriptionCancel) GetWhen() *CancellationTiming {
 	return m.when
 }
 
 // Serialize serializes information the current object
-func (m *PortalSubscriptionCancel) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *SubscriptionPortalSubscriptionCancel) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteBoolValue("enabled", m.GetEnabled())
 		if err != nil {
@@ -84,16 +84,16 @@ func (m *PortalSubscriptionCancel) Serialize(writer i878a80d2330e89d26896388a3f4
 }
 
 // SetEnabled sets the enabled property value. Whether to enable this feature in the portal.
-func (m *PortalSubscriptionCancel) SetEnabled(value *bool) {
+func (m *SubscriptionPortalSubscriptionCancel) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
 // SetWhen sets the when property value. `now` cancels the subscription immediately. `end` schedules cancellation at the end of the current billing period.
-func (m *PortalSubscriptionCancel) SetWhen(value *CancellationTiming) {
+func (m *SubscriptionPortalSubscriptionCancel) SetWhen(value *CancellationTiming) {
 	m.when = value
 }
 
-type PortalSubscriptionCancelable interface {
+type SubscriptionPortalSubscriptionCancelable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetEnabled() *bool
 	GetWhen() *CancellationTiming

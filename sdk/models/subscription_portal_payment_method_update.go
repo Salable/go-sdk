@@ -7,32 +7,32 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type PortalInvoiceHistory struct {
+type SubscriptionPortalPaymentMethodUpdate struct {
 	// Whether to enable this feature in the portal.
 	enabled *bool
 }
 
-// NewPortalInvoiceHistory instantiates a new PortalInvoiceHistory and sets the default values.
-func NewPortalInvoiceHistory() *PortalInvoiceHistory {
-	m := &PortalInvoiceHistory{}
+// NewSubscriptionPortalPaymentMethodUpdate instantiates a new SubscriptionPortalPaymentMethodUpdate and sets the default values.
+func NewSubscriptionPortalPaymentMethodUpdate() *SubscriptionPortalPaymentMethodUpdate {
+	m := &SubscriptionPortalPaymentMethodUpdate{}
 	return m
 }
 
-// CreatePortalInvoiceHistoryFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateSubscriptionPortalPaymentMethodUpdateFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreatePortalInvoiceHistoryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewPortalInvoiceHistory(), nil
+func CreateSubscriptionPortalPaymentMethodUpdateFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewSubscriptionPortalPaymentMethodUpdate(), nil
 }
 
 // GetEnabled gets the enabled property value. Whether to enable this feature in the portal.
 // returns a *bool when successful
-func (m *PortalInvoiceHistory) GetEnabled() *bool {
+func (m *SubscriptionPortalPaymentMethodUpdate) GetEnabled() *bool {
 	return m.enabled
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PortalInvoiceHistory) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *SubscriptionPortalPaymentMethodUpdate) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["enabled"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
@@ -48,7 +48,7 @@ func (m *PortalInvoiceHistory) GetFieldDeserializers() map[string]func(i878a80d2
 }
 
 // Serialize serializes information the current object
-func (m *PortalInvoiceHistory) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *SubscriptionPortalPaymentMethodUpdate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteBoolValue("enabled", m.GetEnabled())
 		if err != nil {
@@ -59,11 +59,11 @@ func (m *PortalInvoiceHistory) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetEnabled sets the enabled property value. Whether to enable this feature in the portal.
-func (m *PortalInvoiceHistory) SetEnabled(value *bool) {
+func (m *SubscriptionPortalPaymentMethodUpdate) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
-type PortalInvoiceHistoryable interface {
+type SubscriptionPortalPaymentMethodUpdateable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetEnabled() *bool
 	SetEnabled(value *bool)

@@ -7,40 +7,40 @@ import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-type PortalCustomerUpdate struct {
+type SubscriptionPortalCustomerUpdate struct {
 	// The customer fields that can be updated. Accepted values: `name`, `email`, `address`, `phone`, `shipping`.
 	allowedUpdates []CustomerUpdateField
 	// Whether to enable this feature in the portal.
 	enabled *bool
 }
 
-// NewPortalCustomerUpdate instantiates a new PortalCustomerUpdate and sets the default values.
-func NewPortalCustomerUpdate() *PortalCustomerUpdate {
-	m := &PortalCustomerUpdate{}
+// NewSubscriptionPortalCustomerUpdate instantiates a new SubscriptionPortalCustomerUpdate and sets the default values.
+func NewSubscriptionPortalCustomerUpdate() *SubscriptionPortalCustomerUpdate {
+	m := &SubscriptionPortalCustomerUpdate{}
 	return m
 }
 
-// CreatePortalCustomerUpdateFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateSubscriptionPortalCustomerUpdateFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreatePortalCustomerUpdateFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	return NewPortalCustomerUpdate(), nil
+func CreateSubscriptionPortalCustomerUpdateFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewSubscriptionPortalCustomerUpdate(), nil
 }
 
 // GetAllowedUpdates gets the allowedUpdates property value. The customer fields that can be updated. Accepted values: `name`, `email`, `address`, `phone`, `shipping`.
 // returns a []CustomerUpdateField when successful
-func (m *PortalCustomerUpdate) GetAllowedUpdates() []CustomerUpdateField {
+func (m *SubscriptionPortalCustomerUpdate) GetAllowedUpdates() []CustomerUpdateField {
 	return m.allowedUpdates
 }
 
 // GetEnabled gets the enabled property value. Whether to enable this feature in the portal.
 // returns a *bool when successful
-func (m *PortalCustomerUpdate) GetEnabled() *bool {
+func (m *SubscriptionPortalCustomerUpdate) GetEnabled() *bool {
 	return m.enabled
 }
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PortalCustomerUpdate) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *SubscriptionPortalCustomerUpdate) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["allowedUpdates"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfEnumValues(ParseCustomerUpdateField)
@@ -72,7 +72,7 @@ func (m *PortalCustomerUpdate) GetFieldDeserializers() map[string]func(i878a80d2
 }
 
 // Serialize serializes information the current object
-func (m *PortalCustomerUpdate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *SubscriptionPortalCustomerUpdate) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetAllowedUpdates() != nil {
 		err := writer.WriteCollectionOfStringValues("allowedUpdates", SerializeCustomerUpdateField(m.GetAllowedUpdates()))
 		if err != nil {
@@ -89,16 +89,16 @@ func (m *PortalCustomerUpdate) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetAllowedUpdates sets the allowedUpdates property value. The customer fields that can be updated. Accepted values: `name`, `email`, `address`, `phone`, `shipping`.
-func (m *PortalCustomerUpdate) SetAllowedUpdates(value []CustomerUpdateField) {
+func (m *SubscriptionPortalCustomerUpdate) SetAllowedUpdates(value []CustomerUpdateField) {
 	m.allowedUpdates = value
 }
 
 // SetEnabled sets the enabled property value. Whether to enable this feature in the portal.
-func (m *PortalCustomerUpdate) SetEnabled(value *bool) {
+func (m *SubscriptionPortalCustomerUpdate) SetEnabled(value *bool) {
 	m.enabled = value
 }
 
-type PortalCustomerUpdateable interface {
+type SubscriptionPortalCustomerUpdateable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowedUpdates() []CustomerUpdateField
 	GetEnabled() *bool

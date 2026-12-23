@@ -23,7 +23,7 @@ type CurrencyOptionWithTiers struct {
 	// The priceId property
 	priceId *string
 	// The tiers property
-	tiers TierChildListable
+	tiers CurrencyOptionTierChildListable
 	// The unitAmount property
 	unitAmount *float64
 	// The updatedAt property
@@ -126,12 +126,12 @@ func (m *CurrencyOptionWithTiers) GetFieldDeserializers() map[string]func(i878a8
 		return nil
 	}
 	res["tiers"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateTierChildListFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateCurrencyOptionTierChildListFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTiers(val.(TierChildListable))
+			m.SetTiers(val.(CurrencyOptionTierChildListable))
 		}
 		return nil
 	}
@@ -183,8 +183,8 @@ func (m *CurrencyOptionWithTiers) GetPriceId() *string {
 }
 
 // GetTiers gets the tiers property value. The tiers property
-// returns a TierChildListable when successful
-func (m *CurrencyOptionWithTiers) GetTiers() TierChildListable {
+// returns a CurrencyOptionTierChildListable when successful
+func (m *CurrencyOptionWithTiers) GetTiers() CurrencyOptionTierChildListable {
 	return m.tiers
 }
 
@@ -301,7 +301,7 @@ func (m *CurrencyOptionWithTiers) SetPriceId(value *string) {
 }
 
 // SetTiers sets the tiers property value. The tiers property
-func (m *CurrencyOptionWithTiers) SetTiers(value TierChildListable) {
+func (m *CurrencyOptionWithTiers) SetTiers(value CurrencyOptionTierChildListable) {
 	m.tiers = value
 }
 
@@ -324,7 +324,7 @@ type CurrencyOptionWithTiersable interface {
 	GetIsDefault() *bool
 	GetOrganisation() *string
 	GetPriceId() *string
-	GetTiers() TierChildListable
+	GetTiers() CurrencyOptionTierChildListable
 	GetUnitAmount() *float64
 	GetUpdatedAt() *string
 	SetCreatedAt(value *string)
@@ -333,7 +333,7 @@ type CurrencyOptionWithTiersable interface {
 	SetIsDefault(value *bool)
 	SetOrganisation(value *string)
 	SetPriceId(value *string)
-	SetTiers(value TierChildListable)
+	SetTiers(value CurrencyOptionTierChildListable)
 	SetUnitAmount(value *float64)
 	SetUpdatedAt(value *string)
 }

@@ -12,8 +12,8 @@ type EventType struct {
 	createdAt *string
 	// The deletedAt property
 	deletedAt *string
-	// The event property
-	event EventType_EventType_eventable
+	// One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
+	event *string
 	// The id property
 	id *string
 	// The organisation property
@@ -22,73 +22,6 @@ type EventType struct {
 	updatedAt *string
 	// The webhookId property
 	webhookId *string
-}
-
-// EventType_EventType_event composed type wrapper for classes string
-type EventType_EventType_event struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewEventType_EventType_event instantiates a new EventType_EventType_event and sets the default values.
-func NewEventType_EventType_event() *EventType_EventType_event {
-	m := &EventType_EventType_event{}
-	return m
-}
-
-// CreateEventType_EventType_eventFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateEventType_EventType_eventFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewEventType_EventType_event()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *EventType_EventType_event) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *EventType_EventType_event) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *EventType_EventType_event) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *EventType_EventType_event) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *EventType_EventType_event) SetString(value *string) {
-	m.string = value
-}
-
-type EventType_EventType_eventable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewEventType instantiates a new EventType and sets the default values.
@@ -115,9 +48,9 @@ func (m *EventType) GetDeletedAt() *string {
 	return m.deletedAt
 }
 
-// GetEvent gets the event property value. The event property
-// returns a EventType_EventType_eventable when successful
-func (m *EventType) GetEvent() EventType_EventType_eventable {
+// GetEvent gets the event property value. One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
+// returns a *string when successful
+func (m *EventType) GetEvent() *string {
 	return m.event
 }
 
@@ -146,12 +79,12 @@ func (m *EventType) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689
 		return nil
 	}
 	res["event"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateEventType_EventType_eventFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetEvent(val.(EventType_EventType_eventable))
+			m.SetEvent(val)
 		}
 		return nil
 	}
@@ -237,7 +170,7 @@ func (m *EventType) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("event", m.GetEvent())
+		err := writer.WriteStringValue("event", m.GetEvent())
 		if err != nil {
 			return err
 		}
@@ -279,8 +212,8 @@ func (m *EventType) SetDeletedAt(value *string) {
 	m.deletedAt = value
 }
 
-// SetEvent sets the event property value. The event property
-func (m *EventType) SetEvent(value EventType_EventType_eventable) {
+// SetEvent sets the event property value. One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
+func (m *EventType) SetEvent(value *string) {
 	m.event = value
 }
 
@@ -308,14 +241,14 @@ type EventTypeable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedAt() *string
 	GetDeletedAt() *string
-	GetEvent() EventType_EventType_eventable
+	GetEvent() *string
 	GetId() *string
 	GetOrganisation() *string
 	GetUpdatedAt() *string
 	GetWebhookId() *string
 	SetCreatedAt(value *string)
 	SetDeletedAt(value *string)
-	SetEvent(value EventType_EventType_eventable)
+	SetEvent(value *string)
 	SetId(value *string)
 	SetOrganisation(value *string)
 	SetUpdatedAt(value *string)

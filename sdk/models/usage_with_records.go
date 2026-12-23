@@ -15,7 +15,7 @@ type UsageWithRecords struct {
 	// The id property
 	id *string
 	// The inactiveAt property
-	inactiveAt UsageWithRecords_UsageWithRecords_inactiveAtable
+	inactiveAt *string
 	// The meterSlug property
 	meterSlug *string
 	// The organisation property
@@ -25,197 +25,9 @@ type UsageWithRecords struct {
 	// The records property
 	records UsageRecordChildListable
 	// The stripeSubscriptionItemId property
-	stripeSubscriptionItemId UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable
+	stripeSubscriptionItemId *string
 	// The updatedAt property
 	updatedAt *string
-}
-
-// UsageWithRecords_UsageWithRecords_inactiveAt composed type wrapper for classes string, UsageWithRecords_inactiveAtMember1able
-type UsageWithRecords_UsageWithRecords_inactiveAt struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type UsageWithRecords_inactiveAtMember1able
-	usageWithRecords_inactiveAtMember1 UsageWithRecords_inactiveAtMember1able
-}
-
-// NewUsageWithRecords_UsageWithRecords_inactiveAt instantiates a new UsageWithRecords_UsageWithRecords_inactiveAt and sets the default values.
-func NewUsageWithRecords_UsageWithRecords_inactiveAt() *UsageWithRecords_UsageWithRecords_inactiveAt {
-	m := &UsageWithRecords_UsageWithRecords_inactiveAt{}
-	return m
-}
-
-// CreateUsageWithRecords_UsageWithRecords_inactiveAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateUsageWithRecords_UsageWithRecords_inactiveAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewUsageWithRecords_UsageWithRecords_inactiveAt()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateUsageWithRecords_inactiveAtMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(UsageWithRecords_inactiveAtMember1able); ok {
-				result.SetUsageWithRecordsInactiveAtMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) GetString() *string {
-	return m.string
-}
-
-// GetUsageWithRecordsInactiveAtMember1 gets the UsageWithRecords_inactiveAtMember1 property value. Composed type representation for type UsageWithRecords_inactiveAtMember1able
-// returns a UsageWithRecords_inactiveAtMember1able when successful
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) GetUsageWithRecordsInactiveAtMember1() UsageWithRecords_inactiveAtMember1able {
-	return m.usageWithRecords_inactiveAtMember1
-}
-
-// Serialize serializes information the current object
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetUsageWithRecordsInactiveAtMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetUsageWithRecordsInactiveAtMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) SetString(value *string) {
-	m.string = value
-}
-
-// SetUsageWithRecordsInactiveAtMember1 sets the UsageWithRecords_inactiveAtMember1 property value. Composed type representation for type UsageWithRecords_inactiveAtMember1able
-func (m *UsageWithRecords_UsageWithRecords_inactiveAt) SetUsageWithRecordsInactiveAtMember1(value UsageWithRecords_inactiveAtMember1able) {
-	m.usageWithRecords_inactiveAtMember1 = value
-}
-
-// UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId composed type wrapper for classes string, UsageWithRecords_stripeSubscriptionItemIdMember1able
-type UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type UsageWithRecords_stripeSubscriptionItemIdMember1able
-	usageWithRecords_stripeSubscriptionItemIdMember1 UsageWithRecords_stripeSubscriptionItemIdMember1able
-}
-
-// NewUsageWithRecords_UsageWithRecords_stripeSubscriptionItemId instantiates a new UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId and sets the default values.
-func NewUsageWithRecords_UsageWithRecords_stripeSubscriptionItemId() *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId {
-	m := &UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId{}
-	return m
-}
-
-// CreateUsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateUsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewUsageWithRecords_UsageWithRecords_stripeSubscriptionItemId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateUsageWithRecords_stripeSubscriptionItemIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(UsageWithRecords_stripeSubscriptionItemIdMember1able); ok {
-				result.SetUsageWithRecordsStripeSubscriptionItemIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) GetString() *string {
-	return m.string
-}
-
-// GetUsageWithRecordsStripeSubscriptionItemIdMember1 gets the UsageWithRecords_stripeSubscriptionItemIdMember1 property value. Composed type representation for type UsageWithRecords_stripeSubscriptionItemIdMember1able
-// returns a UsageWithRecords_stripeSubscriptionItemIdMember1able when successful
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) GetUsageWithRecordsStripeSubscriptionItemIdMember1() UsageWithRecords_stripeSubscriptionItemIdMember1able {
-	return m.usageWithRecords_stripeSubscriptionItemIdMember1
-}
-
-// Serialize serializes information the current object
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetUsageWithRecordsStripeSubscriptionItemIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetUsageWithRecordsStripeSubscriptionItemIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) SetString(value *string) {
-	m.string = value
-}
-
-// SetUsageWithRecordsStripeSubscriptionItemIdMember1 sets the UsageWithRecords_stripeSubscriptionItemIdMember1 property value. Composed type representation for type UsageWithRecords_stripeSubscriptionItemIdMember1able
-func (m *UsageWithRecords_UsageWithRecords_stripeSubscriptionItemId) SetUsageWithRecordsStripeSubscriptionItemIdMember1(value UsageWithRecords_stripeSubscriptionItemIdMember1able) {
-	m.usageWithRecords_stripeSubscriptionItemIdMember1 = value
-}
-
-type UsageWithRecords_UsageWithRecords_inactiveAtable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetUsageWithRecordsInactiveAtMember1() UsageWithRecords_inactiveAtMember1able
-	SetString(value *string)
-	SetUsageWithRecordsInactiveAtMember1(value UsageWithRecords_inactiveAtMember1able)
-}
-
-type UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetUsageWithRecordsStripeSubscriptionItemIdMember1() UsageWithRecords_stripeSubscriptionItemIdMember1able
-	SetString(value *string)
-	SetUsageWithRecordsStripeSubscriptionItemIdMember1(value UsageWithRecords_stripeSubscriptionItemIdMember1able)
 }
 
 // NewUsageWithRecords instantiates a new UsageWithRecords and sets the default values.
@@ -268,12 +80,12 @@ func (m *UsageWithRecords) GetFieldDeserializers() map[string]func(i878a80d2330e
 		return nil
 	}
 	res["inactiveAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUsageWithRecords_UsageWithRecords_inactiveAtFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInactiveAt(val.(UsageWithRecords_UsageWithRecords_inactiveAtable))
+			m.SetInactiveAt(val)
 		}
 		return nil
 	}
@@ -318,12 +130,12 @@ func (m *UsageWithRecords) GetFieldDeserializers() map[string]func(i878a80d2330e
 		return nil
 	}
 	res["stripeSubscriptionItemId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateUsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStripeSubscriptionItemId(val.(UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable))
+			m.SetStripeSubscriptionItemId(val)
 		}
 		return nil
 	}
@@ -347,8 +159,8 @@ func (m *UsageWithRecords) GetId() *string {
 }
 
 // GetInactiveAt gets the inactiveAt property value. The inactiveAt property
-// returns a UsageWithRecords_UsageWithRecords_inactiveAtable when successful
-func (m *UsageWithRecords) GetInactiveAt() UsageWithRecords_UsageWithRecords_inactiveAtable {
+// returns a *string when successful
+func (m *UsageWithRecords) GetInactiveAt() *string {
 	return m.inactiveAt
 }
 
@@ -377,8 +189,8 @@ func (m *UsageWithRecords) GetRecords() UsageRecordChildListable {
 }
 
 // GetStripeSubscriptionItemId gets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-// returns a UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable when successful
-func (m *UsageWithRecords) GetStripeSubscriptionItemId() UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable {
+// returns a *string when successful
+func (m *UsageWithRecords) GetStripeSubscriptionItemId() *string {
 	return m.stripeSubscriptionItemId
 }
 
@@ -403,7 +215,7 @@ func (m *UsageWithRecords) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
-		err := writer.WriteObjectValue("inactiveAt", m.GetInactiveAt())
+		err := writer.WriteStringValue("inactiveAt", m.GetInactiveAt())
 		if err != nil {
 			return err
 		}
@@ -433,7 +245,7 @@ func (m *UsageWithRecords) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
 		}
 	}
 	{
-		err := writer.WriteObjectValue("stripeSubscriptionItemId", m.GetStripeSubscriptionItemId())
+		err := writer.WriteStringValue("stripeSubscriptionItemId", m.GetStripeSubscriptionItemId())
 		if err != nil {
 			return err
 		}
@@ -469,7 +281,7 @@ func (m *UsageWithRecords) SetId(value *string) {
 }
 
 // SetInactiveAt sets the inactiveAt property value. The inactiveAt property
-func (m *UsageWithRecords) SetInactiveAt(value UsageWithRecords_UsageWithRecords_inactiveAtable) {
+func (m *UsageWithRecords) SetInactiveAt(value *string) {
 	m.inactiveAt = value
 }
 
@@ -494,7 +306,7 @@ func (m *UsageWithRecords) SetRecords(value UsageRecordChildListable) {
 }
 
 // SetStripeSubscriptionItemId sets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-func (m *UsageWithRecords) SetStripeSubscriptionItemId(value UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable) {
+func (m *UsageWithRecords) SetStripeSubscriptionItemId(value *string) {
 	m.stripeSubscriptionItemId = value
 }
 
@@ -508,20 +320,20 @@ type UsageWithRecordsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedAt() *string
 	GetId() *string
-	GetInactiveAt() UsageWithRecords_UsageWithRecords_inactiveAtable
+	GetInactiveAt() *string
 	GetMeterSlug() *string
 	GetOrganisation() *string
 	GetOwnerId() *string
 	GetRecords() UsageRecordChildListable
-	GetStripeSubscriptionItemId() UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable
+	GetStripeSubscriptionItemId() *string
 	GetUpdatedAt() *string
 	SetCreatedAt(value *string)
 	SetId(value *string)
-	SetInactiveAt(value UsageWithRecords_UsageWithRecords_inactiveAtable)
+	SetInactiveAt(value *string)
 	SetMeterSlug(value *string)
 	SetOrganisation(value *string)
 	SetOwnerId(value *string)
 	SetRecords(value UsageRecordChildListable)
-	SetStripeSubscriptionItemId(value UsageWithRecords_UsageWithRecords_stripeSubscriptionItemIdable)
+	SetStripeSubscriptionItemId(value *string)
 	SetUpdatedAt(value *string)
 }

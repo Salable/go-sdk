@@ -26,8 +26,8 @@ type SubscriptionPlanListItem struct {
 	planId *string
 	// The seats property
 	seats *int32
-	// The status property
-	status i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: active, inactive.
+	status *string
 	// The subscriptionId property
 	subscriptionId *string
 	// The subscriptionPlanLineItems property
@@ -155,12 +155,12 @@ func (m *SubscriptionPlanListItem) GetFieldDeserializers() map[string]func(i878a
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -239,9 +239,9 @@ func (m *SubscriptionPlanListItem) GetSeats() *int32 {
 	return m.seats
 }
 
-// GetStatus gets the status property value. The status property
-// returns a UntypedNodeable when successful
-func (m *SubscriptionPlanListItem) GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetStatus gets the status property value. One of: active, inactive.
+// returns a *string when successful
+func (m *SubscriptionPlanListItem) GetStatus() *string {
 	return m.status
 }
 
@@ -320,7 +320,7 @@ func (m *SubscriptionPlanListItem) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -391,8 +391,8 @@ func (m *SubscriptionPlanListItem) SetSeats(value *int32) {
 	m.seats = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *SubscriptionPlanListItem) SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetStatus sets the status property value. One of: active, inactive.
+func (m *SubscriptionPlanListItem) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -422,7 +422,7 @@ type SubscriptionPlanListItemable interface {
 	GetPlan() Planable
 	GetPlanId() *string
 	GetSeats() *int32
-	GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetStatus() *string
 	GetSubscriptionId() *string
 	GetSubscriptionPlanLineItems() SubscriptionPlanItemChildListable
 	GetUpdatedAt() *string
@@ -435,7 +435,7 @@ type SubscriptionPlanListItemable interface {
 	SetPlan(value Planable)
 	SetPlanId(value *string)
 	SetSeats(value *int32)
-	SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetStatus(value *string)
 	SetSubscriptionId(value *string)
 	SetSubscriptionPlanLineItems(value SubscriptionPlanItemChildListable)
 	SetUpdatedAt(value *string)

@@ -28,8 +28,8 @@ type EventAttempt struct {
 	scheduledAt *string
 	// The sentCount property
 	sentCount *int32
-	// The status property
-	status i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: error, pending, success.
+	status *string
 	// The updatedAt property
 	updatedAt *string
 }
@@ -169,12 +169,12 @@ func (m *EventAttempt) GetFieldDeserializers() map[string]func(i878a80d2330e89d2
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -233,9 +233,9 @@ func (m *EventAttempt) GetSentCount() *int32 {
 	return m.sentCount
 }
 
-// GetStatus gets the status property value. The status property
-// returns a UntypedNodeable when successful
-func (m *EventAttempt) GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetStatus gets the status property value. One of: error, pending, success.
+// returns a *string when successful
+func (m *EventAttempt) GetStatus() *string {
 	return m.status
 }
 
@@ -308,7 +308,7 @@ func (m *EventAttempt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -372,8 +372,8 @@ func (m *EventAttempt) SetSentCount(value *int32) {
 	m.sentCount = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *EventAttempt) SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetStatus sets the status property value. One of: error, pending, success.
+func (m *EventAttempt) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -394,7 +394,7 @@ type EventAttemptable interface {
 	GetResponseReceived() *bool
 	GetScheduledAt() *string
 	GetSentCount() *int32
-	GetStatus() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetStatus() *string
 	GetUpdatedAt() *string
 	SetAttempt(value *int32)
 	SetCreatedAt(value *string)
@@ -406,6 +406,6 @@ type EventAttemptable interface {
 	SetResponseReceived(value *bool)
 	SetScheduledAt(value *string)
 	SetSentCount(value *int32)
-	SetStatus(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetStatus(value *string)
 	SetUpdatedAt(value *string)
 }

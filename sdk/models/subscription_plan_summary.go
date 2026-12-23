@@ -11,7 +11,7 @@ type SubscriptionPlanSummary struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The archivedAt property
-	archivedAt SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable
+	archivedAt *string
 	// The createdAt property
 	createdAt *string
 	// The id property
@@ -29,293 +29,11 @@ type SubscriptionPlanSummary struct {
 	// The tierTag property
 	tierTag TierTagable
 	// The tierTagId property
-	tierTagId SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable
+	tierTagId *string
 	// The trialPeriodDays property
-	trialPeriodDays SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable
+	trialPeriodDays *int32
 	// The updatedAt property
 	updatedAt *string
-}
-
-// SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt composed type wrapper for classes string, SubscriptionPlanSummary_archivedAtMember1able
-type SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type SubscriptionPlanSummary_archivedAtMember1able
-	subscriptionPlanSummary_archivedAtMember1 SubscriptionPlanSummary_archivedAtMember1able
-}
-
-// NewSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt instantiates a new SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt and sets the default values.
-func NewSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt() *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt {
-	m := &SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt{}
-	return m
-}
-
-// CreateSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanSummary_archivedAtMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanSummary_archivedAtMember1able); ok {
-				result.SetSubscriptionPlanSummaryArchivedAtMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) GetString() *string {
-	return m.string
-}
-
-// GetSubscriptionPlanSummaryArchivedAtMember1 gets the SubscriptionPlanSummary_archivedAtMember1 property value. Composed type representation for type SubscriptionPlanSummary_archivedAtMember1able
-// returns a SubscriptionPlanSummary_archivedAtMember1able when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) GetSubscriptionPlanSummaryArchivedAtMember1() SubscriptionPlanSummary_archivedAtMember1able {
-	return m.subscriptionPlanSummary_archivedAtMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanSummaryArchivedAtMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanSummaryArchivedAtMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) SetString(value *string) {
-	m.string = value
-}
-
-// SetSubscriptionPlanSummaryArchivedAtMember1 sets the SubscriptionPlanSummary_archivedAtMember1 property value. Composed type representation for type SubscriptionPlanSummary_archivedAtMember1able
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAt) SetSubscriptionPlanSummaryArchivedAtMember1(value SubscriptionPlanSummary_archivedAtMember1able) {
-	m.subscriptionPlanSummary_archivedAtMember1 = value
-}
-
-// SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId composed type wrapper for classes string, SubscriptionPlanSummary_tierTagIdMember1able
-type SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type SubscriptionPlanSummary_tierTagIdMember1able
-	subscriptionPlanSummary_tierTagIdMember1 SubscriptionPlanSummary_tierTagIdMember1able
-}
-
-// NewSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId instantiates a new SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId and sets the default values.
-func NewSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId() *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId {
-	m := &SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId{}
-	return m
-}
-
-// CreateSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanSummary_tierTagIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanSummary_tierTagIdMember1able); ok {
-				result.SetSubscriptionPlanSummaryTierTagIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) GetString() *string {
-	return m.string
-}
-
-// GetSubscriptionPlanSummaryTierTagIdMember1 gets the SubscriptionPlanSummary_tierTagIdMember1 property value. Composed type representation for type SubscriptionPlanSummary_tierTagIdMember1able
-// returns a SubscriptionPlanSummary_tierTagIdMember1able when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) GetSubscriptionPlanSummaryTierTagIdMember1() SubscriptionPlanSummary_tierTagIdMember1able {
-	return m.subscriptionPlanSummary_tierTagIdMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanSummaryTierTagIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanSummaryTierTagIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) SetString(value *string) {
-	m.string = value
-}
-
-// SetSubscriptionPlanSummaryTierTagIdMember1 sets the SubscriptionPlanSummary_tierTagIdMember1 property value. Composed type representation for type SubscriptionPlanSummary_tierTagIdMember1able
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagId) SetSubscriptionPlanSummaryTierTagIdMember1(value SubscriptionPlanSummary_tierTagIdMember1able) {
-	m.subscriptionPlanSummary_tierTagIdMember1 = value
-}
-
-// SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays composed type wrapper for classes int32, SubscriptionPlanSummary_trialPeriodDaysMember1able
-type SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays struct {
-	// Composed type representation for type int32
-	integer *int32
-	// Composed type representation for type SubscriptionPlanSummary_trialPeriodDaysMember1able
-	subscriptionPlanSummary_trialPeriodDaysMember1 SubscriptionPlanSummary_trialPeriodDaysMember1able
-}
-
-// NewSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays instantiates a new SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays and sets the default values.
-func NewSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays() *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays {
-	m := &SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays{}
-	return m
-}
-
-// CreateSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays()
-	if parseNode != nil {
-		if val, err := parseNode.GetInt32Value(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetInteger(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanSummary_trialPeriodDaysMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanSummary_trialPeriodDaysMember1able); ok {
-				result.SetSubscriptionPlanSummaryTrialPeriodDaysMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) GetInteger() *int32 {
-	return m.integer
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) GetIsComposedType() bool {
-	return true
-}
-
-// GetSubscriptionPlanSummaryTrialPeriodDaysMember1 gets the SubscriptionPlanSummary_trialPeriodDaysMember1 property value. Composed type representation for type SubscriptionPlanSummary_trialPeriodDaysMember1able
-// returns a SubscriptionPlanSummary_trialPeriodDaysMember1able when successful
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) GetSubscriptionPlanSummaryTrialPeriodDaysMember1() SubscriptionPlanSummary_trialPeriodDaysMember1able {
-	return m.subscriptionPlanSummary_trialPeriodDaysMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetInteger() != nil {
-		err := writer.WriteInt32Value("", m.GetInteger())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanSummaryTrialPeriodDaysMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanSummaryTrialPeriodDaysMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) SetInteger(value *int32) {
-	m.integer = value
-}
-
-// SetSubscriptionPlanSummaryTrialPeriodDaysMember1 sets the SubscriptionPlanSummary_trialPeriodDaysMember1 property value. Composed type representation for type SubscriptionPlanSummary_trialPeriodDaysMember1able
-func (m *SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDays) SetSubscriptionPlanSummaryTrialPeriodDaysMember1(value SubscriptionPlanSummary_trialPeriodDaysMember1able) {
-	m.subscriptionPlanSummary_trialPeriodDaysMember1 = value
-}
-
-type SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetSubscriptionPlanSummaryArchivedAtMember1() SubscriptionPlanSummary_archivedAtMember1able
-	SetString(value *string)
-	SetSubscriptionPlanSummaryArchivedAtMember1(value SubscriptionPlanSummary_archivedAtMember1able)
-}
-
-type SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetSubscriptionPlanSummaryTierTagIdMember1() SubscriptionPlanSummary_tierTagIdMember1able
-	SetString(value *string)
-	SetSubscriptionPlanSummaryTierTagIdMember1(value SubscriptionPlanSummary_tierTagIdMember1able)
-}
-
-type SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetInteger() *int32
-	GetSubscriptionPlanSummaryTrialPeriodDaysMember1() SubscriptionPlanSummary_trialPeriodDaysMember1able
-	SetInteger(value *int32)
-	SetSubscriptionPlanSummaryTrialPeriodDaysMember1(value SubscriptionPlanSummary_trialPeriodDaysMember1able)
 }
 
 // NewSubscriptionPlanSummary instantiates a new SubscriptionPlanSummary and sets the default values.
@@ -338,8 +56,8 @@ func (m *SubscriptionPlanSummary) GetAdditionalData() map[string]any {
 }
 
 // GetArchivedAt gets the archivedAt property value. The archivedAt property
-// returns a SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable when successful
-func (m *SubscriptionPlanSummary) GetArchivedAt() SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable {
+// returns a *string when successful
+func (m *SubscriptionPlanSummary) GetArchivedAt() *string {
 	return m.archivedAt
 }
 
@@ -354,12 +72,12 @@ func (m *SubscriptionPlanSummary) GetCreatedAt() *string {
 func (m *SubscriptionPlanSummary) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["archivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetArchivedAt(val.(SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable))
+			m.SetArchivedAt(val)
 		}
 		return nil
 	}
@@ -444,22 +162,22 @@ func (m *SubscriptionPlanSummary) GetFieldDeserializers() map[string]func(i878a8
 		return nil
 	}
 	res["tierTagId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTierTagId(val.(SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable))
+			m.SetTierTagId(val)
 		}
 		return nil
 	}
 	res["trialPeriodDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTrialPeriodDays(val.(SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable))
+			m.SetTrialPeriodDays(val)
 		}
 		return nil
 	}
@@ -519,14 +237,14 @@ func (m *SubscriptionPlanSummary) GetTierTag() TierTagable {
 }
 
 // GetTierTagId gets the tierTagId property value. The tierTagId property
-// returns a SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable when successful
-func (m *SubscriptionPlanSummary) GetTierTagId() SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable {
+// returns a *string when successful
+func (m *SubscriptionPlanSummary) GetTierTagId() *string {
 	return m.tierTagId
 }
 
 // GetTrialPeriodDays gets the trialPeriodDays property value. The trialPeriodDays property
-// returns a SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable when successful
-func (m *SubscriptionPlanSummary) GetTrialPeriodDays() SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable {
+// returns a *int32 when successful
+func (m *SubscriptionPlanSummary) GetTrialPeriodDays() *int32 {
 	return m.trialPeriodDays
 }
 
@@ -539,7 +257,7 @@ func (m *SubscriptionPlanSummary) GetUpdatedAt() *string {
 // Serialize serializes information the current object
 func (m *SubscriptionPlanSummary) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("archivedAt", m.GetArchivedAt())
+		err := writer.WriteStringValue("archivedAt", m.GetArchivedAt())
 		if err != nil {
 			return err
 		}
@@ -593,13 +311,13 @@ func (m *SubscriptionPlanSummary) Serialize(writer i878a80d2330e89d26896388a3f48
 		}
 	}
 	{
-		err := writer.WriteObjectValue("tierTagId", m.GetTierTagId())
+		err := writer.WriteStringValue("tierTagId", m.GetTierTagId())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("trialPeriodDays", m.GetTrialPeriodDays())
+		err := writer.WriteInt32Value("trialPeriodDays", m.GetTrialPeriodDays())
 		if err != nil {
 			return err
 		}
@@ -625,7 +343,7 @@ func (m *SubscriptionPlanSummary) SetAdditionalData(value map[string]any) {
 }
 
 // SetArchivedAt sets the archivedAt property value. The archivedAt property
-func (m *SubscriptionPlanSummary) SetArchivedAt(value SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable) {
+func (m *SubscriptionPlanSummary) SetArchivedAt(value *string) {
 	m.archivedAt = value
 }
 
@@ -670,12 +388,12 @@ func (m *SubscriptionPlanSummary) SetTierTag(value TierTagable) {
 }
 
 // SetTierTagId sets the tierTagId property value. The tierTagId property
-func (m *SubscriptionPlanSummary) SetTierTagId(value SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable) {
+func (m *SubscriptionPlanSummary) SetTierTagId(value *string) {
 	m.tierTagId = value
 }
 
 // SetTrialPeriodDays sets the trialPeriodDays property value. The trialPeriodDays property
-func (m *SubscriptionPlanSummary) SetTrialPeriodDays(value SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable) {
+func (m *SubscriptionPlanSummary) SetTrialPeriodDays(value *int32) {
 	m.trialPeriodDays = value
 }
 
@@ -687,7 +405,7 @@ func (m *SubscriptionPlanSummary) SetUpdatedAt(value *string) {
 type SubscriptionPlanSummaryable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetArchivedAt() SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable
+	GetArchivedAt() *string
 	GetCreatedAt() *string
 	GetId() *string
 	GetIsActive() *bool
@@ -696,10 +414,10 @@ type SubscriptionPlanSummaryable interface {
 	GetOrganisation() *string
 	GetProductId() *string
 	GetTierTag() TierTagable
-	GetTierTagId() SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable
-	GetTrialPeriodDays() SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable
+	GetTierTagId() *string
+	GetTrialPeriodDays() *int32
 	GetUpdatedAt() *string
-	SetArchivedAt(value SubscriptionPlanSummary_SubscriptionPlanSummary_archivedAtable)
+	SetArchivedAt(value *string)
 	SetCreatedAt(value *string)
 	SetId(value *string)
 	SetIsActive(value *bool)
@@ -708,7 +426,7 @@ type SubscriptionPlanSummaryable interface {
 	SetOrganisation(value *string)
 	SetProductId(value *string)
 	SetTierTag(value TierTagable)
-	SetTierTagId(value SubscriptionPlanSummary_SubscriptionPlanSummary_tierTagIdable)
-	SetTrialPeriodDays(value SubscriptionPlanSummary_SubscriptionPlanSummary_trialPeriodDaysable)
+	SetTierTagId(value *string)
+	SetTrialPeriodDays(value *int32)
 	SetUpdatedAt(value *string)
 }

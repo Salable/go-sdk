@@ -14,8 +14,8 @@ type ProductSetting struct {
 	automaticTax *bool
 	// The cancelUrl property
 	cancelUrl *string
-	// The cardPrefillPreference property
-	cardPrefillPreference i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: always, choice, none.
+	cardPrefillPreference *string
 	// The collectBillingAddress property
 	collectBillingAddress *bool
 	// The collectShippingAddress property
@@ -32,77 +32,10 @@ type ProductSetting struct {
 	productId *string
 	// The successUrl property
 	successUrl *string
-	// The trialCardBehaviour property
-	trialCardBehaviour ProductSetting_ProductSetting_trialCardBehaviourable
+	// One of: always, if_required.
+	trialCardBehaviour *string
 	// The updatedAt property
 	updatedAt *string
-}
-
-// ProductSetting_ProductSetting_trialCardBehaviour composed type wrapper for classes string
-type ProductSetting_ProductSetting_trialCardBehaviour struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewProductSetting_ProductSetting_trialCardBehaviour instantiates a new ProductSetting_ProductSetting_trialCardBehaviour and sets the default values.
-func NewProductSetting_ProductSetting_trialCardBehaviour() *ProductSetting_ProductSetting_trialCardBehaviour {
-	m := &ProductSetting_ProductSetting_trialCardBehaviour{}
-	return m
-}
-
-// CreateProductSetting_ProductSetting_trialCardBehaviourFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateProductSetting_ProductSetting_trialCardBehaviourFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewProductSetting_ProductSetting_trialCardBehaviour()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *ProductSetting_ProductSetting_trialCardBehaviour) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ProductSetting_ProductSetting_trialCardBehaviour) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ProductSetting_ProductSetting_trialCardBehaviour) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *ProductSetting_ProductSetting_trialCardBehaviour) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *ProductSetting_ProductSetting_trialCardBehaviour) SetString(value *string) {
-	m.string = value
-}
-
-type ProductSetting_ProductSetting_trialCardBehaviourable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewProductSetting instantiates a new ProductSetting and sets the default values.
@@ -135,9 +68,9 @@ func (m *ProductSetting) GetCancelUrl() *string {
 	return m.cancelUrl
 }
 
-// GetCardPrefillPreference gets the cardPrefillPreference property value. The cardPrefillPreference property
-// returns a UntypedNodeable when successful
-func (m *ProductSetting) GetCardPrefillPreference() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetCardPrefillPreference gets the cardPrefillPreference property value. One of: always, choice, none.
+// returns a *string when successful
+func (m *ProductSetting) GetCardPrefillPreference() *string {
 	return m.cardPrefillPreference
 }
 
@@ -194,12 +127,12 @@ func (m *ProductSetting) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		return nil
 	}
 	res["cardPrefillPreference"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetCardPrefillPreference(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetCardPrefillPreference(val)
 		}
 		return nil
 	}
@@ -284,12 +217,12 @@ func (m *ProductSetting) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		return nil
 	}
 	res["trialCardBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateProductSetting_ProductSetting_trialCardBehaviourFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTrialCardBehaviour(val.(ProductSetting_ProductSetting_trialCardBehaviourable))
+			m.SetTrialCardBehaviour(val)
 		}
 		return nil
 	}
@@ -336,9 +269,9 @@ func (m *ProductSetting) GetSuccessUrl() *string {
 	return m.successUrl
 }
 
-// GetTrialCardBehaviour gets the trialCardBehaviour property value. The trialCardBehaviour property
-// returns a ProductSetting_ProductSetting_trialCardBehaviourable when successful
-func (m *ProductSetting) GetTrialCardBehaviour() ProductSetting_ProductSetting_trialCardBehaviourable {
+// GetTrialCardBehaviour gets the trialCardBehaviour property value. One of: always, if_required.
+// returns a *string when successful
+func (m *ProductSetting) GetTrialCardBehaviour() *string {
 	return m.trialCardBehaviour
 }
 
@@ -369,7 +302,7 @@ func (m *ProductSetting) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
-		err := writer.WriteObjectValue("cardPrefillPreference", m.GetCardPrefillPreference())
+		err := writer.WriteStringValue("cardPrefillPreference", m.GetCardPrefillPreference())
 		if err != nil {
 			return err
 		}
@@ -423,7 +356,7 @@ func (m *ProductSetting) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 		}
 	}
 	{
-		err := writer.WriteObjectValue("trialCardBehaviour", m.GetTrialCardBehaviour())
+		err := writer.WriteStringValue("trialCardBehaviour", m.GetTrialCardBehaviour())
 		if err != nil {
 			return err
 		}
@@ -452,8 +385,8 @@ func (m *ProductSetting) SetCancelUrl(value *string) {
 	m.cancelUrl = value
 }
 
-// SetCardPrefillPreference sets the cardPrefillPreference property value. The cardPrefillPreference property
-func (m *ProductSetting) SetCardPrefillPreference(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetCardPrefillPreference sets the cardPrefillPreference property value. One of: always, choice, none.
+func (m *ProductSetting) SetCardPrefillPreference(value *string) {
 	m.cardPrefillPreference = value
 }
 
@@ -497,8 +430,8 @@ func (m *ProductSetting) SetSuccessUrl(value *string) {
 	m.successUrl = value
 }
 
-// SetTrialCardBehaviour sets the trialCardBehaviour property value. The trialCardBehaviour property
-func (m *ProductSetting) SetTrialCardBehaviour(value ProductSetting_ProductSetting_trialCardBehaviourable) {
+// SetTrialCardBehaviour sets the trialCardBehaviour property value. One of: always, if_required.
+func (m *ProductSetting) SetTrialCardBehaviour(value *string) {
 	m.trialCardBehaviour = value
 }
 
@@ -512,7 +445,7 @@ type ProductSettingable interface {
 	GetAllowPromoCodes() *bool
 	GetAutomaticTax() *bool
 	GetCancelUrl() *string
-	GetCardPrefillPreference() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetCardPrefillPreference() *string
 	GetCollectBillingAddress() *bool
 	GetCollectShippingAddress() *bool
 	GetCreatedAt() *string
@@ -521,12 +454,12 @@ type ProductSettingable interface {
 	GetPastDueEntitlements() *bool
 	GetProductId() *string
 	GetSuccessUrl() *string
-	GetTrialCardBehaviour() ProductSetting_ProductSetting_trialCardBehaviourable
+	GetTrialCardBehaviour() *string
 	GetUpdatedAt() *string
 	SetAllowPromoCodes(value *bool)
 	SetAutomaticTax(value *bool)
 	SetCancelUrl(value *string)
-	SetCardPrefillPreference(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetCardPrefillPreference(value *string)
 	SetCollectBillingAddress(value *bool)
 	SetCollectShippingAddress(value *bool)
 	SetCreatedAt(value *string)
@@ -535,6 +468,6 @@ type ProductSettingable interface {
 	SetPastDueEntitlements(value *bool)
 	SetProductId(value *string)
 	SetSuccessUrl(value *string)
-	SetTrialCardBehaviour(value ProductSetting_ProductSetting_trialCardBehaviourable)
+	SetTrialCardBehaviour(value *string)
 	SetUpdatedAt(value *string)
 }

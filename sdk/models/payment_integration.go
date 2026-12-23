@@ -10,8 +10,8 @@ import (
 type PaymentIntegration struct {
 	// The accountId property
 	accountId *string
-	// The accountType property
-	accountType PaymentIntegration_PaymentIntegration_accountTypeable
+	// One of: oauth, standard.
+	accountType *string
 	// The country property
 	country *string
 	// The createdAt property
@@ -20,144 +20,10 @@ type PaymentIntegration struct {
 	id *string
 	// The organisation property
 	organisation *string
-	// The status property
-	status PaymentIntegration_PaymentIntegration_statusable
+	// One of: active, cancelled, pending.
+	status *string
 	// The updatedAt property
 	updatedAt *string
-}
-
-// PaymentIntegration_PaymentIntegration_accountType composed type wrapper for classes string
-type PaymentIntegration_PaymentIntegration_accountType struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewPaymentIntegration_PaymentIntegration_accountType instantiates a new PaymentIntegration_PaymentIntegration_accountType and sets the default values.
-func NewPaymentIntegration_PaymentIntegration_accountType() *PaymentIntegration_PaymentIntegration_accountType {
-	m := &PaymentIntegration_PaymentIntegration_accountType{}
-	return m
-}
-
-// CreatePaymentIntegration_PaymentIntegration_accountTypeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreatePaymentIntegration_PaymentIntegration_accountTypeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewPaymentIntegration_PaymentIntegration_accountType()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PaymentIntegration_PaymentIntegration_accountType) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *PaymentIntegration_PaymentIntegration_accountType) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *PaymentIntegration_PaymentIntegration_accountType) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *PaymentIntegration_PaymentIntegration_accountType) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *PaymentIntegration_PaymentIntegration_accountType) SetString(value *string) {
-	m.string = value
-}
-
-// PaymentIntegration_PaymentIntegration_status composed type wrapper for classes string
-type PaymentIntegration_PaymentIntegration_status struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewPaymentIntegration_PaymentIntegration_status instantiates a new PaymentIntegration_PaymentIntegration_status and sets the default values.
-func NewPaymentIntegration_PaymentIntegration_status() *PaymentIntegration_PaymentIntegration_status {
-	m := &PaymentIntegration_PaymentIntegration_status{}
-	return m
-}
-
-// CreatePaymentIntegration_PaymentIntegration_statusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreatePaymentIntegration_PaymentIntegration_statusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewPaymentIntegration_PaymentIntegration_status()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PaymentIntegration_PaymentIntegration_status) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *PaymentIntegration_PaymentIntegration_status) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *PaymentIntegration_PaymentIntegration_status) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *PaymentIntegration_PaymentIntegration_status) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *PaymentIntegration_PaymentIntegration_status) SetString(value *string) {
-	m.string = value
-}
-
-type PaymentIntegration_PaymentIntegration_accountTypeable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
-}
-
-type PaymentIntegration_PaymentIntegration_statusable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewPaymentIntegration instantiates a new PaymentIntegration and sets the default values.
@@ -178,9 +44,9 @@ func (m *PaymentIntegration) GetAccountId() *string {
 	return m.accountId
 }
 
-// GetAccountType gets the accountType property value. The accountType property
-// returns a PaymentIntegration_PaymentIntegration_accountTypeable when successful
-func (m *PaymentIntegration) GetAccountType() PaymentIntegration_PaymentIntegration_accountTypeable {
+// GetAccountType gets the accountType property value. One of: oauth, standard.
+// returns a *string when successful
+func (m *PaymentIntegration) GetAccountType() *string {
 	return m.accountType
 }
 
@@ -211,12 +77,12 @@ func (m *PaymentIntegration) GetFieldDeserializers() map[string]func(i878a80d233
 		return nil
 	}
 	res["accountType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePaymentIntegration_PaymentIntegration_accountTypeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetAccountType(val.(PaymentIntegration_PaymentIntegration_accountTypeable))
+			m.SetAccountType(val)
 		}
 		return nil
 	}
@@ -261,12 +127,12 @@ func (m *PaymentIntegration) GetFieldDeserializers() map[string]func(i878a80d233
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePaymentIntegration_PaymentIntegration_statusFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(PaymentIntegration_PaymentIntegration_statusable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -295,9 +161,9 @@ func (m *PaymentIntegration) GetOrganisation() *string {
 	return m.organisation
 }
 
-// GetStatus gets the status property value. The status property
-// returns a PaymentIntegration_PaymentIntegration_statusable when successful
-func (m *PaymentIntegration) GetStatus() PaymentIntegration_PaymentIntegration_statusable {
+// GetStatus gets the status property value. One of: active, cancelled, pending.
+// returns a *string when successful
+func (m *PaymentIntegration) GetStatus() *string {
 	return m.status
 }
 
@@ -316,7 +182,7 @@ func (m *PaymentIntegration) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
-		err := writer.WriteObjectValue("accountType", m.GetAccountType())
+		err := writer.WriteStringValue("accountType", m.GetAccountType())
 		if err != nil {
 			return err
 		}
@@ -346,7 +212,7 @@ func (m *PaymentIntegration) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -365,8 +231,8 @@ func (m *PaymentIntegration) SetAccountId(value *string) {
 	m.accountId = value
 }
 
-// SetAccountType sets the accountType property value. The accountType property
-func (m *PaymentIntegration) SetAccountType(value PaymentIntegration_PaymentIntegration_accountTypeable) {
+// SetAccountType sets the accountType property value. One of: oauth, standard.
+func (m *PaymentIntegration) SetAccountType(value *string) {
 	m.accountType = value
 }
 
@@ -390,8 +256,8 @@ func (m *PaymentIntegration) SetOrganisation(value *string) {
 	m.organisation = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *PaymentIntegration) SetStatus(value PaymentIntegration_PaymentIntegration_statusable) {
+// SetStatus sets the status property value. One of: active, cancelled, pending.
+func (m *PaymentIntegration) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -403,19 +269,19 @@ func (m *PaymentIntegration) SetUpdatedAt(value *string) {
 type PaymentIntegrationable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAccountId() *string
-	GetAccountType() PaymentIntegration_PaymentIntegration_accountTypeable
+	GetAccountType() *string
 	GetCountry() *string
 	GetCreatedAt() *string
 	GetId() *string
 	GetOrganisation() *string
-	GetStatus() PaymentIntegration_PaymentIntegration_statusable
+	GetStatus() *string
 	GetUpdatedAt() *string
 	SetAccountId(value *string)
-	SetAccountType(value PaymentIntegration_PaymentIntegration_accountTypeable)
+	SetAccountType(value *string)
 	SetCountry(value *string)
 	SetCreatedAt(value *string)
 	SetId(value *string)
 	SetOrganisation(value *string)
-	SetStatus(value PaymentIntegration_PaymentIntegration_statusable)
+	SetStatus(value *string)
 	SetUpdatedAt(value *string)
 }

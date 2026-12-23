@@ -23,7 +23,7 @@ type ProductExpanded struct {
 	// The organisation property
 	organisation *string
 	// The plans property
-	plans PlanChildListable
+	plans ProductExpandedPlanChildListable
 	// The settings property
 	settings ProductSettingable
 	// The updatedAt property
@@ -126,12 +126,12 @@ func (m *ProductExpanded) GetFieldDeserializers() map[string]func(i878a80d2330e8
 		return nil
 	}
 	res["plans"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanChildListFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateProductExpandedPlanChildListFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPlans(val.(PlanChildListable))
+			m.SetPlans(val.(ProductExpandedPlanChildListable))
 		}
 		return nil
 	}
@@ -183,8 +183,8 @@ func (m *ProductExpanded) GetOrganisation() *string {
 }
 
 // GetPlans gets the plans property value. The plans property
-// returns a PlanChildListable when successful
-func (m *ProductExpanded) GetPlans() PlanChildListable {
+// returns a ProductExpandedPlanChildListable when successful
+func (m *ProductExpanded) GetPlans() ProductExpandedPlanChildListable {
 	return m.plans
 }
 
@@ -301,7 +301,7 @@ func (m *ProductExpanded) SetOrganisation(value *string) {
 }
 
 // SetPlans sets the plans property value. The plans property
-func (m *ProductExpanded) SetPlans(value PlanChildListable) {
+func (m *ProductExpanded) SetPlans(value ProductExpandedPlanChildListable) {
 	m.plans = value
 }
 
@@ -324,7 +324,7 @@ type ProductExpandedable interface {
 	GetIsActive() *bool
 	GetName() *string
 	GetOrganisation() *string
-	GetPlans() PlanChildListable
+	GetPlans() ProductExpandedPlanChildListable
 	GetSettings() ProductSettingable
 	GetUpdatedAt() *string
 	SetArchivedAt(value *string)
@@ -333,7 +333,7 @@ type ProductExpandedable interface {
 	SetIsActive(value *bool)
 	SetName(value *string)
 	SetOrganisation(value *string)
-	SetPlans(value PlanChildListable)
+	SetPlans(value ProductExpandedPlanChildListable)
 	SetSettings(value ProductSettingable)
 	SetUpdatedAt(value *string)
 }

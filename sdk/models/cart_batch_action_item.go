@@ -12,75 +12,8 @@ type CartBatchActionItem struct {
 	id *string
 	// The reason property
 	reason *string
-	// The status property
-	status CartBatchActionItem_CartBatchActionItem_statusable
-}
-
-// CartBatchActionItem_CartBatchActionItem_status composed type wrapper for classes string
-type CartBatchActionItem_CartBatchActionItem_status struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewCartBatchActionItem_CartBatchActionItem_status instantiates a new CartBatchActionItem_CartBatchActionItem_status and sets the default values.
-func NewCartBatchActionItem_CartBatchActionItem_status() *CartBatchActionItem_CartBatchActionItem_status {
-	m := &CartBatchActionItem_CartBatchActionItem_status{}
-	return m
-}
-
-// CreateCartBatchActionItem_CartBatchActionItem_statusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCartBatchActionItem_CartBatchActionItem_statusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCartBatchActionItem_CartBatchActionItem_status()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CartBatchActionItem_CartBatchActionItem_status) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CartBatchActionItem_CartBatchActionItem_status) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *CartBatchActionItem_CartBatchActionItem_status) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *CartBatchActionItem_CartBatchActionItem_status) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *CartBatchActionItem_CartBatchActionItem_status) SetString(value *string) {
-	m.string = value
-}
-
-type CartBatchActionItem_CartBatchActionItem_statusable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
+	// One of: failed, skipped, succeeded.
+	status *string
 }
 
 // NewCartBatchActionItem instantiates a new CartBatchActionItem and sets the default values.
@@ -120,12 +53,12 @@ func (m *CartBatchActionItem) GetFieldDeserializers() map[string]func(i878a80d23
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateCartBatchActionItem_CartBatchActionItem_statusFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(CartBatchActionItem_CartBatchActionItem_statusable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -144,9 +77,9 @@ func (m *CartBatchActionItem) GetReason() *string {
 	return m.reason
 }
 
-// GetStatus gets the status property value. The status property
-// returns a CartBatchActionItem_CartBatchActionItem_statusable when successful
-func (m *CartBatchActionItem) GetStatus() CartBatchActionItem_CartBatchActionItem_statusable {
+// GetStatus gets the status property value. One of: failed, skipped, succeeded.
+// returns a *string when successful
+func (m *CartBatchActionItem) GetStatus() *string {
 	return m.status
 }
 
@@ -165,7 +98,7 @@ func (m *CartBatchActionItem) Serialize(writer i878a80d2330e89d26896388a3f487eef
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -183,8 +116,8 @@ func (m *CartBatchActionItem) SetReason(value *string) {
 	m.reason = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *CartBatchActionItem) SetStatus(value CartBatchActionItem_CartBatchActionItem_statusable) {
+// SetStatus sets the status property value. One of: failed, skipped, succeeded.
+func (m *CartBatchActionItem) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -192,8 +125,8 @@ type CartBatchActionItemable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetId() *string
 	GetReason() *string
-	GetStatus() CartBatchActionItem_CartBatchActionItem_statusable
+	GetStatus() *string
 	SetId(value *string)
 	SetReason(value *string)
-	SetStatus(value CartBatchActionItem_CartBatchActionItem_statusable)
+	SetStatus(value *string)
 }

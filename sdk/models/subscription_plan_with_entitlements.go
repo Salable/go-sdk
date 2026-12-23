@@ -11,7 +11,7 @@ type SubscriptionPlanWithEntitlements struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
 	// The archivedAt property
-	archivedAt SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable
+	archivedAt *string
 	// The createdAt property
 	createdAt *string
 	// The entitlements property
@@ -29,293 +29,11 @@ type SubscriptionPlanWithEntitlements struct {
 	// The productId property
 	productId *string
 	// The tierTagId property
-	tierTagId SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable
+	tierTagId *string
 	// The trialPeriodDays property
-	trialPeriodDays SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable
+	trialPeriodDays *int32
 	// The updatedAt property
 	updatedAt *string
-}
-
-// SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt composed type wrapper for classes string, SubscriptionPlanWithEntitlements_archivedAtMember1able
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type SubscriptionPlanWithEntitlements_archivedAtMember1able
-	subscriptionPlanWithEntitlements_archivedAtMember1 SubscriptionPlanWithEntitlements_archivedAtMember1able
-}
-
-// NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt instantiates a new SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt and sets the default values.
-func NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt() *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt {
-	m := &SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt{}
-	return m
-}
-
-// CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanWithEntitlements_archivedAtMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanWithEntitlements_archivedAtMember1able); ok {
-				result.SetSubscriptionPlanWithEntitlementsArchivedAtMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) GetString() *string {
-	return m.string
-}
-
-// GetSubscriptionPlanWithEntitlementsArchivedAtMember1 gets the SubscriptionPlanWithEntitlements_archivedAtMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_archivedAtMember1able
-// returns a SubscriptionPlanWithEntitlements_archivedAtMember1able when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) GetSubscriptionPlanWithEntitlementsArchivedAtMember1() SubscriptionPlanWithEntitlements_archivedAtMember1able {
-	return m.subscriptionPlanWithEntitlements_archivedAtMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanWithEntitlementsArchivedAtMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanWithEntitlementsArchivedAtMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) SetString(value *string) {
-	m.string = value
-}
-
-// SetSubscriptionPlanWithEntitlementsArchivedAtMember1 sets the SubscriptionPlanWithEntitlements_archivedAtMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_archivedAtMember1able
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAt) SetSubscriptionPlanWithEntitlementsArchivedAtMember1(value SubscriptionPlanWithEntitlements_archivedAtMember1able) {
-	m.subscriptionPlanWithEntitlements_archivedAtMember1 = value
-}
-
-// SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId composed type wrapper for classes string, SubscriptionPlanWithEntitlements_tierTagIdMember1able
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId struct {
-	// Composed type representation for type string
-	string *string
-	// Composed type representation for type SubscriptionPlanWithEntitlements_tierTagIdMember1able
-	subscriptionPlanWithEntitlements_tierTagIdMember1 SubscriptionPlanWithEntitlements_tierTagIdMember1able
-}
-
-// NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId instantiates a new SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId and sets the default values.
-func NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId() *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId {
-	m := &SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId{}
-	return m
-}
-
-// CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanWithEntitlements_tierTagIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanWithEntitlements_tierTagIdMember1able); ok {
-				result.SetSubscriptionPlanWithEntitlementsTierTagIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) GetString() *string {
-	return m.string
-}
-
-// GetSubscriptionPlanWithEntitlementsTierTagIdMember1 gets the SubscriptionPlanWithEntitlements_tierTagIdMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_tierTagIdMember1able
-// returns a SubscriptionPlanWithEntitlements_tierTagIdMember1able when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) GetSubscriptionPlanWithEntitlementsTierTagIdMember1() SubscriptionPlanWithEntitlements_tierTagIdMember1able {
-	return m.subscriptionPlanWithEntitlements_tierTagIdMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanWithEntitlementsTierTagIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanWithEntitlementsTierTagIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) SetString(value *string) {
-	m.string = value
-}
-
-// SetSubscriptionPlanWithEntitlementsTierTagIdMember1 sets the SubscriptionPlanWithEntitlements_tierTagIdMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_tierTagIdMember1able
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagId) SetSubscriptionPlanWithEntitlementsTierTagIdMember1(value SubscriptionPlanWithEntitlements_tierTagIdMember1able) {
-	m.subscriptionPlanWithEntitlements_tierTagIdMember1 = value
-}
-
-// SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays composed type wrapper for classes int32, SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays struct {
-	// Composed type representation for type int32
-	integer *int32
-	// Composed type representation for type SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-	subscriptionPlanWithEntitlements_trialPeriodDaysMember1 SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-}
-
-// NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays instantiates a new SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays and sets the default values.
-func NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays() *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays {
-	m := &SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays{}
-	return m
-}
-
-// CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays()
-	if parseNode != nil {
-		if val, err := parseNode.GetInt32Value(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetInteger(val)
-		} else if val, err := parseNode.GetObjectValue(CreateSubscriptionPlanWithEntitlements_trialPeriodDaysMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able); ok {
-				result.SetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) GetInteger() *int32 {
-	return m.integer
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) GetIsComposedType() bool {
-	return true
-}
-
-// GetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1 gets the SubscriptionPlanWithEntitlements_trialPeriodDaysMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-// returns a SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able when successful
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) GetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1() SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able {
-	return m.subscriptionPlanWithEntitlements_trialPeriodDaysMember1
-}
-
-// Serialize serializes information the current object
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetInteger() != nil {
-		err := writer.WriteInt32Value("", m.GetInteger())
-		if err != nil {
-			return err
-		}
-	} else if m.GetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) SetInteger(value *int32) {
-	m.integer = value
-}
-
-// SetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1 sets the SubscriptionPlanWithEntitlements_trialPeriodDaysMember1 property value. Composed type representation for type SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-func (m *SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDays) SetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1(value SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able) {
-	m.subscriptionPlanWithEntitlements_trialPeriodDaysMember1 = value
-}
-
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetSubscriptionPlanWithEntitlementsArchivedAtMember1() SubscriptionPlanWithEntitlements_archivedAtMember1able
-	SetString(value *string)
-	SetSubscriptionPlanWithEntitlementsArchivedAtMember1(value SubscriptionPlanWithEntitlements_archivedAtMember1able)
-}
-
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	GetSubscriptionPlanWithEntitlementsTierTagIdMember1() SubscriptionPlanWithEntitlements_tierTagIdMember1able
-	SetString(value *string)
-	SetSubscriptionPlanWithEntitlementsTierTagIdMember1(value SubscriptionPlanWithEntitlements_tierTagIdMember1able)
-}
-
-type SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetInteger() *int32
-	GetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1() SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able
-	SetInteger(value *int32)
-	SetSubscriptionPlanWithEntitlementsTrialPeriodDaysMember1(value SubscriptionPlanWithEntitlements_trialPeriodDaysMember1able)
 }
 
 // NewSubscriptionPlanWithEntitlements instantiates a new SubscriptionPlanWithEntitlements and sets the default values.
@@ -338,8 +56,8 @@ func (m *SubscriptionPlanWithEntitlements) GetAdditionalData() map[string]any {
 }
 
 // GetArchivedAt gets the archivedAt property value. The archivedAt property
-// returns a SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable when successful
-func (m *SubscriptionPlanWithEntitlements) GetArchivedAt() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable {
+// returns a *string when successful
+func (m *SubscriptionPlanWithEntitlements) GetArchivedAt() *string {
 	return m.archivedAt
 }
 
@@ -360,12 +78,12 @@ func (m *SubscriptionPlanWithEntitlements) GetEntitlements() SubscriptionEntitle
 func (m *SubscriptionPlanWithEntitlements) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 	res["archivedAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetArchivedAt(val.(SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable))
+			m.SetArchivedAt(val)
 		}
 		return nil
 	}
@@ -450,22 +168,22 @@ func (m *SubscriptionPlanWithEntitlements) GetFieldDeserializers() map[string]fu
 		return nil
 	}
 	res["tierTagId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTierTagId(val.(SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable))
+			m.SetTierTagId(val)
 		}
 		return nil
 	}
 	res["trialPeriodDays"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysFromDiscriminatorValue)
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTrialPeriodDays(val.(SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable))
+			m.SetTrialPeriodDays(val)
 		}
 		return nil
 	}
@@ -519,14 +237,14 @@ func (m *SubscriptionPlanWithEntitlements) GetProductId() *string {
 }
 
 // GetTierTagId gets the tierTagId property value. The tierTagId property
-// returns a SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable when successful
-func (m *SubscriptionPlanWithEntitlements) GetTierTagId() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable {
+// returns a *string when successful
+func (m *SubscriptionPlanWithEntitlements) GetTierTagId() *string {
 	return m.tierTagId
 }
 
 // GetTrialPeriodDays gets the trialPeriodDays property value. The trialPeriodDays property
-// returns a SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable when successful
-func (m *SubscriptionPlanWithEntitlements) GetTrialPeriodDays() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable {
+// returns a *int32 when successful
+func (m *SubscriptionPlanWithEntitlements) GetTrialPeriodDays() *int32 {
 	return m.trialPeriodDays
 }
 
@@ -539,7 +257,7 @@ func (m *SubscriptionPlanWithEntitlements) GetUpdatedAt() *string {
 // Serialize serializes information the current object
 func (m *SubscriptionPlanWithEntitlements) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
-		err := writer.WriteObjectValue("archivedAt", m.GetArchivedAt())
+		err := writer.WriteStringValue("archivedAt", m.GetArchivedAt())
 		if err != nil {
 			return err
 		}
@@ -593,13 +311,13 @@ func (m *SubscriptionPlanWithEntitlements) Serialize(writer i878a80d2330e89d2689
 		}
 	}
 	{
-		err := writer.WriteObjectValue("tierTagId", m.GetTierTagId())
+		err := writer.WriteStringValue("tierTagId", m.GetTierTagId())
 		if err != nil {
 			return err
 		}
 	}
 	{
-		err := writer.WriteObjectValue("trialPeriodDays", m.GetTrialPeriodDays())
+		err := writer.WriteInt32Value("trialPeriodDays", m.GetTrialPeriodDays())
 		if err != nil {
 			return err
 		}
@@ -625,7 +343,7 @@ func (m *SubscriptionPlanWithEntitlements) SetAdditionalData(value map[string]an
 }
 
 // SetArchivedAt sets the archivedAt property value. The archivedAt property
-func (m *SubscriptionPlanWithEntitlements) SetArchivedAt(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable) {
+func (m *SubscriptionPlanWithEntitlements) SetArchivedAt(value *string) {
 	m.archivedAt = value
 }
 
@@ -670,12 +388,12 @@ func (m *SubscriptionPlanWithEntitlements) SetProductId(value *string) {
 }
 
 // SetTierTagId sets the tierTagId property value. The tierTagId property
-func (m *SubscriptionPlanWithEntitlements) SetTierTagId(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable) {
+func (m *SubscriptionPlanWithEntitlements) SetTierTagId(value *string) {
 	m.tierTagId = value
 }
 
 // SetTrialPeriodDays sets the trialPeriodDays property value. The trialPeriodDays property
-func (m *SubscriptionPlanWithEntitlements) SetTrialPeriodDays(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable) {
+func (m *SubscriptionPlanWithEntitlements) SetTrialPeriodDays(value *int32) {
 	m.trialPeriodDays = value
 }
 
@@ -687,7 +405,7 @@ func (m *SubscriptionPlanWithEntitlements) SetUpdatedAt(value *string) {
 type SubscriptionPlanWithEntitlementsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetArchivedAt() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable
+	GetArchivedAt() *string
 	GetCreatedAt() *string
 	GetEntitlements() SubscriptionEntitlementChildListable
 	GetId() *string
@@ -696,10 +414,10 @@ type SubscriptionPlanWithEntitlementsable interface {
 	GetName() *string
 	GetOrganisation() *string
 	GetProductId() *string
-	GetTierTagId() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable
-	GetTrialPeriodDays() SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable
+	GetTierTagId() *string
+	GetTrialPeriodDays() *int32
 	GetUpdatedAt() *string
-	SetArchivedAt(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_archivedAtable)
+	SetArchivedAt(value *string)
 	SetCreatedAt(value *string)
 	SetEntitlements(value SubscriptionEntitlementChildListable)
 	SetId(value *string)
@@ -708,7 +426,7 @@ type SubscriptionPlanWithEntitlementsable interface {
 	SetName(value *string)
 	SetOrganisation(value *string)
 	SetProductId(value *string)
-	SetTierTagId(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_tierTagIdable)
-	SetTrialPeriodDays(value SubscriptionPlanWithEntitlements_SubscriptionPlanWithEntitlements_trialPeriodDaysable)
+	SetTierTagId(value *string)
+	SetTrialPeriodDays(value *int32)
 	SetUpdatedAt(value *string)
 }

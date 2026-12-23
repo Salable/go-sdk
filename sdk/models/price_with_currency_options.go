@@ -18,8 +18,8 @@ type PriceWithCurrencyOptions struct {
 	currencyOptions CurrencyOptionWithTiersChildListable
 	// The id property
 	id *string
-	// The interval property
-	interval i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: day, month, week, year.
+	interval *string
 	// The intervalCount property
 	intervalCount *int32
 	// The lineItemId property
@@ -114,12 +114,12 @@ func (m *PriceWithCurrencyOptions) GetFieldDeserializers() map[string]func(i878a
 		return nil
 	}
 	res["interval"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetInterval(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetInterval(val)
 		}
 		return nil
 	}
@@ -182,9 +182,9 @@ func (m *PriceWithCurrencyOptions) GetId() *string {
 	return m.id
 }
 
-// GetInterval gets the interval property value. The interval property
-// returns a UntypedNodeable when successful
-func (m *PriceWithCurrencyOptions) GetInterval() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetInterval gets the interval property value. One of: day, month, week, year.
+// returns a *string when successful
+func (m *PriceWithCurrencyOptions) GetInterval() *string {
 	return m.interval
 }
 
@@ -245,7 +245,7 @@ func (m *PriceWithCurrencyOptions) Serialize(writer i878a80d2330e89d26896388a3f4
 		}
 	}
 	{
-		err := writer.WriteObjectValue("interval", m.GetInterval())
+		err := writer.WriteStringValue("interval", m.GetInterval())
 		if err != nil {
 			return err
 		}
@@ -314,8 +314,8 @@ func (m *PriceWithCurrencyOptions) SetId(value *string) {
 	m.id = value
 }
 
-// SetInterval sets the interval property value. The interval property
-func (m *PriceWithCurrencyOptions) SetInterval(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetInterval sets the interval property value. One of: day, month, week, year.
+func (m *PriceWithCurrencyOptions) SetInterval(value *string) {
 	m.interval = value
 }
 
@@ -351,7 +351,7 @@ type PriceWithCurrencyOptionsable interface {
 	GetCreatedAt() *string
 	GetCurrencyOptions() CurrencyOptionWithTiersChildListable
 	GetId() *string
-	GetInterval() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetInterval() *string
 	GetIntervalCount() *int32
 	GetLineItemId() *string
 	GetOrganisation() *string
@@ -361,7 +361,7 @@ type PriceWithCurrencyOptionsable interface {
 	SetCreatedAt(value *string)
 	SetCurrencyOptions(value CurrencyOptionWithTiersChildListable)
 	SetId(value *string)
-	SetInterval(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetInterval(value *string)
 	SetIntervalCount(value *int32)
 	SetLineItemId(value *string)
 	SetOrganisation(value *string)

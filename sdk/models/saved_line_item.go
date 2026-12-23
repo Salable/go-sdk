@@ -14,14 +14,14 @@ type SavedLineItem struct {
 	allowChangingQuantity *bool
 	// The archivedAt property
 	archivedAt *string
-	// The billingScheme property
-	billingScheme i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: fixed, flat_rate, per_unit, tiered.
+	billingScheme *string
 	// The createdAt property
 	createdAt *string
 	// The id property
 	id *string
-	// The intervalType property
-	intervalType i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: one_off, recurring.
+	intervalType *string
 	// The isActive property
 	isActive *bool
 	// The isUnlimited property
@@ -44,14 +44,14 @@ type SavedLineItem struct {
 	planId *string
 	// The prices property
 	prices []SavedPriceable
-	// The priceType property
-	priceType SavedLineItem_SavedLineItem_priceTypeable
+	// One of: flat_rate, metered, per_seat, token.
+	priceType *string
 	// The slug property
 	slug *string
 	// The stripeProductId property
 	stripeProductId *string
-	// The tiersMode property
-	tiersMode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: graduated, volume.
+	tiersMode *string
 	// The token property
 	token Tokenable
 	// The tokenExpiryDays property
@@ -60,79 +60,12 @@ type SavedLineItem struct {
 	tokenId *string
 	// The tokenQuantity property
 	tokenQuantity *int32
-	// The tokenResetBehaviour property
-	tokenResetBehaviour i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// One of: accumulate, reset.
+	tokenResetBehaviour *string
 	// The unitLabel property
 	unitLabel *string
 	// The updatedAt property
 	updatedAt *string
-}
-
-// SavedLineItem_SavedLineItem_priceType composed type wrapper for classes string
-type SavedLineItem_SavedLineItem_priceType struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewSavedLineItem_SavedLineItem_priceType instantiates a new SavedLineItem_SavedLineItem_priceType and sets the default values.
-func NewSavedLineItem_SavedLineItem_priceType() *SavedLineItem_SavedLineItem_priceType {
-	m := &SavedLineItem_SavedLineItem_priceType{}
-	return m
-}
-
-// CreateSavedLineItem_SavedLineItem_priceTypeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateSavedLineItem_SavedLineItem_priceTypeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewSavedLineItem_SavedLineItem_priceType()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *SavedLineItem_SavedLineItem_priceType) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *SavedLineItem_SavedLineItem_priceType) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *SavedLineItem_SavedLineItem_priceType) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *SavedLineItem_SavedLineItem_priceType) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *SavedLineItem_SavedLineItem_priceType) SetString(value *string) {
-	m.string = value
-}
-
-type SavedLineItem_SavedLineItem_priceTypeable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewSavedLineItem instantiates a new SavedLineItem and sets the default values.
@@ -166,9 +99,9 @@ func (m *SavedLineItem) GetArchivedAt() *string {
 	return m.archivedAt
 }
 
-// GetBillingScheme gets the billingScheme property value. The billingScheme property
-// returns a UntypedNodeable when successful
-func (m *SavedLineItem) GetBillingScheme() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetBillingScheme gets the billingScheme property value. One of: fixed, flat_rate, per_unit, tiered.
+// returns a *string when successful
+func (m *SavedLineItem) GetBillingScheme() *string {
 	return m.billingScheme
 }
 
@@ -203,12 +136,12 @@ func (m *SavedLineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	res["billingScheme"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetBillingScheme(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetBillingScheme(val)
 		}
 		return nil
 	}
@@ -233,12 +166,12 @@ func (m *SavedLineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	res["intervalType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetIntervalType(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetIntervalType(val)
 		}
 		return nil
 	}
@@ -359,12 +292,12 @@ func (m *SavedLineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	res["priceType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateSavedLineItem_SavedLineItem_priceTypeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPriceType(val.(SavedLineItem_SavedLineItem_priceTypeable))
+			m.SetPriceType(val)
 		}
 		return nil
 	}
@@ -389,12 +322,12 @@ func (m *SavedLineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	res["tiersMode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTiersMode(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetTiersMode(val)
 		}
 		return nil
 	}
@@ -439,12 +372,12 @@ func (m *SavedLineItem) GetFieldDeserializers() map[string]func(i878a80d2330e89d
 		return nil
 	}
 	res["tokenResetBehaviour"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTokenResetBehaviour(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+			m.SetTokenResetBehaviour(val)
 		}
 		return nil
 	}
@@ -477,9 +410,9 @@ func (m *SavedLineItem) GetId() *string {
 	return m.id
 }
 
-// GetIntervalType gets the intervalType property value. The intervalType property
-// returns a UntypedNodeable when successful
-func (m *SavedLineItem) GetIntervalType() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetIntervalType gets the intervalType property value. One of: one_off, recurring.
+// returns a *string when successful
+func (m *SavedLineItem) GetIntervalType() *string {
 	return m.intervalType
 }
 
@@ -549,9 +482,9 @@ func (m *SavedLineItem) GetPrices() []SavedPriceable {
 	return m.prices
 }
 
-// GetPriceType gets the priceType property value. The priceType property
-// returns a SavedLineItem_SavedLineItem_priceTypeable when successful
-func (m *SavedLineItem) GetPriceType() SavedLineItem_SavedLineItem_priceTypeable {
+// GetPriceType gets the priceType property value. One of: flat_rate, metered, per_seat, token.
+// returns a *string when successful
+func (m *SavedLineItem) GetPriceType() *string {
 	return m.priceType
 }
 
@@ -567,9 +500,9 @@ func (m *SavedLineItem) GetStripeProductId() *string {
 	return m.stripeProductId
 }
 
-// GetTiersMode gets the tiersMode property value. The tiersMode property
-// returns a UntypedNodeable when successful
-func (m *SavedLineItem) GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetTiersMode gets the tiersMode property value. One of: graduated, volume.
+// returns a *string when successful
+func (m *SavedLineItem) GetTiersMode() *string {
 	return m.tiersMode
 }
 
@@ -597,9 +530,9 @@ func (m *SavedLineItem) GetTokenQuantity() *int32 {
 	return m.tokenQuantity
 }
 
-// GetTokenResetBehaviour gets the tokenResetBehaviour property value. The tokenResetBehaviour property
-// returns a UntypedNodeable when successful
-func (m *SavedLineItem) GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+// GetTokenResetBehaviour gets the tokenResetBehaviour property value. One of: accumulate, reset.
+// returns a *string when successful
+func (m *SavedLineItem) GetTokenResetBehaviour() *string {
 	return m.tokenResetBehaviour
 }
 
@@ -630,7 +563,7 @@ func (m *SavedLineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("billingScheme", m.GetBillingScheme())
+		err := writer.WriteStringValue("billingScheme", m.GetBillingScheme())
 		if err != nil {
 			return err
 		}
@@ -648,7 +581,7 @@ func (m *SavedLineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("intervalType", m.GetIntervalType())
+		err := writer.WriteStringValue("intervalType", m.GetIntervalType())
 		if err != nil {
 			return err
 		}
@@ -726,7 +659,7 @@ func (m *SavedLineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("priceType", m.GetPriceType())
+		err := writer.WriteStringValue("priceType", m.GetPriceType())
 		if err != nil {
 			return err
 		}
@@ -744,7 +677,7 @@ func (m *SavedLineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("tiersMode", m.GetTiersMode())
+		err := writer.WriteStringValue("tiersMode", m.GetTiersMode())
 		if err != nil {
 			return err
 		}
@@ -774,7 +707,7 @@ func (m *SavedLineItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("tokenResetBehaviour", m.GetTokenResetBehaviour())
+		err := writer.WriteStringValue("tokenResetBehaviour", m.GetTokenResetBehaviour())
 		if err != nil {
 			return err
 		}
@@ -815,8 +748,8 @@ func (m *SavedLineItem) SetArchivedAt(value *string) {
 	m.archivedAt = value
 }
 
-// SetBillingScheme sets the billingScheme property value. The billingScheme property
-func (m *SavedLineItem) SetBillingScheme(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetBillingScheme sets the billingScheme property value. One of: fixed, flat_rate, per_unit, tiered.
+func (m *SavedLineItem) SetBillingScheme(value *string) {
 	m.billingScheme = value
 }
 
@@ -830,8 +763,8 @@ func (m *SavedLineItem) SetId(value *string) {
 	m.id = value
 }
 
-// SetIntervalType sets the intervalType property value. The intervalType property
-func (m *SavedLineItem) SetIntervalType(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetIntervalType sets the intervalType property value. One of: one_off, recurring.
+func (m *SavedLineItem) SetIntervalType(value *string) {
 	m.intervalType = value
 }
 
@@ -890,8 +823,8 @@ func (m *SavedLineItem) SetPrices(value []SavedPriceable) {
 	m.prices = value
 }
 
-// SetPriceType sets the priceType property value. The priceType property
-func (m *SavedLineItem) SetPriceType(value SavedLineItem_SavedLineItem_priceTypeable) {
+// SetPriceType sets the priceType property value. One of: flat_rate, metered, per_seat, token.
+func (m *SavedLineItem) SetPriceType(value *string) {
 	m.priceType = value
 }
 
@@ -905,8 +838,8 @@ func (m *SavedLineItem) SetStripeProductId(value *string) {
 	m.stripeProductId = value
 }
 
-// SetTiersMode sets the tiersMode property value. The tiersMode property
-func (m *SavedLineItem) SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetTiersMode sets the tiersMode property value. One of: graduated, volume.
+func (m *SavedLineItem) SetTiersMode(value *string) {
 	m.tiersMode = value
 }
 
@@ -930,8 +863,8 @@ func (m *SavedLineItem) SetTokenQuantity(value *int32) {
 	m.tokenQuantity = value
 }
 
-// SetTokenResetBehaviour sets the tokenResetBehaviour property value. The tokenResetBehaviour property
-func (m *SavedLineItem) SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// SetTokenResetBehaviour sets the tokenResetBehaviour property value. One of: accumulate, reset.
+func (m *SavedLineItem) SetTokenResetBehaviour(value *string) {
 	m.tokenResetBehaviour = value
 }
 
@@ -950,10 +883,10 @@ type SavedLineItemable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAllowChangingQuantity() *bool
 	GetArchivedAt() *string
-	GetBillingScheme() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetBillingScheme() *string
 	GetCreatedAt() *string
 	GetId() *string
-	GetIntervalType() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetIntervalType() *string
 	GetIsActive() *bool
 	GetIsUnlimited() *bool
 	GetMaxQuantity() *int32
@@ -965,23 +898,23 @@ type SavedLineItemable interface {
 	GetOrganisation() *string
 	GetPlanId() *string
 	GetPrices() []SavedPriceable
-	GetPriceType() SavedLineItem_SavedLineItem_priceTypeable
+	GetPriceType() *string
 	GetSlug() *string
 	GetStripeProductId() *string
-	GetTiersMode() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTiersMode() *string
 	GetToken() Tokenable
 	GetTokenExpiryDays() *int32
 	GetTokenId() *string
 	GetTokenQuantity() *int32
-	GetTokenResetBehaviour() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetTokenResetBehaviour() *string
 	GetUnitLabel() *string
 	GetUpdatedAt() *string
 	SetAllowChangingQuantity(value *bool)
 	SetArchivedAt(value *string)
-	SetBillingScheme(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetBillingScheme(value *string)
 	SetCreatedAt(value *string)
 	SetId(value *string)
-	SetIntervalType(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetIntervalType(value *string)
 	SetIsActive(value *bool)
 	SetIsUnlimited(value *bool)
 	SetMaxQuantity(value *int32)
@@ -993,15 +926,15 @@ type SavedLineItemable interface {
 	SetOrganisation(value *string)
 	SetPlanId(value *string)
 	SetPrices(value []SavedPriceable)
-	SetPriceType(value SavedLineItem_SavedLineItem_priceTypeable)
+	SetPriceType(value *string)
 	SetSlug(value *string)
 	SetStripeProductId(value *string)
-	SetTiersMode(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTiersMode(value *string)
 	SetToken(value Tokenable)
 	SetTokenExpiryDays(value *int32)
 	SetTokenId(value *string)
 	SetTokenQuantity(value *int32)
-	SetTokenResetBehaviour(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetTokenResetBehaviour(value *string)
 	SetUnitLabel(value *string)
 	SetUpdatedAt(value *string)
 }

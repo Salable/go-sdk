@@ -11,301 +11,19 @@ type PlanSubscriptionOwner struct {
 	// The createdAt property
 	createdAt *string
 	// The emailAddress property
-	emailAddress PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable
+	emailAddress *string
 	// The id property
 	id *string
 	// The name property
-	name PlanSubscriptionOwner_PlanSubscriptionOwner_nameable
+	name *string
 	// The organisation property
 	organisation *string
 	// The stripeCustomerId property
-	stripeCustomerId PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable
+	stripeCustomerId *string
 	// The updatedAt property
 	updatedAt *string
 	// The value property
 	value *string
-}
-
-// PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress composed type wrapper for classes PlanSubscriptionOwner_emailAddressMember1able, string
-type PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress struct {
-	// Composed type representation for type PlanSubscriptionOwner_emailAddressMember1able
-	planSubscriptionOwner_emailAddressMember1 PlanSubscriptionOwner_emailAddressMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewPlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress instantiates a new PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress and sets the default values.
-func NewPlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress() *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress {
-	m := &PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress{}
-	return m
-}
-
-// CreatePlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreatePlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewPlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreatePlanSubscriptionOwner_emailAddressMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(PlanSubscriptionOwner_emailAddressMember1able); ok {
-				result.SetPlanSubscriptionOwnerEmailAddressMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) GetIsComposedType() bool {
-	return true
-}
-
-// GetPlanSubscriptionOwnerEmailAddressMember1 gets the PlanSubscriptionOwner_emailAddressMember1 property value. Composed type representation for type PlanSubscriptionOwner_emailAddressMember1able
-// returns a PlanSubscriptionOwner_emailAddressMember1able when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) GetPlanSubscriptionOwnerEmailAddressMember1() PlanSubscriptionOwner_emailAddressMember1able {
-	return m.planSubscriptionOwner_emailAddressMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetPlanSubscriptionOwnerEmailAddressMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetPlanSubscriptionOwnerEmailAddressMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetPlanSubscriptionOwnerEmailAddressMember1 sets the PlanSubscriptionOwner_emailAddressMember1 property value. Composed type representation for type PlanSubscriptionOwner_emailAddressMember1able
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) SetPlanSubscriptionOwnerEmailAddressMember1(value PlanSubscriptionOwner_emailAddressMember1able) {
-	m.planSubscriptionOwner_emailAddressMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddress) SetString(value *string) {
-	m.string = value
-}
-
-// PlanSubscriptionOwner_PlanSubscriptionOwner_name composed type wrapper for classes PlanSubscriptionOwner_nameMember1able, string
-type PlanSubscriptionOwner_PlanSubscriptionOwner_name struct {
-	// Composed type representation for type PlanSubscriptionOwner_nameMember1able
-	planSubscriptionOwner_nameMember1 PlanSubscriptionOwner_nameMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewPlanSubscriptionOwner_PlanSubscriptionOwner_name instantiates a new PlanSubscriptionOwner_PlanSubscriptionOwner_name and sets the default values.
-func NewPlanSubscriptionOwner_PlanSubscriptionOwner_name() *PlanSubscriptionOwner_PlanSubscriptionOwner_name {
-	m := &PlanSubscriptionOwner_PlanSubscriptionOwner_name{}
-	return m
-}
-
-// CreatePlanSubscriptionOwner_PlanSubscriptionOwner_nameFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreatePlanSubscriptionOwner_PlanSubscriptionOwner_nameFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewPlanSubscriptionOwner_PlanSubscriptionOwner_name()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreatePlanSubscriptionOwner_nameMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(PlanSubscriptionOwner_nameMember1able); ok {
-				result.SetPlanSubscriptionOwnerNameMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) GetIsComposedType() bool {
-	return true
-}
-
-// GetPlanSubscriptionOwnerNameMember1 gets the PlanSubscriptionOwner_nameMember1 property value. Composed type representation for type PlanSubscriptionOwner_nameMember1able
-// returns a PlanSubscriptionOwner_nameMember1able when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) GetPlanSubscriptionOwnerNameMember1() PlanSubscriptionOwner_nameMember1able {
-	return m.planSubscriptionOwner_nameMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetPlanSubscriptionOwnerNameMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetPlanSubscriptionOwnerNameMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetPlanSubscriptionOwnerNameMember1 sets the PlanSubscriptionOwner_nameMember1 property value. Composed type representation for type PlanSubscriptionOwner_nameMember1able
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) SetPlanSubscriptionOwnerNameMember1(value PlanSubscriptionOwner_nameMember1able) {
-	m.planSubscriptionOwner_nameMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_name) SetString(value *string) {
-	m.string = value
-}
-
-// PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId composed type wrapper for classes PlanSubscriptionOwner_stripeCustomerIdMember1able, string
-type PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId struct {
-	// Composed type representation for type PlanSubscriptionOwner_stripeCustomerIdMember1able
-	planSubscriptionOwner_stripeCustomerIdMember1 PlanSubscriptionOwner_stripeCustomerIdMember1able
-	// Composed type representation for type string
-	string *string
-}
-
-// NewPlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId instantiates a new PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId and sets the default values.
-func NewPlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId() *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId {
-	m := &PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId{}
-	return m
-}
-
-// CreatePlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreatePlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewPlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		} else if val, err := parseNode.GetObjectValue(CreatePlanSubscriptionOwner_stripeCustomerIdMember1FromDiscriminatorValue); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			if cast, ok := val.(PlanSubscriptionOwner_stripeCustomerIdMember1able); ok {
-				result.SetPlanSubscriptionOwnerStripeCustomerIdMember1(cast)
-			}
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) GetIsComposedType() bool {
-	return true
-}
-
-// GetPlanSubscriptionOwnerStripeCustomerIdMember1 gets the PlanSubscriptionOwner_stripeCustomerIdMember1 property value. Composed type representation for type PlanSubscriptionOwner_stripeCustomerIdMember1able
-// returns a PlanSubscriptionOwner_stripeCustomerIdMember1able when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) GetPlanSubscriptionOwnerStripeCustomerIdMember1() PlanSubscriptionOwner_stripeCustomerIdMember1able {
-	return m.planSubscriptionOwner_stripeCustomerIdMember1
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	} else if m.GetPlanSubscriptionOwnerStripeCustomerIdMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetPlanSubscriptionOwnerStripeCustomerIdMember1())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetPlanSubscriptionOwnerStripeCustomerIdMember1 sets the PlanSubscriptionOwner_stripeCustomerIdMember1 property value. Composed type representation for type PlanSubscriptionOwner_stripeCustomerIdMember1able
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) SetPlanSubscriptionOwnerStripeCustomerIdMember1(value PlanSubscriptionOwner_stripeCustomerIdMember1able) {
-	m.planSubscriptionOwner_stripeCustomerIdMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerId) SetString(value *string) {
-	m.string = value
-}
-
-type PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetPlanSubscriptionOwnerEmailAddressMember1() PlanSubscriptionOwner_emailAddressMember1able
-	GetString() *string
-	SetPlanSubscriptionOwnerEmailAddressMember1(value PlanSubscriptionOwner_emailAddressMember1able)
-	SetString(value *string)
-}
-
-type PlanSubscriptionOwner_PlanSubscriptionOwner_nameable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetPlanSubscriptionOwnerNameMember1() PlanSubscriptionOwner_nameMember1able
-	GetString() *string
-	SetPlanSubscriptionOwnerNameMember1(value PlanSubscriptionOwner_nameMember1able)
-	SetString(value *string)
-}
-
-type PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetPlanSubscriptionOwnerStripeCustomerIdMember1() PlanSubscriptionOwner_stripeCustomerIdMember1able
-	GetString() *string
-	SetPlanSubscriptionOwnerStripeCustomerIdMember1(value PlanSubscriptionOwner_stripeCustomerIdMember1able)
-	SetString(value *string)
 }
 
 // NewPlanSubscriptionOwner instantiates a new PlanSubscriptionOwner and sets the default values.
@@ -327,8 +45,8 @@ func (m *PlanSubscriptionOwner) GetCreatedAt() *string {
 }
 
 // GetEmailAddress gets the emailAddress property value. The emailAddress property
-// returns a PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable when successful
-func (m *PlanSubscriptionOwner) GetEmailAddress() PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable {
+// returns a *string when successful
+func (m *PlanSubscriptionOwner) GetEmailAddress() *string {
 	return m.emailAddress
 }
 
@@ -347,12 +65,12 @@ func (m *PlanSubscriptionOwner) GetFieldDeserializers() map[string]func(i878a80d
 		return nil
 	}
 	res["emailAddress"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetEmailAddress(val.(PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable))
+			m.SetEmailAddress(val)
 		}
 		return nil
 	}
@@ -367,12 +85,12 @@ func (m *PlanSubscriptionOwner) GetFieldDeserializers() map[string]func(i878a80d
 		return nil
 	}
 	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanSubscriptionOwner_PlanSubscriptionOwner_nameFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetName(val.(PlanSubscriptionOwner_PlanSubscriptionOwner_nameable))
+			m.SetName(val)
 		}
 		return nil
 	}
@@ -387,12 +105,12 @@ func (m *PlanSubscriptionOwner) GetFieldDeserializers() map[string]func(i878a80d
 		return nil
 	}
 	res["stripeCustomerId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreatePlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStripeCustomerId(val.(PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable))
+			m.SetStripeCustomerId(val)
 		}
 		return nil
 	}
@@ -426,8 +144,8 @@ func (m *PlanSubscriptionOwner) GetId() *string {
 }
 
 // GetName gets the name property value. The name property
-// returns a PlanSubscriptionOwner_PlanSubscriptionOwner_nameable when successful
-func (m *PlanSubscriptionOwner) GetName() PlanSubscriptionOwner_PlanSubscriptionOwner_nameable {
+// returns a *string when successful
+func (m *PlanSubscriptionOwner) GetName() *string {
 	return m.name
 }
 
@@ -438,8 +156,8 @@ func (m *PlanSubscriptionOwner) GetOrganisation() *string {
 }
 
 // GetStripeCustomerId gets the stripeCustomerId property value. The stripeCustomerId property
-// returns a PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable when successful
-func (m *PlanSubscriptionOwner) GetStripeCustomerId() PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable {
+// returns a *string when successful
+func (m *PlanSubscriptionOwner) GetStripeCustomerId() *string {
 	return m.stripeCustomerId
 }
 
@@ -464,7 +182,7 @@ func (m *PlanSubscriptionOwner) Serialize(writer i878a80d2330e89d26896388a3f487e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("emailAddress", m.GetEmailAddress())
+		err := writer.WriteStringValue("emailAddress", m.GetEmailAddress())
 		if err != nil {
 			return err
 		}
@@ -476,7 +194,7 @@ func (m *PlanSubscriptionOwner) Serialize(writer i878a80d2330e89d26896388a3f487e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("name", m.GetName())
+		err := writer.WriteStringValue("name", m.GetName())
 		if err != nil {
 			return err
 		}
@@ -488,7 +206,7 @@ func (m *PlanSubscriptionOwner) Serialize(writer i878a80d2330e89d26896388a3f487e
 		}
 	}
 	{
-		err := writer.WriteObjectValue("stripeCustomerId", m.GetStripeCustomerId())
+		err := writer.WriteStringValue("stripeCustomerId", m.GetStripeCustomerId())
 		if err != nil {
 			return err
 		}
@@ -514,7 +232,7 @@ func (m *PlanSubscriptionOwner) SetCreatedAt(value *string) {
 }
 
 // SetEmailAddress sets the emailAddress property value. The emailAddress property
-func (m *PlanSubscriptionOwner) SetEmailAddress(value PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable) {
+func (m *PlanSubscriptionOwner) SetEmailAddress(value *string) {
 	m.emailAddress = value
 }
 
@@ -524,7 +242,7 @@ func (m *PlanSubscriptionOwner) SetId(value *string) {
 }
 
 // SetName sets the name property value. The name property
-func (m *PlanSubscriptionOwner) SetName(value PlanSubscriptionOwner_PlanSubscriptionOwner_nameable) {
+func (m *PlanSubscriptionOwner) SetName(value *string) {
 	m.name = value
 }
 
@@ -534,7 +252,7 @@ func (m *PlanSubscriptionOwner) SetOrganisation(value *string) {
 }
 
 // SetStripeCustomerId sets the stripeCustomerId property value. The stripeCustomerId property
-func (m *PlanSubscriptionOwner) SetStripeCustomerId(value PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable) {
+func (m *PlanSubscriptionOwner) SetStripeCustomerId(value *string) {
 	m.stripeCustomerId = value
 }
 
@@ -551,19 +269,19 @@ func (m *PlanSubscriptionOwner) SetValue(value *string) {
 type PlanSubscriptionOwnerable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetCreatedAt() *string
-	GetEmailAddress() PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable
+	GetEmailAddress() *string
 	GetId() *string
-	GetName() PlanSubscriptionOwner_PlanSubscriptionOwner_nameable
+	GetName() *string
 	GetOrganisation() *string
-	GetStripeCustomerId() PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable
+	GetStripeCustomerId() *string
 	GetUpdatedAt() *string
 	GetValue() *string
 	SetCreatedAt(value *string)
-	SetEmailAddress(value PlanSubscriptionOwner_PlanSubscriptionOwner_emailAddressable)
+	SetEmailAddress(value *string)
 	SetId(value *string)
-	SetName(value PlanSubscriptionOwner_PlanSubscriptionOwner_nameable)
+	SetName(value *string)
 	SetOrganisation(value *string)
-	SetStripeCustomerId(value PlanSubscriptionOwner_PlanSubscriptionOwner_stripeCustomerIdable)
+	SetStripeCustomerId(value *string)
 	SetUpdatedAt(value *string)
 	SetValue(value *string)
 }

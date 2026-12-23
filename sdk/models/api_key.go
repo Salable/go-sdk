@@ -14,79 +14,12 @@ type ApiKey struct {
 	id *string
 	// The organisation property
 	organisation *string
-	// The type property
-	typeEscaped ApiKey_ApiKey_typeable
+	// One of: publishable, restricted, secret.
+	typeEscaped *string
 	// The updatedAt property
 	updatedAt *string
 	// The value property
 	value *string
-}
-
-// ApiKey_ApiKey_type composed type wrapper for classes string
-type ApiKey_ApiKey_type struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewApiKey_ApiKey_type instantiates a new ApiKey_ApiKey_type and sets the default values.
-func NewApiKey_ApiKey_type() *ApiKey_ApiKey_type {
-	m := &ApiKey_ApiKey_type{}
-	return m
-}
-
-// CreateApiKey_ApiKey_typeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiKey_ApiKey_typeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewApiKey_ApiKey_type()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *ApiKey_ApiKey_type) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiKey_ApiKey_type) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiKey_ApiKey_type) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *ApiKey_ApiKey_type) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiKey_ApiKey_type) SetString(value *string) {
-	m.string = value
-}
-
-type ApiKey_ApiKey_typeable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
 }
 
 // NewApiKey instantiates a new ApiKey and sets the default values.
@@ -142,12 +75,12 @@ func (m *ApiKey) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689638
 		return nil
 	}
 	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateApiKey_ApiKey_typeFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetTypeEscaped(val.(ApiKey_ApiKey_typeable))
+			m.SetTypeEscaped(val)
 		}
 		return nil
 	}
@@ -186,9 +119,9 @@ func (m *ApiKey) GetOrganisation() *string {
 	return m.organisation
 }
 
-// GetTypeEscaped gets the type property value. The type property
-// returns a ApiKey_ApiKey_typeable when successful
-func (m *ApiKey) GetTypeEscaped() ApiKey_ApiKey_typeable {
+// GetTypeEscaped gets the type property value. One of: publishable, restricted, secret.
+// returns a *string when successful
+func (m *ApiKey) GetTypeEscaped() *string {
 	return m.typeEscaped
 }
 
@@ -225,7 +158,7 @@ func (m *ApiKey) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c
 		}
 	}
 	{
-		err := writer.WriteObjectValue("type", m.GetTypeEscaped())
+		err := writer.WriteStringValue("type", m.GetTypeEscaped())
 		if err != nil {
 			return err
 		}
@@ -260,8 +193,8 @@ func (m *ApiKey) SetOrganisation(value *string) {
 	m.organisation = value
 }
 
-// SetTypeEscaped sets the type property value. The type property
-func (m *ApiKey) SetTypeEscaped(value ApiKey_ApiKey_typeable) {
+// SetTypeEscaped sets the type property value. One of: publishable, restricted, secret.
+func (m *ApiKey) SetTypeEscaped(value *string) {
 	m.typeEscaped = value
 }
 
@@ -280,13 +213,13 @@ type ApiKeyable interface {
 	GetCreatedAt() *string
 	GetId() *string
 	GetOrganisation() *string
-	GetTypeEscaped() ApiKey_ApiKey_typeable
+	GetTypeEscaped() *string
 	GetUpdatedAt() *string
 	GetValue() *string
 	SetCreatedAt(value *string)
 	SetId(value *string)
 	SetOrganisation(value *string)
-	SetTypeEscaped(value ApiKey_ApiKey_typeable)
+	SetTypeEscaped(value *string)
 	SetUpdatedAt(value *string)
 	SetValue(value *string)
 }

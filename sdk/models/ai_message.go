@@ -22,75 +22,8 @@ type AiMessage struct {
 	organisation *string
 	// The role property
 	role *string
-	// The status property
-	status AiMessage_AiMessage_statusable
-}
-
-// AiMessage_AiMessage_status composed type wrapper for classes string
-type AiMessage_AiMessage_status struct {
-	// Composed type representation for type string
-	string *string
-}
-
-// NewAiMessage_AiMessage_status instantiates a new AiMessage_AiMessage_status and sets the default values.
-func NewAiMessage_AiMessage_status() *AiMessage_AiMessage_status {
-	m := &AiMessage_AiMessage_status{}
-	return m
-}
-
-// CreateAiMessage_AiMessage_statusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateAiMessage_AiMessage_statusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewAiMessage_AiMessage_status()
-	if parseNode != nil {
-		if val, err := parseNode.GetStringValue(); val != nil {
-			if err != nil {
-				return nil, err
-			}
-			result.SetString(val)
-		}
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *AiMessage_AiMessage_status) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *AiMessage_AiMessage_status) GetIsComposedType() bool {
-	return true
-}
-
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *AiMessage_AiMessage_status) GetString() *string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *AiMessage_AiMessage_status) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetString() != nil {
-		err := writer.WriteStringValue("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetString sets the string property value. Composed type representation for type string
-func (m *AiMessage_AiMessage_status) SetString(value *string) {
-	m.string = value
-}
-
-type AiMessage_AiMessage_statusable interface {
-	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetString() *string
-	SetString(value *string)
+	// One of: pending, responded.
+	status *string
 }
 
 // NewAiMessage instantiates a new AiMessage and sets the default values.
@@ -204,12 +137,12 @@ func (m *AiMessage) GetFieldDeserializers() map[string]func(i878a80d2330e89d2689
 		return nil
 	}
 	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateAiMessage_AiMessage_statusFromDiscriminatorValue)
+		val, err := n.GetStringValue()
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetStatus(val.(AiMessage_AiMessage_statusable))
+			m.SetStatus(val)
 		}
 		return nil
 	}
@@ -234,9 +167,9 @@ func (m *AiMessage) GetRole() *string {
 	return m.role
 }
 
-// GetStatus gets the status property value. The status property
-// returns a AiMessage_AiMessage_statusable when successful
-func (m *AiMessage) GetStatus() AiMessage_AiMessage_statusable {
+// GetStatus gets the status property value. One of: pending, responded.
+// returns a *string when successful
+func (m *AiMessage) GetStatus() *string {
 	return m.status
 }
 
@@ -285,7 +218,7 @@ func (m *AiMessage) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
 		}
 	}
 	{
-		err := writer.WriteObjectValue("status", m.GetStatus())
+		err := writer.WriteStringValue("status", m.GetStatus())
 		if err != nil {
 			return err
 		}
@@ -328,8 +261,8 @@ func (m *AiMessage) SetRole(value *string) {
 	m.role = value
 }
 
-// SetStatus sets the status property value. The status property
-func (m *AiMessage) SetStatus(value AiMessage_AiMessage_statusable) {
+// SetStatus sets the status property value. One of: pending, responded.
+func (m *AiMessage) SetStatus(value *string) {
 	m.status = value
 }
 
@@ -342,7 +275,7 @@ type AiMessageable interface {
 	GetId() *string
 	GetOrganisation() *string
 	GetRole() *string
-	GetStatus() AiMessage_AiMessage_statusable
+	GetStatus() *string
 	SetContent(value *string)
 	SetConversationId(value *string)
 	SetCreatedAt(value *string)
@@ -350,5 +283,5 @@ type AiMessageable interface {
 	SetId(value *string)
 	SetOrganisation(value *string)
 	SetRole(value *string)
-	SetStatus(value AiMessage_AiMessage_statusable)
+	SetStatus(value *string)
 }
